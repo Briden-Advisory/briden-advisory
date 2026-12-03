@@ -30,7 +30,7 @@ export default function Footer() {
             </p>
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
               Practical AI, lead generation, sales process and strategy help
-              for small businesses, backed by fifteen years of
+              for small businesses, backed by twenty years of
               enterprise sales leadership. Founded and run by Chris Briden.
             </p>
             <p className="text-sm text-white/60 mt-4">

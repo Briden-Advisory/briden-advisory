@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Briden Advisory",
   },
   description:
-    "Briden Advisory is Chris Briden's Vaughan-based consulting practice, helping small businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Fifteen years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+    "Briden Advisory is Chris Briden's Vaughan-based consulting practice, helping small businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Twenty years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   keywords: [
     "small business consultant GTA",
     "business consultant Vaughan",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Briden Advisory | Consulting for GTA Small Businesses",
     description:
-      "Practical AI, lead generation, sales process and strategy help for small businesses across the Greater Toronto Area, backed by fifteen years of enterprise sales leadership.",
+      "Practical AI, lead generation, sales process and strategy help for small businesses across the Greater Toronto Area, backed by twenty years of enterprise sales leadership.",
     url: "https://bridenadvisory.com",
     siteName: "Briden Advisory",
     type: "website",
@@ -46,7 +46,7 @@ const jsonLd = {
   name: "Briden Advisory",
   url: "https://bridenadvisory.com",
   description:
-    "Consulting for small businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Founded by Chris Briden, whose background is fifteen years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+    "Consulting for small businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Founded by Chris Briden, whose background is twenty years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   founder: {
     "@type": "Person",
     name: "Chris Briden",

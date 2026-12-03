@@ -43,7 +43,7 @@ const PRACTICES = [
   {
     title: "Technology Procurement and Advisory",
     href: "/services#procurement",
-    desc: "Buying technology without overpaying for it: negotiating and renewing vendor, hardware and managed services contracts, and choosing the right technology and partners for a transformation or launch. Fifteen years on the selling side, now working for the buyer.",
+    desc: "Buying technology without overpaying for it: negotiating and renewing vendor, hardware and managed services contracts, and choosing the right technology and partners for a transformation or launch. Twenty years on the selling side, now working for the buyer.",
   },
   {
     title: "Business Strategy",
@@ -102,7 +102,7 @@ export default function HomePage() {
               I help small businesses scale with AI.
             </h1>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I am Chris Briden, a Vaughan-based consultant. I spent fifteen
+              I am Chris Briden, a Vaughan-based consultant. I spent twenty
               years in enterprise sales and operations at companies like
               BlackBerry, Red Hat, Docker, Datadog and CloudBees, and now
               I bring that corporate playbook to small businesses across

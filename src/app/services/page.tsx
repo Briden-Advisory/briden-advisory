@@ -58,7 +58,7 @@ const PRACTICES = [
     id: "procurement",
     title: "Technology Procurement and Advisory",
     intro:
-      "Every business buys technology: cloud services, software subscriptions, hardware, managed services. The people selling it negotiate deals like yours every week; most buyers do it once every few years. I have sat on the selling side of these deals for more than fifteen years, at software companies, resellers and systems integrators. Now I sit on your side of the table.",
+      "Every business buys technology: cloud services, software subscriptions, hardware, managed services. The people selling it negotiate deals like yours every week; most buyers do it once every few years. I have sat on the selling side of these deals for more than twenty years, at software companies, resellers and systems integrators. Now I sit on your side of the table.",
     deliverables: [
       "Vendor negotiation and renewals: contracts with major technology vendors such as AWS, Microsoft, Google, Cisco and Dell, reviewed and negotiated by someone who knows how the selling side prices and structures deals",
       "Hardware purchases and managed services renewals, negotiated properly instead of rolling over at the first price quoted",
