@@ -110,7 +110,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid md:grid-cols-[1fr_auto] gap-10 items-center">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
-              Consulting for Small Businesses · Greater Toronto Area
+              AI Consulting for Small Businesses · Greater Toronto Area
             </p>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-5">
               I help small businesses scale with AI.
