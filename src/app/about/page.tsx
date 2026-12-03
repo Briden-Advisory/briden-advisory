@@ -1,41 +1,65 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import NewsletterBand from "@/components/NewsletterBand";
+
+export const metadata: Metadata = {
+  title: "About — The Carry Collective",
+  description:
+    "The Carry Collective is an independent gear publication: expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel, tech carry, and rucking.",
+  alternates: { canonical: "https://jointhecarry.com/about" },
+};
 
 export default function AboutPage() {
   return (
-    <>
-      <div className="min-h-screen bg-black text-white">
-        <Navbar />
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-          <h1 className="text-3xl font-extrabold mb-6 text-white">About EDC Exchange</h1>
-          <div className="prose prose-invert max-w-none space-y-4 text-gray-300">
-            <p>
-              EDC Exchange is the community marketplace built by and for everyday carry enthusiasts.
-              Whether you collect knives, flashlights, pens, multi-tools, or watches, this is the place
-              to buy, sell, trade, lend, and showcase the gear you love.
-            </p>
-            <p>
-              Founded in 2026, our mission is to connect EDC hobbyists with a trusted platform where
-              they can discover new gear, share their collections, write honest reviews, and build
-              relationships with fellow enthusiasts around the world.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">What makes us different</h2>
-            <p>
-              Unlike generic marketplaces, EDC Exchange is purpose-built for the everyday carry
-              community. We understand the nuances of knife steels, lumen counts, and pen mechanisms.
-              Our category system, item conditions, and community features are all tailored to how EDC
-              collectors actually buy, sell, and discuss their gear.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">Community first</h2>
-            <p>
-              Beyond the marketplace, EDC Exchange is a community hub. Share your daily carry loadouts,
-              write in-depth reviews, join discussions, and follow your favorite collectors. We believe
-              the best gear recommendations come from real enthusiasts, not algorithms.
-            </p>
-          </div>
+    <div className="min-h-screen bg-cream text-ink">
+      <Navbar />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold mb-6 text-navy-ink">
+          About The Carry Collective
+        </h1>
+        <div className="prose prose-lg max-w-none space-y-4 text-ink/80 prose-headings:font-display prose-headings:text-navy-ink prose-a:text-rust-deep">
+          <p>
+            The Carry Collective is an independent publication about the gear
+            you carry — the knife in your pocket, the pack on your back, the
+            kit in your campsite, and the bag that gets you through the
+            airport. We publish expert reviews, buyer&apos;s guides, and field
+            notes across six beats: EDC, bags, camping &amp; outdoors, travel,
+            tech carry, and rucking.
+          </p>
+          <p>
+            There is no marketplace here, and no account to create. You land,
+            you read, and if a piece of gear earns it, you click through to
+            the retailer. That&apos;s the whole model.
+          </p>
+          <h2>How we review</h2>
+          <p>
+            We care about the details that decide a purchase: blade steels and
+            lumen counts, fabric deniers and zipper pulls, the way a sling
+            rides on mile nine. Reviews are independent and rated out of 10.
+            We don&apos;t sell placements, and a product can&apos;t pay its
+            way up a ranking.
+          </p>
+          <h2>How we keep the lights on</h2>
+          <p>
+            Some links on this site are affiliate links. If you buy through
+            one, we may earn a small commission at no extra cost to you. It
+            never changes a score — it just keeps the field notes free. Every
+            article that contains affiliate links says so up front.
+          </p>
+          <h2>Get in touch</h2>
+          <p>
+            Questions, corrections, or a piece of gear you think we should
+            carry-test? Write to{" "}
+            <a href="mailto:support@jointhecarry.com">
+              support@jointhecarry.com
+            </a>
+            .
+          </p>
         </div>
-        <Footer />
       </div>
-    </>
+      <NewsletterBand />
+      <Footer />
+    </div>
   );
 }

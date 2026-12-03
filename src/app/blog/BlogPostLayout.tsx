@@ -24,23 +24,23 @@ export default function BlogPostLayout({
   });
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-cream text-ink">
       {/* Header */}
-      <header className="border-b border-zinc-800">
-        <div className="max-w-3xl mx-auto px-6 py-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition">
+      <header className="bg-navy-deep">
+        <div className="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3 hover:opacity-85 transition">
             <Image
-              src="/tcc-icon.png"
+              src="/logo.png"
               alt="The Carry Collective"
-              width={40}
-              height={40}
-              className="w-8 h-8"
+              width={1920}
+              height={1280}
+              className="h-10 w-auto rounded-sm"
             />
-            <span className="font-bold text-lg">The Carry Collective</span>
+            <span className="font-display font-bold text-lg text-cream">The Carry Collective</span>
           </Link>
           <Link
             href="/blog"
-            className="text-sm text-gray-400 hover:text-white transition font-medium"
+            className="text-sm text-cream/70 hover:text-cream transition font-medium"
           >
             &larr; All Posts
           </Link>
@@ -55,14 +55,14 @@ export default function BlogPostLayout({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-medium px-2 py-1 rounded-full bg-orange-500/20 text-orange-400"
+                className="text-xs font-semibold px-2.5 py-1 rounded-full bg-rust/15 text-rust-deep"
               >
                 {tag}
               </span>
             ))}
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">{title}</h1>
-          <div className="flex items-center gap-3 text-sm text-gray-500">
+          <h1 className="font-display text-3xl md:text-4xl font-bold mb-4 leading-tight text-navy-ink">{title}</h1>
+          <div className="flex items-center gap-3 text-sm text-ink/50">
             <time>{formattedDate}</time>
             <span>·</span>
             <span>{readTime}</span>
@@ -70,29 +70,30 @@ export default function BlogPostLayout({
         </div>
 
         {/* Content */}
-        <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-p:text-gray-300 prose-a:text-orange-400 prose-strong:text-white prose-li:text-gray-300">
+        <div className="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-navy-ink prose-p:text-ink/80 prose-a:text-rust-deep prose-strong:text-navy-ink prose-li:text-ink/80">
           {children}
         </div>
 
-        {/* CTA */}
-        <div className="mt-16 p-8 rounded-2xl border border-orange-500/30 bg-zinc-900/50 text-center">
-          <h3 className="text-2xl font-bold mb-3">Join the Carry Collective</h3>
-          <p className="text-gray-400 mb-6 max-w-lg mx-auto">
-            We&apos;re building the marketplace the EDC community actually deserves.
-            Low fees, rentals, and a community-first approach. Get on the list.
+        {/* Newsletter CTA */}
+        <div className="mt-16 p-8 rounded-2xl bg-navy-deep text-center">
+          <h3 className="font-display text-2xl font-bold text-cream mb-3">Get the Field Notes</h3>
+          <p className="text-cream/70 mb-6 max-w-lg mx-auto">
+            New reviews, buyer&apos;s guides, and gear picks from The Carry
+            Collective, delivered by email. No account, no spam.
           </p>
           <WaitlistForm
             signupType="general"
             source="blog-post"
             className="max-w-md mx-auto"
+            buttonText="Subscribe"
             variant="hero"
           />
         </div>
       </article>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800 py-8 px-6 text-center text-sm text-gray-500">
-        <Link href="/blog" className="text-orange-400 hover:text-orange-300 transition">
+      <footer className="border-t border-tan/60 py-8 px-6 text-center text-sm text-ink/50">
+        <Link href="/blog" className="text-rust-deep hover:text-rust transition font-medium">
           Read more on the blog
         </Link>
         <p className="mt-2">&copy; 2026 The Carry Collective</p>

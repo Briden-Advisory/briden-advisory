@@ -29,7 +29,9 @@ function unsplash(photoId: string, w = 1920, h = 1080): string {
 export const PILLAR_HEROES = {
   edc: unsplash('photo-1623998023347-273fc1ddf870'),      // Knife + watch on dark surface
   bags: unsplash('photo-1553062407-98eeb64c6a62'),         // Person with backpack outdoors
+  camping: unsplash('photo-1504280390367-361c6d9f38f4'),   // Tent under the night sky
   travel: unsplash('photo-1763568321881-eaf01c7d7af4'),    // Airport terminal interior
+  'tech-carry': unsplash('photo-1519389950473-47ba0277781c'), // Desk tech flat lay
   ruck: unsplash('photo-1476480862126-209bfaa8edc8'),      // Trail running with pack
 } as const;
 
@@ -40,7 +42,9 @@ export const PILLAR_HEROES = {
 export const PILLAR_CARDS = {
   edc: unsplash('photo-1623998023347-273fc1ddf870', 800, 600),
   bags: unsplash('photo-1622260614153-03223fb72052', 800, 600),
+  camping: unsplash('photo-1504280390367-361c6d9f38f4', 800, 600),
   travel: unsplash('photo-1488646953014-85cb44e25828', 800, 600),
+  'tech-carry': unsplash('photo-1519389950473-47ba0277781c', 800, 600),
   ruck: unsplash('photo-1476480862126-209bfaa8edc8', 800, 600),
 } as const;
 
@@ -51,7 +55,9 @@ export const PILLAR_CARDS = {
 export const NAV_THUMBNAILS = {
   edc: unsplash('photo-1623998023347-273fc1ddf870', 200, 200),
   bags: unsplash('photo-1622260614153-03223fb72052', 200, 200),
+  camping: unsplash('photo-1504280390367-361c6d9f38f4', 200, 200),
   travel: unsplash('photo-1488646953014-85cb44e25828', 200, 200),
+  'tech-carry': unsplash('photo-1519389950473-47ba0277781c', 200, 200),
   ruck: unsplash('photo-1476480862126-209bfaa8edc8', 200, 200),
 } as const;
 

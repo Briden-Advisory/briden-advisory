@@ -1,53 +1,68 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+export const metadata: Metadata = {
+  title: "Trust & Safety — The Carry Collective",
+  description:
+    "How The Carry Collective reviews gear: independent testing, no paid placements, full affiliate disclosure, and a corrections policy.",
+  alternates: { canonical: "https://jointhecarry.com/trust-safety" },
+};
+
 export default function TrustSafetyPage() {
   return (
-    <>
-      <div className="min-h-screen bg-black text-white">
-        <Navbar />
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-          <h1 className="text-3xl font-extrabold mb-6 text-white">Trust &amp; Safety</h1>
-          <div className="prose prose-invert max-w-none space-y-4 text-gray-300">
-            <p>
-              At EDC Exchange, we are committed to creating a safe and trustworthy marketplace for
-              the EDC community. Here are the measures we take and the guidelines we ask our members
-              to follow.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">Safe Trading Guidelines</h2>
-            <p>
-              Always communicate through the platform&apos;s messaging system. Be cautious of deals
-              that seem too good to be true. Verify item conditions through photos and detailed
-              descriptions before committing to a purchase or trade.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">Prohibited Items</h2>
-            <p>
-              Items that are illegal, counterfeit, stolen, or that violate local regulations may
-              not be listed on EDC Exchange. We reserve the right to remove any listing that violates
-              our policies.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">Reporting Issues</h2>
-            <p>
-              If you encounter suspicious activity, fraudulent listings, or inappropriate behavior,
-              please use the report button on any listing or profile. Our team reviews all reports
-              and takes appropriate action.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">Account Verification</h2>
-            <p>
-              We encourage all members to complete their profiles with accurate information.
-              Verified members with established transaction histories build trust within the community.
-            </p>
-            <h2 className="text-xl font-bold text-white pt-4">Dispute Resolution</h2>
-            <p>
-              If a transaction does not go as expected, we encourage buyers and sellers to work
-              together to find a resolution. Our support team is available to help mediate disputes
-              when needed.
-            </p>
-          </div>
+    <div className="min-h-screen bg-cream text-ink">
+      <Navbar />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold mb-6 text-navy-ink">
+          Trust &amp; Safety
+        </h1>
+        <div className="prose prose-lg max-w-none space-y-4 text-ink/80 prose-headings:font-display prose-headings:text-navy-ink prose-a:text-rust-deep">
+          <p>
+            The Carry Collective is a publication, not a store and not a
+            marketplace. We don&apos;t sell gear, hold your payment details,
+            or run user accounts. Our job is to give you reviews and guides
+            you can trust — here is how we work.
+          </p>
+          <h2>Independent reviews</h2>
+          <p>
+            Scores are earned, not bought. Brands cannot pay for coverage,
+            placement, or a better rating. If a product was provided for
+            review, the article says so.
+          </p>
+          <h2>Affiliate disclosure</h2>
+          <p>
+            Some outbound links are affiliate links: if you buy through one,
+            we may earn a commission from the retailer at no extra cost to
+            you. Articles containing affiliate links carry a disclosure
+            notice at the top. Commissions never influence rankings or
+            scores.
+          </p>
+          <h2>Purchases happen at the retailer</h2>
+          <p>
+            When you click through to buy, you are on the retailer&apos;s
+            site and their terms, pricing, shipping, and returns apply. Check
+            the final price and specifications there before you buy — prices
+            in our guides can drift after publication.
+          </p>
+          <h2>Gear safety</h2>
+          <p>
+            Some gear we cover — knives, multi-tools, and similar items — is
+            subject to local laws and carrier rules. It is your
+            responsibility to know and follow the regulations where you live
+            and travel.
+          </p>
+          <h2>Corrections</h2>
+          <p>
+            If we get something wrong, we want to fix it. Send corrections to{" "}
+            <a href="mailto:support@jointhecarry.com">
+              support@jointhecarry.com
+            </a>{" "}
+            and we will update the article.
+          </p>
         </div>
-        <Footer />
       </div>
-    </>
+      <Footer />
+    </div>
   );
 }
-
