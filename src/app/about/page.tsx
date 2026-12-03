@@ -181,7 +181,7 @@ export default function AboutPage() {
           href="/contact"
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-7"
         >
-          Get in touch
+          Book a conversation
           <ArrowRight className="w-4 h-4" />
         </Link>
       </section>

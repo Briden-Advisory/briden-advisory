@@ -125,8 +125,8 @@ export default function HomePage() {
               />
             </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I am Chris Briden, a consultant based in Vaughan, working
-              with small businesses across the Greater Toronto Area. I
+              I am Chris Briden, a consultant working with small
+              businesses across the Greater Toronto Area, based in Vaughan. I
               spent twenty years in enterprise sales and operations at
               companies like BlackBerry, Red Hat, Docker, Datadog and
               CloudBees. Now I help those businesses fix the work that
@@ -309,7 +309,7 @@ export default function HomePage() {
               href="/services/one-front-door"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
-              See Technology Procurement and Advisory
+              See how One Front Door works
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

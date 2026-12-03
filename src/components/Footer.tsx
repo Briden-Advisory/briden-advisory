@@ -7,12 +7,10 @@ const NAV = [
   { label: "Contact", href: "/contact" },
 ];
 
-const PRACTICES = [
-  { label: "AI for Your Business", href: "/services/one-front-door#ai" },
-  { label: "Go-to-Market and Leads", href: "/services/one-front-door#go-to-market" },
-  { label: "Sales", href: "/services/one-front-door#sales" },
-  { label: "Technology Procurement", href: "/services/one-front-door" },
-  { label: "Business Strategy", href: "/services/one-front-door#strategy" },
+const SERVICES = [
+  { label: "Fix a Leak", href: "/services/fix-a-leak" },
+  { label: "The Digital Arm", href: "/services/digital-arm" },
+  { label: "One Front Door", href: "/services/one-front-door" },
 ];
 
 export default function Footer() {
@@ -54,13 +52,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Practices */}
+          {/* Services */}
           <div>
             <h4 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
-              How I help
+              Services
             </h4>
             <ul className="space-y-2 text-sm">
-              {PRACTICES.map((item) => (
+              {SERVICES.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-white transition">
                     {item.label}
@@ -78,6 +76,14 @@ export default function Footer() {
           <Link href="/terms" className="hover:text-white transition">
             Terms
           </Link>
+          <a
+            href="https://www.linkedin.com/in/chrisbriden/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
     </footer>
