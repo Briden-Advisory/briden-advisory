@@ -8,83 +8,61 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Consulting services for GTA small businesses: practical AI for operations and lead generation, go-to-market and pipeline building, sales process and coaching, and business strategy for growth and new markets.",
+    "Services from Briden Advisory, AI consulting for small businesses in the GTA: Fix a Leak single scoped jobs, the Digital Arm front office built in your accounts, and One Front Door bigger projects with specialists brought in and managed for you.",
   alternates: { canonical: "https://bridenadvisory.com/services" },
 };
 
-const PRACTICES = [
+const TIERS = [
+  { id: "fix-a-leak", label: "Fix a Leak" },
+  { id: "digital-arm", label: "The Digital Arm" },
+  { id: "procurement", label: "One Front Door" },
+];
+
+const FIXES = [
   {
-    id: "ai",
-    title: "AI for Operations and Growth",
-    intro:
-      "AI is only useful if it saves time or makes money. I help owners find the few places where it does both, set it up properly, and train the team to use it. This is not theory: I run my own sales operation on AI tooling every day, and I have sold AI governance into large enterprises, so I know where the real value sits and where the hype is.",
-    deliverables: [
-      "A practical AI plan for your business: where AI saves time, where it makes money, and what to ignore",
-      "Automated appointment booking and follow-up, so enquiries never sit unanswered overnight",
-      "Lead generation support: research, outreach preparation and follow-up that keep your pipeline moving",
-      "AI-assisted workflows for quoting, proposals, inbox and admin that give staff hours back each week",
-      "RFP and proposal support for businesses that sell to government: using AI to research, draft and organize proposal responses faster, while keeping the detail procurement teams score on",
-      "Tool selection and setup matched to a small business budget and the systems you already use",
-      "Staff training, so the tools actually get used after the setup is done",
-    ],
+    title: "Missed-call text-back",
+    desc: "You are on a job, the phone rings out, and the caller moves on to the next company on the list. With text-back set up, that caller gets a text within seconds, in words you approve, and the conversation stays with you instead of your competitor.",
+    done: "Done when every missed call gets a reply while you are still on the tools.",
   },
   {
-    id: "go-to-market",
-    title: "Go-to-Market and Lead Generation",
-    intro:
-      "Most small businesses grow on referrals until referrals stop being enough. I build the next engine: a clear offer, a visible presence in your market, and a pipeline you can plan around. No enterprise budget and no marketing department required.",
-    deliverables: [
-      "Offer and positioning work: what you sell, to whom, and why they should choose you over the alternatives",
-      "A market presence plan for the GTA: the channels worth your time, and the ones to skip",
-      "Lead generation campaigns a small business can actually run and sustain, week after week",
-      "Fixing a stalled pipeline: finding where enquiries leak away and rebuilding the flow",
-      "Partner and referral ecosystems: other businesses that send you customers, set up deliberately",
-      "Selling to the public sector: how government procurement works, how RFPs are evaluated, and how to build public sector work into your pipeline if your customers include government",
-    ],
+    title: "After-hours phone answering",
+    desc: "A voice assistant answers the calls you cannot get to: evenings, weekends and mid-job. It says up front that it is an assistant, books real appointments into your calendar, and passes anything urgent straight to a person. It never quotes a price it was not given.",
+    done: "Done when after-hours calls end in bookings, not voicemail.",
   },
   {
-    id: "sales",
-    title: "Sales",
-    intro:
-      "If every deal depends on the owner, the business has a ceiling. I build a sales process your team can run, and coach the people running it. The background is twenty years of enterprise selling. The delivery is plain language and practical steps sized for your business.",
-    deliverables: [
-      "A documented sales process, from first enquiry to closed deal, that does not live only in your head",
-      "Hiring and coaching a first salesperson or a small team: what to look for, how to ramp them, how to manage them",
-      "Deal reviews and simple forecast habits, so you know what is actually closing this month",
-      "Quoting and follow-up routines that stop good enquiries from going cold",
-      "Pricing and value conversations: helping your team sell on outcomes instead of discounting",
-    ],
+    title: "Booking without the phone tag",
+    desc: "Customers pick a real time online instead of trading calls and messages, and reminders go out on their own before the visit. Fewer no-shows, fewer scheduling calls, and a calendar you can trust.",
+    done: "Done when bookings and reminders happen without you touching them.",
   },
   {
-    id: "procurement",
-    title: "Technology Procurement and Advisory",
-    intro:
-      "Every business buys technology: cloud services, software subscriptions, hardware, managed services. The people selling it negotiate deals like yours every week; most buyers do it once every few years. I have sat on the selling side of these deals for more than twenty years, at software companies, resellers and systems integrators. Now I sit on your side of the table.",
-    deliverables: [
-      "Vendor negotiation and renewals: contracts with major technology vendors such as AWS, Microsoft, Google, Cisco and Dell, reviewed and negotiated by someone who knows how the selling side prices and structures deals",
-      "Hardware purchases and managed services renewals, negotiated properly instead of rolling over at the first price quoted",
-      "Technology selection for a transformation or a new product launch: which platforms and products actually fit your team, your budget and your plans",
-      "Partner advisory: researching and assessing systems integrators, including boutique firms, open source technologies and SaaS providers, before you commit to one",
-      "Specialists from my network brought in where a project needs depth, working alongside your own team rather than replacing it",
-    ],
+    title: "Quotes and invoices, done faster",
+    desc: "Templates built around how you actually price work, so a quote goes out the same day instead of after dinner, and the invoice follows the moment the job is done. The Sunday-night paperwork session is the thing being fixed.",
+    done: "Done when quotes and invoices take minutes, not evenings.",
   },
   {
-    id: "strategy",
-    title: "Business Strategy",
-    intro:
-      "Growth decisions made with evidence: which market, which customers, which hires, in what order. I have run a country as a sales region and built the partner ecosystems around it; the same thinking applies at small business scale, where every bet matters more.",
-    deliverables: [
-      "Growth planning: where the next stage of revenue comes from, and what it will take to get it",
-      "Entering a new market or service area, sequenced so the business does not spread itself thin",
-      "Team building: which roles to hire, in what order, as the business grows",
-      "Partner and channel ecosystems that extend your reach without adding headcount",
-      "An honest outside read on the plan you already have, before you spend money on it",
-    ],
+    title: "Follow-up for quotes that went quiet",
+    desc: "Most quotes do not get a no. They get silence, and following up feels pushy, so they sit. A short follow-up routine, in wording you approve first, checks in politely until there is an answer, so the work you already quoted has a fair chance to close.",
+    done: "Done when every quote gets followed up without you chasing it.",
+  },
+  {
+    title: "Bring back past customers",
+    desc: "The easiest work to win is from people who already trust you. A reach-out to past customers, plus a review request after every finished job, brings in repeat work and the ratings that help the next customer pick you.",
+    done: "Done when past customers hear from you again, and every finished job asks for a review.",
+  },
+  {
+    title: "Straight advice on which AI tools fit",
+    desc: "Every vendor says their tool is the one. Before you buy or build anything, we look at how your business actually runs and sort what would earn its keep from what would sit unused: AI where it helps, plain tools where they serve better. You get a short list and the reasoning, in plain language.",
+    done: "Done when you know exactly what to buy, what to skip, and why.",
+  },
+  {
+    title: "Get your team actually using it",
+    desc: "Tools do not help if your people route around them. Hands-on training with your customer-facing team, on their real work, so the new way becomes the normal way: answering, booking, quoting and follow-up, done the same way every time.",
+    done: "Done when your team uses the tools confidently, without you standing over them.",
   },
 ];
 
 const DIGITAL_ARM = {
-  eyebrow: "Featured offering: built with you, owned by you",
+  eyebrow: "Tier 2 of 3: built with you, owned by you",
   title: "The Digital Arm: a front office that runs while you work",
   intro:
     "Some owners do not need more advice. They need hours back. If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. While you are working, the phone rings, and every call that lands in voicemail is a job that may go to whoever answers first. The Digital Arm is the technology we build together to take that digital side off your plate: set up in your accounts, on tools you own, so the work only you can do gets your full attention. It is yours, not a platform you rent from me.",
@@ -103,6 +81,34 @@ const DIGITAL_ARM = {
     "We build it around how your business already runs, and I train you and your crew to run it, so it keeps working in your accounts whether we stay in touch or not. And if you would rather I run it for you, I can; that is an option, never a lock-in. You keep doing the work your customers pay for. Your digital arm handles the rest.",
 };
 
+const WORKSTREAMS = [
+  {
+    id: "ai",
+    title: "AI for operations and growth",
+    desc: "Finding the few places where AI actually saves time or makes money across the whole business, then setting it up properly: automated booking and follow-up, lead generation support, AI-assisted quoting, proposals, inbox and admin, and RFP support if you sell to government. I run my own operation on this tooling every day, so the recommendations are tested, not theoretical.",
+  },
+  {
+    id: "go-to-market",
+    title: "Go-to-market and lead generation",
+    desc: "When referrals stop being enough, a bigger project builds the next engine: a clear offer, a visible presence in the markets worth your time, partner and referral relationships set up deliberately, and a pipeline you can plan around. If your customers include government, it also covers how public sector procurement works and how RFPs are evaluated and won.",
+  },
+  {
+    id: "sales",
+    title: "Sales",
+    desc: "If every deal depends on the owner, the business has a ceiling. A sales workstream documents the process from first enquiry to closed deal, builds quoting and follow-up routines that stop good enquiries going cold, and covers hiring and coaching a first salesperson or a small team, with simple forecast habits so you know what is actually closing.",
+  },
+  {
+    id: "procurement-detail",
+    title: "Technology procurement and advisory",
+    desc: "Every business buys technology: cloud services, software subscriptions, hardware, managed services. The people selling it negotiate deals like yours every week; most buyers do it once every few years. I sat on the selling side of these deals for more than twenty years, with vendors such as AWS, Microsoft, Google, Cisco and Dell. Now I sit on your side of the table: reviewing and negotiating contracts and renewals, and advising on technology and partner selection for a transformation or a new product launch.",
+  },
+  {
+    id: "strategy",
+    title: "Business strategy",
+    desc: "Growth decisions made with evidence: which market, which customers, which hires, in what order. A strategy workstream covers growth planning, entering a new market or service area without spreading the business thin, the order to build your team in, and an honest outside read on the plan you already have, before you spend money on it.",
+  },
+];
+
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -118,62 +124,69 @@ export default function ServicesPage() {
             Practical help for the problems that stall growing businesses.
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
-            Five areas of help for trades, home services, small retail
-            and other appointment-based businesses in the Greater
-            Toronto Area. Engagements are advisory, one job at a time or ongoing
-            support, and every one is scoped around a result you can see.
+            Three ways to work together, sized to the job: one scoped fix,
+            a front office that runs while you work, or a bigger project
+            with one person accountable for the whole. All of it is for
+            trades, home services, small retail and other appointment-based
+            businesses in the Greater Toronto Area, and every engagement is
+            scoped around a result you can see.
           </p>
           <div className="flex flex-wrap gap-2 mt-8">
-            {PRACTICES.map((practice) => (
+            {TIERS.map((tier) => (
               <a
-                key={practice.id}
-                href={`#${practice.id}`}
+                key={tier.id}
+                href={`#${tier.id}`}
                 className="px-4 py-2 rounded-full border border-line text-sm font-semibold text-navy-deep hover:bg-mist transition"
               >
-                {practice.title}
+                {tier.label}
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Where most businesses start */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
-          Where most businesses start
-        </h2>
-        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">
-          Most owners do not need everything at once. They need one painful job fixed properly, then the next. This is the order that usually works:
-        </p>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          <div className="border-t-2 border-navy pt-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Step 1</p>
-            <h3 className="font-display text-xl font-bold text-navy-ink mt-2">Missed-call text-back</h3>
-            <p className="text-ink-soft leading-relaxed mt-2.5">
-              Every call you miss gets an instant text back, so the job does not quietly go to the next company on the list. Simple, cheap, and it works from day one. For many businesses this is the right first fix, before any AI at all.
+      {/* Tier 1: Fix a Leak */}
+      <section id="fix-a-leak" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 scroll-mt-24">
+        <div className="flex items-center gap-5">
+          <Image
+            src="/fix-a-leak-icon.webp"
+            alt="Fix a Leak"
+            width={72}
+            height={72}
+            className="rounded-md shrink-0"
+          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+              Tier 1 of 3: one job, done properly
             </p>
-          </div>
-          <div className="border-t-2 border-navy pt-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Step 2</p>
-            <h3 className="font-display text-xl font-bold text-navy-ink mt-2">After-hours and overflow answering</h3>
-            <p className="text-ink-soft leading-relaxed mt-2.5">
-              When you cannot get to the phone, evenings, weekends, or mid-job, calls are answered, real appointments are booked into your calendar, and emergencies are passed straight to a human. This is the Digital Arm, below.
-            </p>
-          </div>
-          <div className="border-t-2 border-navy pt-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Step 3</p>
-            <h3 className="font-display text-xl font-bold text-navy-ink mt-2">Quote follow-up and invoicing routines</h3>
-            <p className="text-ink-soft leading-relaxed mt-2.5">
-              The quotes you already sent get followed up politely and persistently, and invoices go out on time instead of Sunday night. Evenings start coming back.
-            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-2">
+              Fix a Leak
+            </h2>
           </div>
         </div>
+        <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">
+          Most owners do not need everything at once. They need one painful
+          job fixed properly, then the next. A Fix a Leak job is one scoped
+          fix, at a fixed price agreed in writing before we start, with a
+          finish line you can check. These are the first jobs owners usually
+          pick:
+        </p>
+        <div className="grid sm:grid-cols-2 gap-6 mt-10">
+          {FIXES.map((job) => (
+            <div key={job.title} className="border border-line rounded-lg p-6">
+              <h3 className="font-display text-xl font-bold text-navy-ink">{job.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-2.5">{job.desc}</p>
+              <p className="text-sm font-semibold text-navy-deep mt-4">{job.done}</p>
+            </div>
+          ))}
+        </div>
         <p className="text-ink-soft leading-relaxed mt-10 max-w-3xl">
-          One job at a time, each with a finish line. When the first one proves itself, we talk about the second.
+          One job at a time, each with a finish line. When the first one
+          proves itself, we talk about the second.
         </p>
       </section>
 
-      {/* Digital Arm */}
+      {/* Tier 2: Digital Arm */}
       <section id="digital-arm" className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 scroll-mt-24">
         <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10">
           <div className="flex items-center gap-5">
@@ -220,42 +233,65 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Practices */}
-      {PRACTICES.map((practice, index) => (
-        <section
-          key={practice.id}
-          id={practice.id}
-          className={
-            index % 2 === 1
-              ? "bg-mist border-y border-line scroll-mt-24"
-              : "scroll-mt-24"
-          }
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-            <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10">
-              <div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
-                  {practice.title}
-                </h2>
-                <p className="text-ink-soft leading-relaxed mt-4">{practice.intro}</p>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-navy">
-                  What you get
-                </h3>
-                <ul className="mt-4 space-y-3.5">
-                  {practice.deliverables.map((item) => (
-                    <li key={item} className="flex gap-3 leading-relaxed text-ink">
-                      <CheckCircle2 className="w-5 h-5 text-navy shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      {/* Tier 3: One Front Door */}
+      <section id="procurement" className="bg-mist border-y border-line scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+          <div className="flex items-center gap-5">
+            <Image
+              src="/one-front-door-icon.webp"
+              alt="One Front Door"
+              width={72}
+              height={72}
+              className="rounded-md shrink-0"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+                Tier 3 of 3: bigger projects
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-2">
+                One Front Door
+              </h2>
             </div>
           </div>
-        </section>
-      ))}
+          <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">
+            Some jobs are bigger than one fix: a new system across the whole
+            business, a market you want to enter properly, a contract
+            renewal that sets your costs for the next three years. For
+            those, you do not need a row of vendors to manage. You need one
+            front door.
+          </p>
+          <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
+            I scope the whole project, choose the third-party specialists
+            from my partner network, manage them day to day, and handle the
+            vendor side, including software purchasing, licences and
+            contract negotiation. They do their parts; I answer for the
+            whole. You explain it once, to one person, and you call that
+            same person when anything needs attention.
+          </p>
+          <h3 className="font-display text-2xl font-bold text-navy-ink mt-12">
+            What a bigger project can cover
+          </h3>
+          <p className="text-ink-soft leading-relaxed mt-3 max-w-3xl">
+            These are the kinds of work a larger project can include. I lead
+            each one. Where the project needs hands I do not keep in-house,
+            I bring in specialists from my network and manage them as part
+            of the same job, so the work below is one project with one
+            person accountable, not five separate hires.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-6 mt-8">
+            {WORKSTREAMS.map((stream) => (
+              <div
+                key={stream.id}
+                id={stream.id}
+                className="bg-paper border border-line rounded-lg p-6 scroll-mt-24"
+              >
+                <h4 className="font-display text-xl font-bold text-navy-ink">{stream.title}</h4>
+                <p className="text-ink-soft leading-relaxed mt-2.5">{stream.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Straight answers */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
@@ -290,38 +326,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Engagement models */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <h2 className="font-display text-3xl font-bold text-navy-ink">
-          How we would work together
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6 mt-8">
-          <div className="border border-line rounded-lg p-6">
-            <h3 className="font-display text-xl font-bold text-navy-ink">Advisory</h3>
-            <p className="text-ink-soft leading-relaxed mt-2.5">
-              Ongoing counsel for owners: a regular working session on your
-              pipeline, your team and your next moves, with direct access
-              between sessions when a decision cannot wait.
-            </p>
-          </div>
-          <div className="border border-line rounded-lg p-6">
-            <h3 className="font-display text-xl font-bold text-navy-ink">Fix a Leak</h3>
-            <p className="text-ink-soft leading-relaxed mt-2.5">
-              A fixed scope with a fixed outcome: an AI booking and follow-up
-              setup, a lead generation launch, a documented sales process or a
-              market entry plan, delivered and handed over to your team.
-            </p>
-          </div>
-          <div className="border border-line rounded-lg p-6">
-            <h3 className="font-display text-xl font-bold text-navy-ink">Fractional and ongoing</h3>
-            <p className="text-ink-soft leading-relaxed mt-2.5">
-              Embedded support for a set number of days each week or month: I
-              run the pipeline meeting, coach your salesperson or team, and
-              keep the systems we built working and improving.
-            </p>
-          </div>
-        </div>
-        <div className="mt-12 bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      {/* Closing CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+        <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
             <h3 className="font-display text-2xl font-bold text-navy-ink">
               Not sure which shape fits?
