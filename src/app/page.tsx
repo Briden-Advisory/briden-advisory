@@ -12,7 +12,7 @@ const PROOF_STATS = [
   },
   {
     figure: "$4M region",
-    label: "Ran Canada as a sales region at CloudBees, growing the business 25% year over year",
+    label: "Ran Canada as a sales region at CloudBees, growing the business 25% year over year for five years",
   },
   {
     figure: "Every size of business",
