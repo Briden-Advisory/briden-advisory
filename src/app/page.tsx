@@ -57,13 +57,13 @@ const WHO_I_HELP = [
 const HOW_IT_WORKS = [
   {
     step: "Step 1",
-    title: "We look at how the work flows now",
-    desc: "A free working session. We trace one job from the first call to the final invoice and find where time and work leak out.",
+    title: "We start with your challenges",
+    desc: "A free working session. We look at how the work flows now, where it is costing you time or jobs, and where you would most like to improve.",
   },
   {
     step: "Step 2",
-    title: "You get one first job, with a finish line",
-    desc: "One named job to fix first, a fixed price in writing, and a clear picture of what done looks like. Not a twelve-month contract.",
+    title: "We pick the right shape together",
+    desc: "One scoped job to fix a specific problem, the Digital Arm to run your front office, or a bigger project with specialists brought in. You get a proposal built around your business, with a fixed price in writing before anything starts.",
   },
   {
     step: "Step 3",
@@ -220,9 +220,9 @@ export default function HomePage() {
           is costing you work, or costing you evenings. Three ways in, sized
           to how much you want to hand over.
         </p>
-        <div className="grid md:grid-cols-3 gap-6 mt-10 items-start">
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
           {/* Fix a Leak */}
-          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8">
+          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full">
             <Image
               src="/fix-a-leak-icon.webp"
               alt="Fix a Leak"
@@ -248,29 +248,15 @@ export default function HomePage() {
             </ul>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-6"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
               See the details
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <div className="border-t border-white/15 mt-7 pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-                How it works
-              </p>
-              <div className="space-y-5 mt-4">
-                {HOW_IT_WORKS.map((item) => (
-                  <div key={item.title}>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{item.step}</p>
-                    <h4 className="font-display text-lg font-bold mt-1">{item.title}</h4>
-                    <p className="text-white/75 leading-relaxed mt-1.5 text-[0.95rem]">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* The Digital Arm */}
-          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8">
+          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full">
             <Image
               src="/digital-arm-icon.webp"
               alt="The Digital Arm"
@@ -290,7 +276,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/services#digital-arm"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-6"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
               See how the Digital Arm works
               <ArrowRight className="w-4 h-4" />
@@ -298,7 +284,7 @@ export default function HomePage() {
           </div>
 
           {/* One Front Door */}
-          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8">
+          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full">
             <Image
               src="/one-front-door-icon.webp"
               alt="One Front Door"
@@ -320,12 +306,31 @@ export default function HomePage() {
             </p>
             <Link
               href="/services#procurement"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-6"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
               See Technology Procurement and Advisory
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
+          How it works
+        </h2>
+        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">
+          The same three steps, whichever shape the work takes.
+        </p>
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
+          {HOW_IT_WORKS.map((item) => (
+            <div key={item.title} className="border-t-2 border-navy pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">{item.step}</p>
+              <h3 className="font-display text-xl font-bold text-navy-ink mt-2">{item.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
