@@ -12,67 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://bridenadvisory.com/about" },
 };
 
-const TIMELINE = [
-  {
-    company: "Docker",
-    role: "Strategic Account Executive",
-    period: "2026 to present",
-    points: [
-      "Strategic accounts across Canada and New England",
-    ],
-  },
-  {
-    company: "CloudBees",
-    role: "Regional Director, Canada",
-    period: "2020 to 2025",
-    points: [
-      "Ran Canada as a roughly $4M region, growing 25% year over year",
-      "Recruited and onboarded the Canadian channel, cloud and systems integrator partners",
-      "Led DevOps modernization programs at Canada's largest banks and enterprises",
-      "Hired, onboarded and coached the local sales team",
-    ],
-  },
-  {
-    company: "Datadog",
-    role: "Sales, public sector accounts",
-    period: "Public sector",
-    points: [
-      "Learned the ins and outs of selling into the public sector: formal RFP responses, procurement rules and fixed evaluation criteria",
-      "First-hand experience of how government buying decisions get made, and what a strong proposal has to answer",
-    ],
-  },
-  {
-    company: "New Relic",
-    role: "Senior Enterprise Account Executive",
-    period: "2019 to 2020",
-    points: [
-      "Promoted to senior enterprise account executive within six months",
-      "Ran a portfolio of 15 enterprise accounts",
-    ],
-  },
-  {
-    company: "Red Hat",
-    role: "Enterprise Account Executive",
-    period: "2012 to 2019",
-    points: [
-      "Grew the territory year after year across seven years",
-      "Largest new-logo deal of the year in FY14: $800K with a major insurer",
-      "Largest professional services deal of the year in FY16: $1M in financial services",
-      "Repeatedly recognized as one of the top sellers on the team",
-    ],
-  },
-  {
-    company: "BlackBerry",
-    role: "Channel Account Manager",
-    period: "2009 to 2012",
-    points: [
-      "Co-selling with reseller partners across the channel",
-      "Named Channel Rep of the Quarter twice",
-      "Closed the largest net-new services contract of 2009",
-    ],
-  },
-];
-
 const METHODOLOGIES = [
   "Command of the Message",
   "MEDDPICC",
@@ -132,56 +71,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* The story */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div className="max-w-3xl">
-          <h2 className="font-display text-3xl font-bold text-navy-ink">
-            The through line is building
-          </h2>
-          <div className="space-y-4 text-ink-soft leading-relaxed mt-5">
-            <p>
-              I started at BlackBerry in 2009, working the channel: co-selling
-              with reseller partners and learning how a product actually
-              reaches a customer. I was named Channel Rep of the Quarter
-              twice, and closed the largest net-new services contract of 2009.
-            </p>
-            <p>
-              At Red Hat I spent seven years building an enterprise territory
-              and growing it year after year. That work included the largest
-              new-logo deal of FY14, an $800K deal with a major insurer, and
-              the largest professional services deal of FY16, $1M in financial
-              services, and I was repeatedly recognized as one of the top
-              sellers on the team. At New Relic I carried a portfolio of 15
-              enterprise accounts and was promoted to senior within six
-              months.
-            </p>
-            <p>
-              At Datadog I sold into the public sector, and that is where I
-              learned how government actually buys: formal RFP responses,
-              procurement rules and fixed evaluation criteria. If your
-              business sells to government, or wants to, that experience
-              matters, because a strong proposal has to answer the process,
-              not just pitch the product.
-            </p>
-            <p>
-              The biggest build was CloudBees. As Regional Director for
-              Canada from 2020 to 2025, I ran the country as a region: a
-              roughly $4M business that grew 25% year over year. I hired,
-              onboarded and coached the local sales team, recruited the
-              channel, cloud and systems integrator partners behind the
-              growth, and led DevOps modernization programs at some of
-              Canada's largest banks and enterprises.
-            </p>
-            <p>
-              Today I am a Strategic Account Executive at Docker, carrying
-              strategic accounts across Canada and New England. Briden
-              Advisory is where I bring the same building instinct to
-              businesses a fraction of that size.
-            </p>
-          </div>
-        </div>
-
-        <div className="max-w-3xl mt-12">
           <h2 className="font-display text-3xl font-bold text-navy-ink">
             What this means for a business like yours
           </h2>
@@ -206,40 +97,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Track record */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-t border-line">
         <h2 className="font-display text-3xl font-bold text-navy-ink">The track record</h2>
         <p className="text-ink-soft leading-relaxed mt-3 max-w-2xl">
-          The short version, for anyone who wants the facts in one place.
-          The employers are large; the lessons translate directly to
-          businesses of any size.
+          The short version is on the home page. The full history, roles
+          and dates, lives on my LinkedIn.
         </p>
-        <div className="mt-8 space-y-0 max-w-3xl">
-          {TIMELINE.map((job, index) => (
-            <div
-              key={job.company}
-              className={`grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8 py-7 ${
-                index > 0 ? "border-t border-line" : ""
-              }`}
-            >
-              <div>
-                <p className="font-display text-xl font-bold text-navy-ink">{job.company}</p>
-                <p className="text-sm text-ink-soft mt-1">{job.period}</p>
-              </div>
-              <div>
-                <p className="font-semibold text-navy-deep">{job.role}</p>
-                <ul className="mt-3 space-y-2">
-                  {job.points.map((point) => (
-                    <li key={point} className="text-ink-soft leading-relaxed flex gap-2.5">
-                      <span className="text-navy mt-1.5 shrink-0 block w-1.5 h-1.5 rounded-full bg-navy" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Link
+          href="https://www.linkedin.com/in/chrisbriden/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 font-semibold text-navy-deep hover:text-navy transition mt-5"
+        >
+          View my LinkedIn profile
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </section>
 
       {/* Methodologies and education */}
