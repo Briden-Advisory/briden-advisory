@@ -321,6 +321,34 @@ export default function HomePage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        {/* Bigger projects */}
+        <div className="bg-mist border border-line rounded-lg p-6 sm:p-10 mt-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            Bigger projects
+          </p>
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
+            A bigger project? One front door.
+          </h3>
+          <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
+            Some jobs are bigger than one pair of hands: a deeper
+            transformation, a new system across the whole business, work that
+            needs developers or other specialists I do not keep in-house.
+            For those, I act as your front end. I scope the whole project,
+            choose the third-party companies from my partner network, manage
+            them day to day, and handle the vendor side, including software
+            purchasing and licences. They do their parts; I answer for the
+            whole. You explain it once, to one person, and you call that same
+            person when anything needs attention.
+          </p>
+          <Link
+            href="/services#procurement"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy mt-6"
+          >
+            See Technology Procurement and Advisory
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </section>
 
       {/* How engagements work */}
