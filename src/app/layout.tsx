@@ -46,7 +46,7 @@ const jsonLd = {
   name: "Briden Advisory",
   url: "https://bridenadvisory.com",
   description:
-    "Consulting for small businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Founded by Chris Briden, whose background is twenty years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+    "Consulting for trades, home services and other small businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Founded by Chris Briden, whose background is twenty years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   founder: {
     "@type": "Person",
     name: "Chris Briden",

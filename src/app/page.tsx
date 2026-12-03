@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const PROOF_STATS = [
   {
@@ -28,7 +28,7 @@ const PRACTICES = [
   {
     title: "AI for Operations and Growth",
     href: "/services#ai",
-    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back. It includes the Digital Arm, a done-for-you front office for owner-operators: calls answered, appointments booked and leads qualified while you are out doing the work.",
+    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back. It includes the Digital Arm, a done-for-you front office for owner-operators: the calls you cannot get to are answered, appointments are booked and leads are qualified while you are out doing the work.",
   },
   {
     title: "Go-to-Market and Lead Generation",
@@ -54,20 +54,38 @@ const PRACTICES = [
 
 const WHO_I_HELP = [
   {
-    title: "Owner-led businesses where you are the sales team",
-    desc: "Every deal runs through you, and that puts a ceiling on growth. I build a process and a pipeline that keep working when you are on site, on the tools or with your family.",
+    title: "The phone rings while you are on a job",
+    desc: "You are under a sink, up a ladder or behind the wheel, and the call goes to voicemail. Most callers do not leave a message. They call the next company on the list. Evenings and weekends are the worst, because that is when homeowners finally have time to call.",
   },
   {
-    title: "Growing businesses with a stalled pipeline",
-    desc: "Referrals and word of mouth carried you this far, and they have levelled off. The next stage needs a repeatable way to generate leads, and that is a buildable thing.",
+    title: "Quotes go out. Then radio silence.",
+    desc: "You spend real time building an accurate quote, send it, and hear nothing back. Following up feels pushy, so quotes sit in the pile while the customer books whoever chased them. The work was won or lost after the quote, not in it.",
   },
   {
-    title: "Businesses losing hours to manual work",
-    desc: "Follow-up, booking, quoting and admin eat the week. Practical AI and simple systems can take the repetitive work off your staff, without an enterprise budget or an IT department.",
+    title: "Paperwork eats your evenings",
+    desc: "The day belongs to the work customers pay for, so invoicing, scheduling and follow-up land on your evenings and weekends. Sunday night on the couch with a laptop is not a back office. It is a warning sign.",
   },
   {
-    title: "Owner-operators whose phone rings while they work",
-    desc: "You spend the day on appointments, doing the work customers pay for, while calls go to voicemail and booking, invoicing and follow-up pile up for the evening. The Digital Arm takes that front office off your plate: an AI voice assistant on your main number, appointments booked, leads qualified, follow-ups sent.",
+    title: "You need office help you cannot justify hiring",
+    desc: "The admin work is real, but hiring means payroll, training and managing another person. You do not need another job as a manager. You need the work done. That is the gap I fill.",
+  },
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: "Step 1",
+    title: "We look at how the work flows now",
+    desc: "A short working session, and it is free. We trace one job from the first call to the final invoice and find where time and work leak out. You get a plain-language read on what I would fix first, whether you hire me or not.",
+  },
+  {
+    step: "Step 2",
+    title: "You get one first job, with a finish line",
+    desc: "Not a transformation programme and not a twelve-month contract. One named job to fix first, a fixed price in writing, and a clear picture of what done looks like. Small enough to prove itself, real enough to matter.",
+  },
+  {
+    step: "Step 3",
+    title: "I build it, and I stay reachable",
+    desc: "I set it up in your accounts, train you and your crew, and stay the person you call when something needs adjusting. If a system needs babysitting, it was the wrong system, and that is on me to fix.",
   },
 ];
 
@@ -83,6 +101,33 @@ const ENGAGEMENTS = [
   {
     title: "Fractional and ongoing support",
     desc: "Embedded help for a set number of days each week or month: running the pipeline, coaching your salesperson or team, and keeping the new systems working after launch.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Will my customers hate dealing with an AI?",
+    a: "Some will, if it is done badly: loops, canned answers, no way to reach a person. Done properly, it says up front that it is an assistant, handles the routine, and hands anything urgent or unusual to a human, fast. Most owners start with after-hours and overflow calls, the ones going to voicemail today. An honest assistant beats no answer at all.",
+  },
+  {
+    q: "Do I have to change my phone number or my systems?",
+    a: "No. The setup works with your existing number and the tools you already use, and everything is built in your own accounts, so your data stays yours.",
+  },
+  {
+    q: "What will it cost?",
+    a: "That depends on the job, which is why every engagement starts with a fixed price in writing before any work begins. No per-minute surprise bills and no vague retainer you cannot explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
+  },
+  {
+    q: "What happens when it gets something wrong?",
+    a: "We set the guardrails together before anything goes live: it never quotes a price it was not given, it never promises what your business cannot deliver, and anything sensitive gets drafted for your approval instead of sent. And when something needs fixing, you call me, not a support queue.",
+  },
+  {
+    q: "Am I locked into a contract?",
+    a: "No. We start with one job with a finish line. Ongoing help is there if the first job proves itself, and the systems and your data are yours either way.",
+  },
+  {
+    q: "I am not technical. Is this just more software to babysit?",
+    a: "No. Choosing tools that fit a business your size, and setting them up so they run without you, is the work. If a tool needs constant babysitting, it is the wrong tool, and I will say so before you spend money on it.",
   },
 ];
 
@@ -104,13 +149,13 @@ export default function HomePage() {
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
               I am Chris Briden, a Vaughan-based consultant. I spent twenty
               years in enterprise sales and operations at companies like
-              BlackBerry, Red Hat, Docker, Datadog and CloudBees, and now
-              I bring that corporate playbook to small businesses across
-              the GTA. I use AI to operationalize the work that eats an
-              owner's week: rev ops,
-              finance, quoting, invoicing, sales and lead generation, so a
-              business doing too much by hand can scale without hiring a
-              back office.
+              BlackBerry, Red Hat, Docker, Datadog and CloudBees. Now I
+              help small businesses across the GTA fix the work that
+              happens between the jobs: the calls that go unanswered while
+              you are working, the quotes that go quiet, and the invoices
+              that wait until Sunday night. Practical AI and the right
+              technology, set up properly, take that work off your plate,
+              without hiring a back office.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
@@ -143,6 +188,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Trust strip */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid sm:grid-cols-3 gap-4">
+          <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
+            <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
+            One person to call: me
+          </p>
+          <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
+            <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
+            A fixed price in writing before we start
+          </p>
+          <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
+            <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
+            Your systems and your data, in your accounts
+          </p>
+        </div>
+      </section>
+
       {/* Who I help */}
       <section className="bg-mist border-y border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
@@ -152,6 +215,9 @@ export default function HomePage() {
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
             Sound familiar?
           </h2>
+          <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl">
+            For owners in the trades, home services and other appointment-based businesses across the GTA.
+          </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
             {WHO_I_HELP.map((item) => (
               <div key={item.title} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
@@ -160,6 +226,25 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+          Getting started
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+          How it works
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
+          {HOW_IT_WORKS.map((item) => (
+            <div key={item.title} className="border-t-2 border-navy pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">{item.step}</p>
+              <h3 className="font-display text-xl font-bold text-navy-ink mt-2">{item.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -243,6 +328,26 @@ export default function HomePage() {
             Read the full story
             <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-mist border-y border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            Questions
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+            Straight answers to fair questions
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6 mt-10">
+            {FAQS.map((item) => (
+              <div key={item.q} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
+                <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.q}</h3>
+                <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -45,7 +45,7 @@ const PRACTICES = [
     id: "sales",
     title: "Sales",
     intro:
-      "If every deal depends on the owner, the business has a ceiling. I build a sales process your team can run, and coach the people running it. The background is enterprise sales methodology, including MEDDPICC and Command of the Message; the delivery is plain language and practical steps sized for your business.",
+      "If every deal depends on the owner, the business has a ceiling. I build a sales process your team can run, and coach the people running it. The background is twenty years of enterprise selling. The delivery is plain language and practical steps sized for your business.",
     deliverables: [
       "A documented sales process, from first enquiry to closed deal, that does not live only in your head",
       "Hiring and coaching a first salesperson or a small team: what to look for, how to ramp them, how to manage them",
@@ -90,11 +90,12 @@ const DIGITAL_ARM = {
   example:
     "Picture a plumber out on jobs from morning to evening. While they are under a sink, their calls are answered and triaged, new appointments land in the calendar, invoices go out, and yesterday's enquiries get followed up. The same setup serves any owner-operator whose customers book appointments: trades, home services, clinics, studios and more.",
   bullets: [
-    "An AI voice assistant connected to your main business number, answering and triaging front-line calls while you are on a job",
+    "An AI voice assistant connected to your main business number, answering the calls you cannot get to: after hours, overflow, and while you are on a job. It introduces itself honestly as an assistant, books real appointments, and passes emergencies straight to a human.",
     "Automated appointment setting and online booking, including building a website with booking built in if your business needs one",
     "Lead qualification as a regular service: enquiries checked and prioritized, so your time goes to the work most likely to pay",
     "Sales calls taken on behalf of your business where that helps, handled as an ongoing part of the service",
     "Invoicing and customer follow-ups taken care of as routine, instead of piling up for evenings and weekends",
+    "Guardrails we set together: it never quotes a price it was not given, and it never promises what your business cannot deliver.",
   ],
   closing:
     "It is an ongoing managed service for a fee, set up around how your business already runs and refined as we learn what your customers need. You keep doing the work your customers pay for. The digital arm handles the rest.",
@@ -115,7 +116,8 @@ export default function ServicesPage() {
             Practical help for the problems that stall growing businesses.
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
-            Five areas of help for small businesses in the Greater
+            Five areas of help for trades, home services, small retail
+            and other appointment-based businesses in the Greater
             Toronto Area. Engagements are advisory, project-based or ongoing
             support, and every one is scoped around a result you can see.
           </p>
@@ -130,6 +132,78 @@ export default function ServicesPage() {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Where most businesses start */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
+          Where most businesses start
+        </h2>
+        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">
+          Most owners do not need everything at once. They need one painful job fixed properly, then the next. This is the order that usually works:
+        </p>
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
+          <div className="border-t-2 border-navy pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Step 1</p>
+            <h3 className="font-display text-xl font-bold text-navy-ink mt-2">Missed-call text-back</h3>
+            <p className="text-ink-soft leading-relaxed mt-2.5">
+              Every call you miss gets an instant text back, so the job does not quietly go to the next company on the list. Simple, cheap, and it works from day one. For many businesses this is the right first fix, before any AI at all.
+            </p>
+          </div>
+          <div className="border-t-2 border-navy pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Step 2</p>
+            <h3 className="font-display text-xl font-bold text-navy-ink mt-2">After-hours and overflow answering</h3>
+            <p className="text-ink-soft leading-relaxed mt-2.5">
+              When you cannot get to the phone, evenings, weekends, or mid-job, calls are answered, real appointments are booked into your calendar, and emergencies are passed straight to a human. This is the Digital Arm, below.
+            </p>
+          </div>
+          <div className="border-t-2 border-navy pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Step 3</p>
+            <h3 className="font-display text-xl font-bold text-navy-ink mt-2">Quote follow-up and invoicing routines</h3>
+            <p className="text-ink-soft leading-relaxed mt-2.5">
+              The quotes you already sent get followed up politely and persistently, and invoices go out on time instead of Sunday night. Evenings start coming back.
+            </p>
+          </div>
+        </div>
+        <p className="text-ink-soft leading-relaxed mt-10 max-w-3xl">
+          One job at a time, each with a finish line. When the first one proves itself, we talk about the second.
+        </p>
+      </section>
+
+      {/* Digital Arm */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+        <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+            {DIGITAL_ARM.eyebrow}
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">
+            {DIGITAL_ARM.title}
+          </h2>
+          <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
+            {DIGITAL_ARM.intro}
+          </p>
+          <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
+            {DIGITAL_ARM.example}
+          </p>
+          <ul className="mt-7 grid sm:grid-cols-2 gap-x-10 gap-y-3.5">
+            {DIGITAL_ARM.bullets.map((item) => (
+              <li key={item} className="flex gap-3 leading-relaxed text-white/85">
+                <CheckCircle2 className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-white/75 leading-relaxed mt-7 max-w-3xl">
+            {DIGITAL_ARM.closing}
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white text-navy-deep font-semibold hover:bg-mist transition mt-8"
+          >
+            Talk about the Digital Arm
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
@@ -166,43 +240,42 @@ export default function ServicesPage() {
                 </ul>
               </div>
             </div>
-            {practice.id === "ai" && (
-              <div className="mt-12 bg-navy-ink text-white rounded-lg p-6 sm:p-10">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-                  {DIGITAL_ARM.eyebrow}
-                </p>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold mt-3">
-                  {DIGITAL_ARM.title}
-                </h3>
-                <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
-                  {DIGITAL_ARM.intro}
-                </p>
-                <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
-                  {DIGITAL_ARM.example}
-                </p>
-                <ul className="mt-7 grid sm:grid-cols-2 gap-x-10 gap-y-3.5">
-                  {DIGITAL_ARM.bullets.map((item) => (
-                    <li key={item} className="flex gap-3 leading-relaxed text-white/85">
-                      <CheckCircle2 className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-white/75 leading-relaxed mt-7 max-w-3xl">
-                  {DIGITAL_ARM.closing}
-                </p>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white text-navy-deep font-semibold hover:bg-mist transition mt-8"
-                >
-                  Talk about the Digital Arm
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            )}
           </div>
         </section>
       ))}
+
+      {/* Straight answers */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <h2 className="font-display text-3xl font-bold text-navy-ink">
+          Straight answers
+        </h2>
+        <div className="grid sm:grid-cols-2 gap-6 mt-8">
+          <div className="border border-line rounded-lg p-6">
+            <p className="text-ink-soft leading-relaxed">
+              <span className="font-semibold text-navy-deep">No surprises on price.</span>{" "}
+              Every engagement is scoped and quoted as a fixed price in writing before work starts, so you always know what you are paying for.
+            </p>
+          </div>
+          <div className="border border-line rounded-lg p-6">
+            <p className="text-ink-soft leading-relaxed">
+              <span className="font-semibold text-navy-deep">One job first.</span>{" "}
+              We start with a single job with a finish line, prove it, and only then talk about more.
+            </p>
+          </div>
+          <div className="border border-line rounded-lg p-6">
+            <p className="text-ink-soft leading-relaxed">
+              <span className="font-semibold text-navy-deep">Yours, in your accounts.</span>{" "}
+              Systems are set up in your accounts with your data. If we ever stop working together, everything keeps running and stays with you.
+            </p>
+          </div>
+          <div className="border border-line rounded-lg p-6">
+            <p className="text-ink-soft leading-relaxed">
+              <span className="font-semibold text-navy-deep">Honest fit.</span>{" "}
+              Sometimes the right first fix is not AI at all. If a simple text-back or a settings change solves your problem, I will tell you that instead of selling you a build.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Engagement models */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">

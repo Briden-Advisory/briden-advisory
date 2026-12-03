@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
-import { MapPin, MessagesSquare, ClipboardList, Handshake } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,24 +10,6 @@ export const metadata: Metadata = {
     "Contact Briden Advisory, Chris Briden's Vaughan-based consulting practice for small businesses across the Greater Toronto Area. Practical AI, lead generation, sales process and strategy help.",
   alternates: { canonical: "https://bridenadvisory.com/contact" },
 };
-
-const NEXT_STEPS = [
-  {
-    icon: MessagesSquare,
-    title: "You send a note",
-    desc: "A few lines about your business and where things feel stuck. The form on this page is all it takes.",
-  },
-  {
-    icon: ClipboardList,
-    title: "I reply personally",
-    desc: "Every enquiry gets a personal reply with an honest first read: whether I can help, and what I would look at first.",
-  },
-  {
-    icon: Handshake,
-    title: "We scope it together",
-    desc: "If it is a fit, we agree on a shape: advisory, a defined project, or ongoing support, with a clear outcome and a clear price before any work starts.",
-  },
-];
 
 export default function ContactPage() {
   return (
@@ -50,6 +32,21 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink">What happens next</h2>
+        <div className="grid md:grid-cols-3 gap-6 mt-8">
+          <div className="border-t-2 border-navy pt-5">
+            <p className="text-ink-soft leading-relaxed">1. I read it myself and reply personally. No assistant, no auto-responder sequence.</p>
+          </div>
+          <div className="border-t-2 border-navy pt-5">
+            <p className="text-ink-soft leading-relaxed">2. If it sounds like a fit, we have a short call and I look at how the work flows in your business today.</p>
+          </div>
+          <div className="border-t-2 border-navy pt-5">
+            <p className="text-ink-soft leading-relaxed">3. You get a plain-language plan: the first job I would fix, a fixed price, and a finish line. Read it, sit with it, decide. No pitch deck and no pressure.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-[1.5fr_1fr] gap-12">
         <ContactForm />
 
@@ -65,23 +62,6 @@ export default function ContactPage() {
               project work runs fine over video calls; for ongoing support I
               am on site where it helps.
             </p>
-          </div>
-          <div>
-            <h2 className="font-display text-xl font-bold text-navy-ink">What happens next</h2>
-            <div className="mt-4 space-y-5">
-              {NEXT_STEPS.map((step) => {
-                const Icon = step.icon;
-                return (
-                  <div key={step.title} className="flex gap-3.5">
-                    <Icon className="w-5 h-5 text-navy shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-navy-deep">{step.title}</p>
-                      <p className="text-sm text-ink-soft leading-relaxed mt-1">{step.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
           </div>
           <div className="bg-mist border border-line rounded-lg p-5">
             <h2 className="font-display text-lg font-bold text-navy-ink">Engagement shapes</h2>
