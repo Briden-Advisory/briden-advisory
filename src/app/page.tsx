@@ -7,28 +7,20 @@ import { ArrowRight } from "lucide-react";
 
 const PROOF_STATS = [
   {
-    figure: "15+ years",
-    label: "In enterprise sales and sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker",
+    figure: "20+ years",
+    label: "Experience in technology and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker",
   },
   {
-    figure: "Managed multi-million dollar regions",
-    label: "Ran Canada as a sales region for several large software and technology companies.",
+    figure: "Growth",
+    label: "Ran Canada as a growth region for several large software and technology companies.",
   },
   {
     figure: "A tech stack that fits",
-    label: "Guiding businesses to the right technology for each job, AI or proven tools, assembled into a back office that runs itself.",
+    label: "Guiding businesses to the right technology for each job.",
   },
   {
-    figure: "Successful transformations",
-    label: "Led modernization and digital transformation programs at small, medium and large organizations across Canada.",
-  },
-  {
-    figure: "Partnerships that grow business",
-    label: "Helped organizations establish partnerships in the Toronto region.",
-  },
-  {
-    figure: "Strong GTA network",
-    label: "Strong network in the business community in the GTA.",
+    figure: "Outcomes Delivered",
+    label: "Led modernization and digital transformation programs from start-ups to large organizations across Canada.",
   },
 ];
 
@@ -234,7 +226,7 @@ export default function HomePage() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mt-10">
             The background behind the advice
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
             {PROOF_STATS.map((stat) => (
               <div key={stat.figure}>
                 <p className="font-display text-2xl font-bold text-white leading-tight">
