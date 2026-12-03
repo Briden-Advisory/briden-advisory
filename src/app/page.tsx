@@ -146,6 +146,15 @@ export default function HomePage() {
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-5">
               I help small businesses scale with AI.
             </h1>
+            <div className="md:hidden text-center mt-6">
+              <Image
+                src="/chris-briden.jpg"
+                alt="Chris Briden"
+                width={150}
+                height={150}
+                className="rounded-full border border-line shadow-sm mx-auto"
+              />
+            </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
               I am Chris Briden, a Vaughan-based consultant. I spent twenty
               years in enterprise sales and operations at companies like
@@ -157,15 +166,6 @@ export default function HomePage() {
               technology, set up properly, take that work off your plate,
               without hiring a back office.
             </p>
-            <div className="md:hidden text-center mt-8">
-              <Image
-                src="/chris-briden.jpg"
-                alt="Chris Briden"
-                width={150}
-                height={150}
-                className="rounded-full border border-line shadow-sm mx-auto"
-              />
-            </div>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
                 href="/contact"
