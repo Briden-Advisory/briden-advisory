@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Briden Advisory | Consulting for GTA Small Businesses: Sales, Marketing, Strategy and AI",
+    default: "Briden Advisory | AI Consulting for Small Businesses",
     template: "%s | Briden Advisory",
   },
   description:
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
-    title: "Briden Advisory | Consulting for GTA Small Businesses",
+    title: "Briden Advisory | AI Consulting for Small Businesses",
     description:
       "Practical AI, lead generation, sales process and strategy help for small businesses across the Greater Toronto Area, backed by twenty years of enterprise sales leadership.",
     url: "https://bridenadvisory.com",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Briden Advisory | Consulting for GTA Small Businesses",
+    title: "Briden Advisory | AI Consulting for Small Businesses",
     description:
       "Practical AI, lead generation, sales process and strategy help for GTA small businesses.",
   },

@@ -24,7 +24,7 @@ export default function Navbar() {
               Briden Advisory
             </span>
             <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-navy mt-1">
-              Sales · Marketing · Strategy · AI
+              AI Consulting for Small Businesses
             </span>
           </Link>
 

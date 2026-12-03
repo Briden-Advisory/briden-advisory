@@ -26,7 +26,7 @@ export default function Footer() {
               Briden Advisory
             </p>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
-              Consulting for Small Businesses
+              AI Consulting for Small Businesses
             </p>
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
               Practical AI, lead generation, sales process and strategy help
