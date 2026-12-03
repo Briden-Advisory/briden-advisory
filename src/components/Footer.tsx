@@ -22,7 +22,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2">
             <p className="font-display text-2xl font-bold text-white leading-none">
-              Chris Briden
+              Briden Advisory
             </p>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
               Consulting for Small and Medium Businesses
@@ -30,7 +30,7 @@ export default function Footer() {
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
               Practical AI, lead generation, sales process and strategy help
               for small and medium businesses, backed by fifteen years of
-              enterprise sales leadership.
+              enterprise sales leadership. Founded and run by Chris Briden.
             </p>
             <p className="text-sm text-white/60 mt-4">
               Based in Vaughan, Ontario, serving the Greater Toronto Area.
@@ -69,8 +69,14 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 mt-10 pt-6 text-xs text-white/40">
-          &copy; 2026 Chris Briden. All rights reserved.
+        <div className="border-t border-white/10 mt-10 pt-6 text-xs text-white/40 flex flex-wrap gap-x-5 gap-y-2">
+          <span>&copy; 2026 Briden Advisory. All rights reserved.</span>
+          <Link href="/privacy" className="hover:text-white transition">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-white transition">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>

@@ -8,8 +8,8 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Chris Briden: fifteen years of enterprise sales and leadership across BlackBerry, Red Hat, New Relic, CloudBees and Docker, now applied to small and medium businesses across the Greater Toronto Area. Honours BBA, Wilfrid Laurier University.",
-  alternates: { canonical: "https://jointhecarry.com/about" },
+    "About Briden Advisory and its founder, Chris Briden: fifteen years of enterprise sales and leadership across BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker, now applied to small and medium businesses across the Greater Toronto Area. Honours BBA, Wilfrid Laurier University.",
+  alternates: { canonical: "https://bridenadvisory.com/about" },
 };
 
 const TIMELINE = [
@@ -28,10 +28,19 @@ const TIMELINE = [
     period: "2020 to 2025",
     points: [
       "Ran Canada as a sales region: a roughly $4M enterprise business growing 25% year over year",
-      "Attainment of 110% in FY23 and 120% in FY24",
+      "Delivered revenue growth across the region year after year",
       "Recruited and onboarded the Canadian channel, cloud and systems integrator partner ecosystem",
       "Led DevOps modernization programs at Canada's largest banks and enterprises",
       "Hired, onboarded and coached the local sales team; built an AI landing playbook and secured key new logos",
+    ],
+  },
+  {
+    company: "Datadog",
+    role: "Sales, public sector accounts",
+    period: "A shorter stop",
+    points: [
+      "Worked with public sector clients, where purchasing runs through formal RFP responses, procurement rules and fixed evaluation criteria",
+      "First-hand experience of how government buying decisions get made, and what a strong proposal has to answer",
     ],
   },
   {
@@ -40,7 +49,7 @@ const TIMELINE = [
     period: "2019 to 2020",
     points: [
       "Promoted to senior enterprise account executive within six months",
-      "Finished FY20 at 110% of quota across a portfolio of 15 enterprise accounts",
+      "Ran a portfolio of 15 enterprise accounts",
     ],
   },
   {
@@ -48,8 +57,8 @@ const TIMELINE = [
     role: "Enterprise Account Executive",
     period: "2012 to 2019",
     points: [
-      "Winner's Circle in FY15, FY16 and FY18; consistently in the top 20% of the sales team",
-      "160% of a $4.0M quota in FY18; 121% in FY15 (ranked first) and 106% in FY16 (ranked second)",
+      "Repeatedly recognized as one of the top sellers on the sales team, year after year",
+      "Grew the territory steadily across seven years, through new logos, renewals and expansion",
       "Largest new-logo deal of the year in FY14: $800K with a major insurer",
       "Largest professional services deal of the year in FY16: $1M in financial services",
     ],
@@ -60,7 +69,7 @@ const TIMELINE = [
     period: "2009 to 2012",
     points: [
       "Co-selling with reseller partners across the channel",
-      "153% of quota in FY09; named Channel Rep of the Quarter twice",
+      "Named Channel Rep of the Quarter twice",
       "Closed the largest net-new services contract of 2009, at $140K",
     ],
   },
@@ -108,15 +117,19 @@ export default function AboutPage() {
                 I have spent more than fifteen years in enterprise B2B sales,
                 always where the deals are complex and the buying committees
                 are large: infrastructure, DevOps and developer platforms sold
-                to banks, insurers and large enterprises.
+                to banks, insurers, public sector organizations and large
+                enterprises.
               </p>
               <p>
                 The through line is building. At Red Hat it was a territory
-                that finished at 160% of a $4.0M quota. At CloudBees it was a
-                whole country: I ran Canada as a region, hired the team,
-                recruited the partners and grew the business 25% year over
-                year. At Docker I carry strategic accounts across Canada and
-                New England.
+                I grew year after year. At CloudBees it was a whole country:
+                I ran Canada as a region, hired the team, recruited the
+                partners and grew the business 25% year over year. At
+                Datadog, a shorter stop, I worked with public sector
+                clients, which is where I learned how government buying
+                actually works from the seller's side of the table. At
+                Docker I carry strategic accounts across Canada and New
+                England.
               </p>
               <p>
                 Here is what I have learned from that career: the disciplines

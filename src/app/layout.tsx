@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const GA_MEASUREMENT_ID = "G-LXXF8H2W9S";
-
 export const metadata: Metadata = {
   title: {
-    default: "Chris Briden | Consulting for GTA Small and Medium Businesses: Sales, Marketing, Strategy and AI",
-    template: "%s | Chris Briden",
+    default: "Briden Advisory | Consulting for GTA Small and Medium Businesses: Sales, Marketing, Strategy and AI",
+    template: "%s | Briden Advisory",
   },
   description:
-    "Chris Briden is a Vaughan-based consultant helping small and medium businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Fifteen years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, CloudBees and Docker.",
+    "Briden Advisory is Chris Briden's Vaughan-based consulting practice, helping small and medium businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Fifteen years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   keywords: [
     "small business consultant GTA",
     "business consultant Vaughan",
@@ -20,38 +17,45 @@ export const metadata: Metadata = {
     "sales process consulting",
     "fractional sales help",
     "Toronto small business growth",
+    "Briden Advisory",
     "Chris Briden",
   ],
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
-    title: "Chris Briden | Consulting for GTA Small and Medium Businesses",
+    title: "Briden Advisory | Consulting for GTA Small and Medium Businesses",
     description:
       "Practical AI, lead generation, sales process and strategy help for small and medium businesses across the Greater Toronto Area, backed by fifteen years of enterprise sales leadership.",
-    url: "https://jointhecarry.com",
-    siteName: "Chris Briden Consulting",
+    url: "https://bridenadvisory.com",
+    siteName: "Briden Advisory",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Chris Briden | Consulting for GTA Small and Medium Businesses",
+    title: "Briden Advisory | Consulting for GTA Small and Medium Businesses",
     description:
       "Practical AI, lead generation, sales process and strategy help for GTA small and medium businesses.",
-  },
-  verification: {
-    google: "cDFlPVDQRnk01XtKzS3e5RA2HScHB-HVssCPKx3H-qg",
   },
 };
 
 // JSON-LD structured data
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Chris Briden",
-  jobTitle: "Business Consultant",
+  "@type": "ProfessionalService",
+  name: "Briden Advisory",
+  url: "https://bridenadvisory.com",
   description:
-    "Consultant to small and medium businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Fifteen years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, CloudBees and Docker.",
+    "Consulting for small and medium businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Founded by Chris Briden, whose background is fifteen years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+  founder: {
+    "@type": "Person",
+    name: "Chris Briden",
+    jobTitle: "Business Consultant",
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Wilfrid Laurier University",
+    },
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Vaughan",
@@ -59,16 +63,13 @@ const jsonLd = {
     addressCountry: "CA",
   },
   areaServed: "Greater Toronto Area",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Wilfrid Laurier University",
-  },
   knowsAbout: [
     "Small business growth",
     "AI implementation for small business",
     "Lead generation",
     "Sales process design",
     "Go-to-market strategy",
+    "Public sector selling and RFP responses",
     "Enterprise sales",
     "MEDDPICC",
   ],
@@ -88,18 +89,6 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-paper text-ink antialiased">
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
         {children}
         <Toaster position="bottom-right" richColors />
       </body>

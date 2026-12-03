@@ -17,10 +17,11 @@ function getResend(): Resend {
 }
 
 // Where enquiries are delivered. Set CONTACT_TO_EMAIL in the Vercel
-// project settings to change the destination; the default is the site
-// account inbox. This address is never published on the site.
-const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "jointhecarry@gmail.com";
-const FROM_EMAIL = "Chris Briden Consulting <noreply@jointhecarry.com>";
+// project settings to change the destination; the default matches the
+// production CONTACT_TO_EMAIL variable. This address is never published
+// on the site.
+const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "cbriden@gmail.com";
+const FROM_EMAIL = "Briden Advisory <noreply@bridenadvisory.com>";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

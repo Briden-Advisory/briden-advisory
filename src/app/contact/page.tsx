@@ -7,8 +7,8 @@ import { MapPin, MessagesSquare, ClipboardList, Handshake } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Chris Briden, a Vaughan-based consultant for small and medium businesses across the Greater Toronto Area. Practical AI, lead generation, sales process and strategy help.",
-  alternates: { canonical: "https://jointhecarry.com/contact" },
+    "Contact Briden Advisory, Chris Briden's Vaughan-based consulting practice for small and medium businesses across the Greater Toronto Area. Practical AI, lead generation, sales process and strategy help.",
+  alternates: { canonical: "https://bridenadvisory.com/contact" },
 };
 
 const NEXT_STEPS = [

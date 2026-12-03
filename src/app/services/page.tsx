@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Consulting services for GTA small and medium businesses: practical AI for operations and lead generation, go-to-market and pipeline building, sales process and coaching, and business strategy for growth and new markets.",
-  alternates: { canonical: "https://jointhecarry.com/services" },
+  alternates: { canonical: "https://bridenadvisory.com/services" },
 };
 
 const PRACTICES = [
@@ -22,6 +22,7 @@ const PRACTICES = [
       "Automated appointment booking and follow-up, so enquiries never sit unanswered overnight",
       "Lead generation support: research, outreach preparation and follow-up that keep your pipeline moving",
       "AI-assisted workflows for quoting, proposals, inbox and admin that give staff hours back each week",
+      "RFP and proposal support for businesses that sell to government: using AI to research, draft and organize proposal responses faster, while keeping the detail procurement teams score on",
       "Tool selection and setup matched to a small business budget and the systems you already use",
       "Staff training, so the tools actually get used after the setup is done",
     ],
@@ -37,6 +38,7 @@ const PRACTICES = [
       "Lead generation campaigns a small business can actually run and sustain, week after week",
       "Fixing a stalled pipeline: finding where enquiries leak away and rebuilding the flow",
       "Partner and referral ecosystems: other businesses that send you customers, set up deliberately",
+      "Selling to the public sector: how government procurement works, how RFPs are evaluated, and how to build public sector work into your pipeline if your customers include government",
     ],
   },
   {

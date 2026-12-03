@@ -1,4 +1,4 @@
-// src/app/page.tsx: Chris Briden, Consulting for GTA Small and Medium Businesses (Home)
+// src/app/page.tsx: Briden Advisory, Consulting for GTA Small and Medium Businesses (Home)
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -8,15 +8,15 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 const PROOF_STATS = [
   {
     figure: "15+ years",
-    label: "In enterprise sales and sales leadership at BlackBerry, Red Hat, New Relic, CloudBees and Docker",
+    label: "In enterprise sales and sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker",
   },
   {
     figure: "$4M region",
     label: "Ran Canada as a sales region at CloudBees, growing the business 25% year over year",
   },
   {
-    figure: "160% of a $4.0M quota",
-    label: "At Red Hat in FY18, with Winner's Circle honours in FY15, FY16 and FY18",
+    figure: "Every size of business",
+    label: "From Canada's largest banks and public sector organizations to owner-led companies: revenue growth, streamlined operations, digital transformation",
   },
   {
     figure: "Now in the GTA",
@@ -81,9 +81,10 @@ const TRACK_RECORD = [
   "Ran Canada as a sales region at CloudBees: a roughly $4M enterprise business growing 25% year over year, with a locally hired and coached sales team",
   "Recruited and onboarded the Canadian channel, cloud and systems integrator partners behind that growth",
   "Led DevOps modernization programs at Canada's largest banks and enterprises",
-  "Hit 160% of a $4.0M quota at Red Hat in FY18; ranked first in FY15 at 121% and second in FY16 at 106%",
-  "Closed Red Hat's largest new-logo deal of FY14 ($800K, a major insurer) and its largest professional services deal of FY16 ($1M, financial services)",
-  "Promoted to senior enterprise account executive within six months at New Relic, finishing FY20 at 110% of quota",
+  "Grew a Red Hat territory year after year, closing the largest new-logo deal of FY14 ($800K, a major insurer) and the largest professional services deal of FY16 ($1M, financial services)",
+  "Repeatedly recognized as one of the top sellers on the Red Hat team across multiple years",
+  "Worked with public sector clients at Datadog, where buying runs through formal RFP responses and procurement rules",
+  "Promoted to senior enterprise account executive within six months at New Relic, across a portfolio of 15 enterprise accounts",
   "Named Channel Rep of the Quarter twice at BlackBerry and closed the largest net-new services contract of 2009",
 ];
 
