@@ -220,7 +220,11 @@ export default function AboutPage() {
               source, not an afterthought; forecast discipline; and AI used as
               a working tool. I run my own operation with AI tooling daily,
               and I sell AI governance into enterprises, so the AI advice
-              comes from practice on both sides of the table.
+              comes from practice on both sides of the table. Fifteen years
+              of selling has also meant working alongside many resellers,
+              systems integrators and technology stacks, which is where the
+              procurement and partner advisory work comes from: I know how
+              the selling side builds its prices, because it was my side.
             </p>
           </div>
         </div>

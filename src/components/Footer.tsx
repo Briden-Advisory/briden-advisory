@@ -11,6 +11,7 @@ const PRACTICES = [
   { label: "AI for Your Business", href: "/services#ai" },
   { label: "Go-to-Market and Leads", href: "/services#go-to-market" },
   { label: "Sales", href: "/services#sales" },
+  { label: "Technology Procurement", href: "/services#procurement" },
   { label: "Business Strategy", href: "/services#strategy" },
 ];
 

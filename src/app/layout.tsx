@@ -70,6 +70,7 @@ const jsonLd = {
     "Sales process design",
     "Go-to-market strategy",
     "Public sector selling and RFP responses",
+    "Technology procurement and vendor negotiation",
     "Enterprise sales",
     "MEDDPICC",
   ],

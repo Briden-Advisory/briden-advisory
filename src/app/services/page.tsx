@@ -55,6 +55,19 @@ const PRACTICES = [
     ],
   },
   {
+    id: "procurement",
+    title: "Technology Procurement and Advisory",
+    intro:
+      "Every business buys technology: cloud services, software subscriptions, hardware, managed services. The people selling it negotiate deals like yours every week; most buyers do it once every few years. I have sat on the selling side of these deals for more than fifteen years, at software companies, resellers and systems integrators. Now I sit on your side of the table.",
+    deliverables: [
+      "Vendor negotiation and renewals: contracts with major technology vendors such as AWS, Microsoft, Google, Cisco and Dell, reviewed and negotiated by someone who knows how the selling side prices and structures deals",
+      "Hardware purchases and managed services renewals, negotiated properly instead of rolling over at the first price quoted",
+      "Technology selection for a transformation or a new product launch: which platforms and products actually fit your team, your budget and your plans",
+      "Partner advisory: researching and assessing systems integrators, including boutique firms, open source technologies and SaaS providers, before you commit to one",
+      "Specialists from my network brought in where a project needs depth, working alongside your own team rather than replacing it",
+    ],
+  },
+  {
     id: "strategy",
     title: "Business Strategy",
     intro:
@@ -84,7 +97,7 @@ export default function ServicesPage() {
             Practical help for the problems that stall growing businesses.
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
-            Four areas of help for small and medium businesses in the Greater
+            Five areas of help for small and medium businesses in the Greater
             Toronto Area. Engagements are advisory, project-based or ongoing
             support, and every one is scoped around a result you can see.
           </p>

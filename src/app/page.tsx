@@ -41,6 +41,11 @@ const PRACTICES = [
     desc: "A sales process that does not depend on the owner being in every deal. Hiring and coaching a first salesperson or small team, and the deal discipline that turns quotes into closed business.",
   },
   {
+    title: "Technology Procurement and Advisory",
+    href: "/services#procurement",
+    desc: "Buying technology without overpaying for it: negotiating and renewing vendor, hardware and managed services contracts, and choosing the right technology and partners for a transformation or launch. Fifteen years on the selling side, now working for the buyer.",
+  },
+  {
     title: "Business Strategy",
     href: "/services#strategy",
     desc: "Growth planning, entering new markets and building the team and partner network to support it, decided with evidence instead of guesswork.",
@@ -168,7 +173,7 @@ export default function HomePage() {
           How I help
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-          Four ways we can work on your business
+          Five ways we can work on your business
         </h2>
         <div className="grid sm:grid-cols-2 gap-6 mt-10">
           {PRACTICES.map((practice) => (
