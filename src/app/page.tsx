@@ -153,19 +153,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Credibility strip */}
-      <section className="bg-mist border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      {/* Who I help */}
+      <section className="bg-mist border-y border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            The background behind the advice
+            Who I help
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
-            {PROOF_STATS.map((stat) => (
-              <div key={stat.figure}>
-                <p className="font-display text-2xl font-bold text-navy-ink leading-tight">
-                  {stat.figure}
-                </p>
-                <p className="text-sm text-ink-soft leading-relaxed mt-2">{stat.label}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+            Sound familiar?
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+            {WHO_I_HELP.map((item) => (
+              <div key={item.title} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
+                <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.title}</h3>
+                <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -200,20 +201,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Who I help */}
-      <section className="bg-mist border-y border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      {/* Credibility strip */}
+      <section className="bg-mist border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            Who I help
+            The background behind the advice
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-            Sound familiar?
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-            {WHO_I_HELP.map((item) => (
-              <div key={item.title} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
-                <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.title}</h3>
-                <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.desc}</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+            {PROOF_STATS.map((stat) => (
+              <div key={stat.figure}>
+                <p className="font-display text-2xl font-bold text-navy-ink leading-tight">
+                  {stat.figure}
+                </p>
+                <p className="text-sm text-ink-soft leading-relaxed mt-2">{stat.label}</p>
               </div>
             ))}
           </div>
