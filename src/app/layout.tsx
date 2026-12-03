@@ -7,59 +7,37 @@ const GA_MEASUREMENT_ID = "G-LXXF8H2W9S";
 
 export const metadata: Metadata = {
   title: {
-    default: "The Carry Collective — Gear Reviews & Buyer's Guides",
-    template: "%s | The Carry Collective",
+    default: "Chris Briden | Consulting for GTA Small and Medium Businesses: Sales, Marketing, Strategy and AI",
+    template: "%s | Chris Briden",
   },
   description:
-    "Field notes on the gear you carry. Expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
+    "Chris Briden is a Vaughan-based consultant helping small and medium businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Fifteen years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, CloudBees and Docker.",
   keywords: [
-    "everyday carry",
-    "EDC",
-    "EDC reviews",
-    "gear reviews",
-    "carry culture",
-    "backpack reviews",
-    "travel carry",
-    "rucking gear",
-    "carry-on luggage",
-    "sling bags",
-    "pocket knife reviews",
-    "flashlight reviews",
-    "carry collective",
-    "best EDC gear",
-    "rucking community",
+    "small business consultant GTA",
+    "business consultant Vaughan",
+    "AI for small business",
+    "lead generation consultant",
+    "sales process consulting",
+    "fractional sales help",
+    "Toronto small business growth",
+    "Chris Briden",
   ],
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32" },
-      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
-    title: "The Carry Collective — Gear Reviews & Buyer's Guides",
+    title: "Chris Briden | Consulting for GTA Small and Medium Businesses",
     description:
-      "Field notes on the gear you carry. Reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
+      "Practical AI, lead generation, sales process and strategy help for small and medium businesses across the Greater Toronto Area, backed by fifteen years of enterprise sales leadership.",
     url: "https://jointhecarry.com",
-    siteName: "The Carry Collective",
+    siteName: "Chris Briden Consulting",
     type: "website",
-    images: [
-      {
-        url: "https://jointhecarry.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "The Carry Collective — Gear Reviews & Buyer's Guides",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "The Carry Collective — Gear Reviews & Buyer's Guides",
+    card: "summary",
+    title: "Chris Briden | Consulting for GTA Small and Medium Businesses",
     description:
-      "Field notes on the gear you carry. Reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
-    images: ["https://jointhecarry.com/og-image.png"],
-  },
-  alternates: {
-    canonical: "https://jointhecarry.com",
+      "Practical AI, lead generation, sales process and strategy help for GTA small and medium businesses.",
   },
   verification: {
     google: "cDFlPVDQRnk01XtKzS3e5RA2HScHB-HVssCPKx3H-qg",
@@ -69,32 +47,31 @@ export const metadata: Metadata = {
 // JSON-LD structured data
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "The Carry Collective",
-  url: "https://jointhecarry.com",
-  logo: "https://jointhecarry.com/logo.png",
+  "@type": "Person",
+  name: "Chris Briden",
+  jobTitle: "Business Consultant",
   description:
-    "Field notes on the gear you carry. Expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
-  sameAs: [
-    "https://www.instagram.com/thecarrycollective/",
-    "https://www.facebook.com/profile.php?id=61587984548075",
-    "https://x.com/jointhecarry",
-  ],
-  foundingDate: "2024",
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    url: "https://jointhecarry.com",
+    "Consultant to small and medium businesses in the Greater Toronto Area: practical AI, go-to-market and lead generation, sales process and business strategy. Fifteen years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, CloudBees and Docker.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Vaughan",
+    addressRegion: "Ontario",
+    addressCountry: "CA",
   },
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "The Carry Collective",
-  url: "https://jointhecarry.com",
-  description:
-    "Expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
+  areaServed: "Greater Toronto Area",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Wilfrid Laurier University",
+  },
+  knowsAbout: [
+    "Small business growth",
+    "AI implementation for small business",
+    "Lead generation",
+    "Sales process design",
+    "Go-to-market strategy",
+    "Enterprise sales",
+    "MEDDPICC",
+  ],
 };
 
 export default function RootLayout({
@@ -103,18 +80,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-CA">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
       </head>
-      <body className="bg-cream text-ink antialiased">
+      <body className="bg-paper text-ink antialiased">
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"

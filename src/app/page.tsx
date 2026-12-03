@@ -1,304 +1,283 @@
-// src/app/page.tsx — The Carry Collective Homepage
+// src/app/page.tsx: Chris Briden, Consulting for GTA Small and Medium Businesses (Home)
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import NewsletterBand from "@/components/NewsletterBand";
-import ArticleCard from "@/components/ArticleCard";
-import { ArrowRight, BookOpen, Compass, Star } from "lucide-react";
-import { PILLAR_CARDS } from "@/lib/images";
-import {
-  getAllArticles,
-  getArticlesByPillar,
-  getFeaturedArticles,
-  type Pillar,
-} from "@/lib/content";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const PILLARS: {
-  title: string;
-  subtitle: string;
-  desc: string;
-  href: string;
-  pillar: Pillar;
-  image: string;
-  isNew?: boolean;
-}[] = [
+const PROOF_STATS = [
   {
-    title: "EDC",
-    subtitle: "Everyday Carry",
-    desc: "Knives, flashlights, multi-tools, pens, and wallets — the gear in your pockets.",
-    href: "/edc",
-    pillar: "edc",
-    image: PILLAR_CARDS.edc,
+    figure: "15+ years",
+    label: "In enterprise sales and sales leadership at BlackBerry, Red Hat, New Relic, CloudBees and Docker",
   },
   {
-    title: "Bags",
-    subtitle: "Carry Systems",
-    desc: "Backpacks, slings, messengers, and duffels — how you haul your world.",
-    href: "/bags",
-    pillar: "bags",
-    image: PILLAR_CARDS.bags,
+    figure: "$4M region",
+    label: "Ran Canada as a sales region at CloudBees, growing the business 25% year over year",
   },
   {
-    title: "Camping & Outdoors",
-    subtitle: "New",
-    desc: "Tents, sleep systems, camp kitchens, and the gear that gets you outside.",
-    href: "/camping",
-    pillar: "camping",
-    image: PILLAR_CARDS.camping,
-    isNew: true,
+    figure: "160% of a $4.0M quota",
+    label: "At Red Hat in FY18, with Winner's Circle honours in FY15, FY16 and FY18",
   },
   {
-    title: "Travel",
-    subtitle: "On The Move",
-    desc: "Carry-on luggage, one-bag packing, and guides for moving well.",
-    href: "/travel",
-    pillar: "travel",
-    image: PILLAR_CARDS.travel,
-  },
-  {
-    title: "Tech Carry",
-    subtitle: "New",
-    desc: "Pouches, chargers, adapters, and slings for the gear that runs your day.",
-    href: "/tech-carry",
-    pillar: "tech-carry",
-    image: PILLAR_CARDS["tech-carry"],
-    isNew: true,
-  },
-  {
-    title: "Ruck",
-    subtitle: "Loaded Carry",
-    desc: "Rucksacks, weighted vests, plates, and training plans.",
-    href: "/ruck",
-    pillar: "ruck",
-    image: PILLAR_CARDS.ruck,
+    figure: "Now in the GTA",
+    label: "Bringing that playbook to small and medium businesses across the Greater Toronto Area",
   },
 ];
 
-export default function HomePage() {
-  const featured = getFeaturedArticles(undefined, 6);
-  const latest = getAllArticles().slice(0, 9);
-  const counts = Object.fromEntries(
-    PILLARS.map((p) => [p.pillar, getArticlesByPillar(p.pillar).length])
-  ) as Record<Pillar, number>;
+const PRACTICES = [
+  {
+    title: "AI for Operations and Growth",
+    href: "/services#ai",
+    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back.",
+  },
+  {
+    title: "Go-to-Market and Lead Generation",
+    href: "/services#go-to-market",
+    desc: "A clear offer and a visible presence in your market: building a pipeline from scratch, or fixing one that has stalled, using channels a business your size can actually run.",
+  },
+  {
+    title: "Sales",
+    href: "/services#sales",
+    desc: "A sales process that does not depend on the owner being in every deal. Hiring and coaching a first salesperson or small team, and the deal discipline that turns quotes into closed business.",
+  },
+  {
+    title: "Business Strategy",
+    href: "/services#strategy",
+    desc: "Growth planning, entering new markets and building the team and partner network to support it, decided with evidence instead of guesswork.",
+  },
+];
 
+const WHO_I_HELP = [
+  {
+    title: "Owner-led businesses where you are the sales team",
+    desc: "Every deal runs through you, and that puts a ceiling on growth. I build a process and a pipeline that keep working when you are on site, on the tools or with your family.",
+  },
+  {
+    title: "Growing businesses with a stalled pipeline",
+    desc: "Referrals and word of mouth carried you this far, and they have levelled off. The next stage needs a repeatable way to generate leads, and that is a buildable thing.",
+  },
+  {
+    title: "Businesses losing hours to manual work",
+    desc: "Follow-up, booking, quoting and admin eat the week. Practical AI and simple systems can take the repetitive work off your staff, without an enterprise budget or an IT department.",
+  },
+];
+
+const ENGAGEMENTS = [
+  {
+    title: "Advisory",
+    desc: "Ongoing counsel for owners and leaders: a senior sounding board for the decisions that decide the quarter, with direct access when something cannot wait for the next meeting.",
+  },
+  {
+    title: "Project-based",
+    desc: "A defined piece of work with a clear outcome: an AI booking and follow-up setup, a lead generation launch, a documented sales process, or a plan for a new market.",
+  },
+  {
+    title: "Fractional and ongoing support",
+    desc: "Embedded help for a set number of days each week or month: running the pipeline, coaching your salesperson or team, and keeping the new systems working after launch.",
+  },
+];
+
+const TRACK_RECORD = [
+  "Ran Canada as a sales region at CloudBees: a roughly $4M enterprise business growing 25% year over year, with a locally hired and coached sales team",
+  "Recruited and onboarded the Canadian channel, cloud and systems integrator partners behind that growth",
+  "Led DevOps modernization programs at Canada's largest banks and enterprises",
+  "Hit 160% of a $4.0M quota at Red Hat in FY18; ranked first in FY15 at 121% and second in FY16 at 106%",
+  "Closed Red Hat's largest new-logo deal of FY14 ($800K, a major insurer) and its largest professional services deal of FY16 ($1M, financial services)",
+  "Promoted to senior enterprise account executive within six months at New Relic, finishing FY20 at 110% of quota",
+  "Named Channel Rep of the Quarter twice at BlackBerry and closed the largest net-new services contract of 2009",
+];
+
+export default function HomePage() {
   return (
-    <div className="min-h-screen bg-cream text-ink">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar />
 
-      {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.05] pointer-events-none"
-          style={{
-            backgroundImage: "url(/noise-texture.png)",
-            backgroundSize: "300px",
-          }}
-        />
-        <div className="relative max-w-4xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-14 sm:pb-20 text-center">
-          <div className="mb-6 flex justify-center">
+      {/* Hero */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid md:grid-cols-[1fr_auto] gap-10 items-center">
+          <div className="max-w-2xl">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
+              Consulting for Small and Medium Businesses · Greater Toronto Area
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-5">
+              More leads. Fuller calendars. Less manual work.
+            </h1>
+            <p className="text-lg text-ink-soft leading-relaxed mt-6">
+              I am Chris Briden, a Vaughan-based consultant. I spent fifteen
+              years in enterprise sales and sales leadership at companies like
+              Red Hat, CloudBees and Docker. Now I bring that same playbook to
+              small and medium businesses across the GTA: practical AI that
+              saves your staff time, a pipeline that does not depend on
+              referrals alone, and a sales process that works even when the
+              owner is not in the room.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 mt-8">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
+              >
+                Start a conversation
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
+              >
+                See how I can help
+              </Link>
+            </div>
+          </div>
+          <div className="hidden md:block text-center">
             <Image
-              src="/logo.png"
-              alt="The Carry Collective shield logo"
-              width={1920}
-              height={1280}
-              className="h-36 sm:h-48 w-auto rounded-md shadow-lg shadow-navy-ink/20 ring-1 ring-tan"
+              src="/chris-briden.jpg"
+              alt="Chris Briden"
+              width={150}
+              height={150}
+              className="rounded-full border border-line shadow-sm mx-auto"
               priority
             />
-          </div>
-
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight text-navy-ink mb-5">
-            Reviews. Guides. Gear.
-            <span className="block text-rust mt-1">Everything You Carry.</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-ink/70 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Field notes on the gear you carry — in your pockets, on your back,
-            at the campsite, and on the road. Expert reviews and buyer&apos;s
-            guides for EDC, bags, camping &amp; outdoors, travel, tech carry,
-            and rucking. No accounts, no noise — just the content.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="/blog"
-              className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-3.5 rounded-full bg-rust hover:bg-rust-deep text-white text-base font-bold tracking-wide transition-all shadow-lg shadow-rust/25"
-            >
-              Browse the Guides
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
-            <Link
-              href="/reviews"
-              className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/60 hover:bg-white border border-tan text-navy-deep text-base font-semibold transition-all"
-            >
-              Read Reviews
-            </Link>
+            <p className="text-sm font-semibold text-navy-ink mt-4">Chris Briden</p>
+            <p className="text-xs text-ink-soft mt-0.5">Vaughan, Ontario · Serving the GTA</p>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ FEATURED ═══════════════ */}
-      {featured.length > 0 && (
-        <section className="py-14 sm:py-20 px-4 sm:px-6 bg-parchment/60 border-y border-tan/50">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-end justify-between mb-8 sm:mb-10">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-rust mb-2">
-                  Start Here
-                </p>
-                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-navy-ink">
-                  Featured Reviews &amp; Guides
-                </h2>
-              </div>
-              <Link
-                href="/blog"
-                className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-rust transition"
-              >
-                All articles <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {featured.map((article) => (
-                <ArticleCard
-                  key={`${article.pillar}-${article.slug}`}
-                  article={article}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ═══════════════ SIX PILLARS ═══════════════ */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-center text-navy-ink mb-3">
-            Six Ways to Carry
-          </h2>
-          <p className="text-ink/60 text-center mb-10 sm:mb-12 max-w-2xl mx-auto">
-            Whether it&apos;s in your pocket, on your back, at the airport, or
-            under the stars — start with the carry that fits your day.
+      {/* Credibility strip */}
+      <section className="bg-mist border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            The background behind the advice
           </p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {PILLARS.map((pillar) => (
-              <Link
-                key={pillar.title}
-                href={pillar.href}
-                className="group relative rounded-xl overflow-hidden border border-tan/70 hover:border-rust/60 transition-all aspect-[4/3] shadow-sm hover:shadow-lg"
-              >
-                <Image
-                  src={pillar.image}
-                  alt={pillar.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-ink/90 via-navy-ink/40 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rust text-white">
-                      {pillar.subtitle}
-                    </span>
-                    {counts[pillar.pillar] > 0 ? (
-                      <span className="text-[11px] font-medium text-cream/85">
-                        {counts[pillar.pillar]}{" "}
-                        {counts[pillar.pillar] === 1 ? "article" : "articles"}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-medium text-cream/85">
-                        Guides in the works
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-1">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-cream/85 leading-relaxed line-clamp-2">
-                    {pillar.desc}
-                  </p>
-                  <div className="mt-3 flex items-center gap-1 text-sm font-semibold text-tan group-hover:gap-2 group-hover:text-white transition-all">
-                    Explore <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </Link>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+            {PROOF_STATS.map((stat) => (
+              <div key={stat.figure}>
+                <p className="font-display text-2xl font-bold text-navy-ink leading-tight">
+                  {stat.figure}
+                </p>
+                <p className="text-sm text-ink-soft leading-relaxed mt-2">{stat.label}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ HOW WE WORK ═══════════════ */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-parchment/60 border-y border-tan/50">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-center text-navy-ink mb-10">
-            Just the Content
+      {/* Practice areas */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+          How I help
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+          Four ways we can work on your business
+        </h2>
+        <div className="grid sm:grid-cols-2 gap-6 mt-10">
+          {PRACTICES.map((practice) => (
+            <Link
+              key={practice.title}
+              href={practice.href}
+              className="group block border border-line rounded-lg p-6 sm:p-8 hover:border-navy hover:shadow-sm transition"
+            >
+              <h3 className="font-display text-2xl font-bold text-navy-ink group-hover:text-navy transition">
+                {practice.title}
+              </h3>
+              <p className="text-ink-soft leading-relaxed mt-3">{practice.desc}</p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy mt-5">
+                What this covers
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Who I help */}
+      <section className="bg-mist border-y border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            Who I help
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+            Sound familiar?
           </h2>
-          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
-            {[
-              {
-                icon: Star,
-                title: "Honest Reviews",
-                desc: "In-depth, independent reviews of the gear that matters. No paid placements — if we wouldn't carry it, we say so.",
-              },
-              {
-                icon: BookOpen,
-                title: "Buyer's Guides",
-                desc: "Side-by-side picks for every budget, built from the specs and the carry experience that actually decide a purchase.",
-              },
-              {
-                icon: Compass,
-                title: "Field Notes",
-                desc: "Practical guides from the trail, the airport, and the daily grind — written for people who use their gear.",
-              },
-            ].map((card) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={card.title}
-                  className="bg-white/70 border border-tan/70 rounded-xl p-6 shadow-sm"
-                >
-                  <div className="w-12 h-12 mb-4 rounded-lg bg-navy-deep flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-tan" />
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-navy-ink mb-2">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm text-ink/70 leading-relaxed">{card.desc}</p>
-                </div>
-              );
-            })}
+          <div className="grid md:grid-cols-3 gap-6 mt-10">
+            {WHO_I_HELP.map((item) => (
+              <div key={item.title} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
+                <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.title}</h3>
+                <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ LATEST ═══════════════ */}
-      {latest.length > 0 && (
-        <section className="py-14 sm:py-20 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-end justify-between mb-8 sm:mb-10">
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-navy-ink">
-                Latest from the Field
-              </h2>
-              <Link
-                href="/blog"
-                className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-rust transition"
-              >
-                All articles <ArrowRight className="w-4 h-4" />
-              </Link>
+      {/* How engagements work */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+          How engagements work
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+          Three shapes, sized for a small business
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
+          {ENGAGEMENTS.map((item) => (
+            <div key={item.title} className="border-t-2 border-navy pt-5">
+              <h3 className="font-display text-xl font-bold text-navy-ink">{item.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {latest.map((article) => (
-                <ArticleCard
-                  key={`${article.pillar}-${article.slug}`}
-                  article={article}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+          ))}
+        </div>
+      </section>
 
-      <NewsletterBand />
+      {/* Track record */}
+      <section className="bg-navy-ink text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+            Credibility
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold mt-3">
+            Corporate experience, earned the hard way
+          </h2>
+          <p className="text-white/70 leading-relaxed mt-4 max-w-3xl">
+            The advice is practical because it was earned in rooms where the
+            numbers were large and the scrutiny was real. Here is the short
+            version of the track record behind it.
+          </p>
+          <ul className="mt-10 space-y-4 max-w-3xl">
+            {TRACK_RECORD.map((item) => (
+              <li key={item} className="flex gap-3 text-white/80 leading-relaxed">
+                <CheckCircle2 className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-white mt-10 border-b border-white/40 pb-0.5 hover:border-white transition"
+          >
+            Read the full story
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
+          Running a business in the GTA, and growth has stalled?
+        </h2>
+        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl mx-auto">
+          Tell me what is not working: leads, follow-up, sales, time. Every
+          enquiry gets a personal reply, and the first conversation is about
+          your business, not a pitch.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-8"
+        >
+          Get in touch
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </section>
+
       <Footer />
     </div>
   );

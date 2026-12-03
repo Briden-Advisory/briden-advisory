@@ -1,0 +1,192 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Consulting services for GTA small and medium businesses: practical AI for operations and lead generation, go-to-market and pipeline building, sales process and coaching, and business strategy for growth and new markets.",
+  alternates: { canonical: "https://jointhecarry.com/services" },
+};
+
+const PRACTICES = [
+  {
+    id: "ai",
+    title: "AI for Operations and Growth",
+    intro:
+      "AI is only useful if it saves time or makes money. I help owners find the few places where it does both, set it up properly, and train the team to use it. This is not theory: I run my own sales operation on AI tooling every day, and I have sold AI governance into large enterprises, so I know where the real value sits and where the hype is.",
+    deliverables: [
+      "A practical AI plan for your business: where AI saves time, where it makes money, and what to ignore",
+      "Automated appointment booking and follow-up, so enquiries never sit unanswered overnight",
+      "Lead generation support: research, outreach preparation and follow-up that keep your pipeline moving",
+      "AI-assisted workflows for quoting, proposals, inbox and admin that give staff hours back each week",
+      "Tool selection and setup matched to a small business budget and the systems you already use",
+      "Staff training, so the tools actually get used after the setup is done",
+    ],
+  },
+  {
+    id: "go-to-market",
+    title: "Go-to-Market and Lead Generation",
+    intro:
+      "Most small businesses grow on referrals until referrals stop being enough. I build the next engine: a clear offer, a visible presence in your market, and a pipeline you can plan around. No enterprise budget and no marketing department required.",
+    deliverables: [
+      "Offer and positioning work: what you sell, to whom, and why they should choose you over the alternatives",
+      "A market presence plan for the GTA: the channels worth your time, and the ones to skip",
+      "Lead generation campaigns a small business can actually run and sustain, week after week",
+      "Fixing a stalled pipeline: finding where enquiries leak away and rebuilding the flow",
+      "Partner and referral ecosystems: other businesses that send you customers, set up deliberately",
+    ],
+  },
+  {
+    id: "sales",
+    title: "Sales",
+    intro:
+      "If every deal depends on the owner, the business has a ceiling. I build a sales process your team can run, and coach the people running it. The background is enterprise sales methodology, including MEDDPICC and Command of the Message; the delivery is plain language and practical steps sized for your business.",
+    deliverables: [
+      "A documented sales process, from first enquiry to closed deal, that does not live only in your head",
+      "Hiring and coaching a first salesperson or a small team: what to look for, how to ramp them, how to manage them",
+      "Deal reviews and simple forecast habits, so you know what is actually closing this month",
+      "Quoting and follow-up routines that stop good enquiries from going cold",
+      "Pricing and value conversations: helping your team sell on outcomes instead of discounting",
+    ],
+  },
+  {
+    id: "strategy",
+    title: "Business Strategy",
+    intro:
+      "Growth decisions made with evidence: which market, which customers, which hires, in what order. I have run a country as a sales region and built the partner ecosystems around it; the same thinking applies at small business scale, where every bet matters more.",
+    deliverables: [
+      "Growth planning: where the next stage of revenue comes from, and what it will take to get it",
+      "Entering a new market or service area, sequenced so the business does not spread itself thin",
+      "Team building: which roles to hire, in what order, as the business grows",
+      "Partner and channel ecosystems that extend your reach without adding headcount",
+      "An honest outside read on the plan you already have, before you spend money on it",
+    ],
+  },
+];
+
+export default function ServicesPage() {
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      <Navbar />
+
+      {/* Header */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
+            Services
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy-ink mt-4 max-w-3xl">
+            Practical help for the problems that stall growing businesses.
+          </h1>
+          <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
+            Four areas of help for small and medium businesses in the Greater
+            Toronto Area. Engagements are advisory, project-based or ongoing
+            support, and every one is scoped around a result you can see.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-8">
+            {PRACTICES.map((practice) => (
+              <a
+                key={practice.id}
+                href={`#${practice.id}`}
+                className="px-4 py-2 rounded-full border border-line text-sm font-semibold text-navy-deep hover:bg-mist transition"
+              >
+                {practice.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Practices */}
+      {PRACTICES.map((practice, index) => (
+        <section
+          key={practice.id}
+          id={practice.id}
+          className={
+            index % 2 === 1
+              ? "bg-mist border-y border-line scroll-mt-24"
+              : "scroll-mt-24"
+          }
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid lg:grid-cols-[1fr_1.2fr] gap-10">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
+                {practice.title}
+              </h2>
+              <p className="text-ink-soft leading-relaxed mt-4">{practice.intro}</p>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-navy">
+                What you get
+              </h3>
+              <ul className="mt-4 space-y-3.5">
+                {practice.deliverables.map((item) => (
+                  <li key={item} className="flex gap-3 leading-relaxed text-ink">
+                    <CheckCircle2 className="w-5 h-5 text-navy shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {/* Engagement models */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <h2 className="font-display text-3xl font-bold text-navy-ink">
+          How we would work together
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6 mt-8">
+          <div className="border border-line rounded-lg p-6">
+            <h3 className="font-display text-xl font-bold text-navy-ink">Advisory</h3>
+            <p className="text-ink-soft leading-relaxed mt-2.5">
+              Ongoing counsel for owners: a regular working session on your
+              pipeline, your team and your next moves, with direct access
+              between sessions when a decision cannot wait.
+            </p>
+          </div>
+          <div className="border border-line rounded-lg p-6">
+            <h3 className="font-display text-xl font-bold text-navy-ink">Project-based</h3>
+            <p className="text-ink-soft leading-relaxed mt-2.5">
+              A fixed scope with a fixed outcome: an AI booking and follow-up
+              setup, a lead generation launch, a documented sales process or a
+              market entry plan, delivered and handed over to your team.
+            </p>
+          </div>
+          <div className="border border-line rounded-lg p-6">
+            <h3 className="font-display text-xl font-bold text-navy-ink">Fractional and ongoing</h3>
+            <p className="text-ink-soft leading-relaxed mt-2.5">
+              Embedded support for a set number of days each week or month: I
+              run the pipeline meeting, coach your salesperson or team, and
+              keep the systems we built working and improving.
+            </p>
+          </div>
+        </div>
+        <div className="mt-12 bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <h3 className="font-display text-2xl font-bold text-navy-ink">
+              Not sure which shape fits?
+            </h3>
+            <p className="text-ink-soft leading-relaxed mt-2 max-w-xl">
+              Describe the situation in a few lines. I will reply with an
+              honest read on whether I can help, and how.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
+          >
+            Start a conversation
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

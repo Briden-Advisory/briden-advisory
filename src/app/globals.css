@@ -2,30 +2,32 @@
 @plugin "@tailwindcss/typography";
 
 /* ──────────────────────────────────────────────
-   The Carry Collective — field-guide theme
-   Royal navy + rust on cream, serif display type.
+   Chris Briden — Go-to-Market Consulting
+   Light, typography-led theme with a restrained
+   navy accent. No imagery-driven design.
    ────────────────────────────────────────────── */
 @theme {
+  --color-paper: #ffffff;
+  --color-mist: #f4f6f9;
+  --color-line: #dbe2ec;
+  --color-ink: #1c2733;
+  --color-ink-soft: #4b5b6c;
   --color-navy: #2b5aa6;
   --color-navy-deep: #16294d;
   --color-navy-ink: #0d1b33;
-  --color-rust: #c05a2e;
-  --color-rust-deep: #9a451f;
-  --color-tan: #c9b18c;
-  --color-tan-soft: #e6dcc3;
-  --color-cream: #f7f3e8;
-  --color-parchment: #efe7d2;
-  --color-ink: #22303e;
 
   --font-display: Georgia, "Times New Roman", Times, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
-  background-color: var(--color-cream);
+  background-color: var(--color-paper);
   color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
 ::selection {
-  background-color: var(--color-rust);
+  background-color: var(--color-navy);
   color: #fff;
 }

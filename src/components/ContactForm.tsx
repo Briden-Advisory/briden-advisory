@@ -1,0 +1,142 @@
+"use client";
+
+import { useState } from "react";
+
+const HELP_OPTIONS = [
+  "AI for my business",
+  "Lead generation",
+  "Sales process or team",
+  "Business strategy",
+  "A mix of these",
+  "Not sure yet",
+];
+
+const inputClass =
+  "w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy transition";
+
+export default function ContactForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
+    setErrorMessage("");
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          business: data.get("business"),
+          helpWith: data.get("helpWith"),
+          message: data.get("message"),
+        }),
+      });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.error || "Something went wrong sending your message.");
+      }
+
+      setStatus("sent");
+      form.reset();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error ? err.message : "Something went wrong sending your message."
+      );
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className="border border-line rounded-lg bg-mist p-6 sm:p-8">
+        <h3 className="font-display text-2xl font-bold text-navy-ink">Message sent.</h3>
+        <p className="text-ink-soft leading-relaxed mt-3">
+          Thanks for getting in touch. I read every enquiry personally and
+          will reply to the email address you provided.
+        </p>
+        <button
+          onClick={() => setStatus("idle")}
+          className="mt-5 text-sm font-semibold text-navy border-b border-navy/40 pb-0.5 hover:border-navy transition"
+        >
+          Send another message
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="name" className="block text-sm font-semibold text-navy-deep mb-1.5">
+            Your name *
+          </label>
+          <input id="name" name="name" required autoComplete="name" className={inputClass} placeholder="Jane Smith" />
+        </div>
+        <div>
+          <label htmlFor="email" className="block text-sm font-semibold text-navy-deep mb-1.5">
+            Email *
+          </label>
+          <input id="email" name="email" type="email" required autoComplete="email" className={inputClass} placeholder="jane@yourbusiness.ca" />
+        </div>
+      </div>
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="business" className="block text-sm font-semibold text-navy-deep mb-1.5">
+            Business name
+          </label>
+          <input id="business" name="business" autoComplete="organization" className={inputClass} placeholder="Your business" />
+        </div>
+        <div>
+          <label htmlFor="helpWith" className="block text-sm font-semibold text-navy-deep mb-1.5">
+            What do you need help with?
+          </label>
+          <select id="helpWith" name="helpWith" className={inputClass} defaultValue="Not sure yet">
+            {HELP_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label htmlFor="message" className="block text-sm font-semibold text-navy-deep mb-1.5">
+          Tell me about your business and what is not working *
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={6}
+          className={inputClass}
+          placeholder="A few lines is plenty: what the business does, how big the team is, and where growth feels stuck."
+        />
+      </div>
+      {status === "error" && (
+        <p className="text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-md px-4 py-3">
+          {errorMessage} Please try again in a moment.
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending..." : "Send message"}
+      </button>
+      <p className="text-xs text-ink-soft leading-relaxed">
+        Your details go only to Chris Briden and are used only to reply to
+        this enquiry. No mailing list, no sharing, no selling of data.
+      </p>
+    </form>
+  );
+}

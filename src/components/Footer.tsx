@@ -1,107 +1,76 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
 
-const PILLARS = [
-  { label: "EDC", href: "/edc" },
-  { label: "Bags", href: "/bags" },
-  { label: "Camping & Outdoors", href: "/camping" },
-  { label: "Travel", href: "/travel" },
-  { label: "Tech Carry", href: "/tech-carry" },
-  { label: "Ruck", href: "/ruck" },
+const NAV = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const READ = [
-  { label: "Reviews", href: "/reviews" },
-  { label: "Blog & Guides", href: "/blog" },
-  { label: "Newsletter", href: "/#newsletter" },
-  { label: "About", href: "/about" },
-];
-
-const COMPANY = [
-  { label: "About", href: "/about" },
-  { label: "Trust & Safety", href: "/trust-safety" },
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
+const PRACTICES = [
+  { label: "AI for Your Business", href: "/services#ai" },
+  { label: "Go-to-Market and Leads", href: "/services#go-to-market" },
+  { label: "Sales", href: "/services#sales" },
+  { label: "Business Strategy", href: "/services#strategy" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-ink text-cream/75">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+    <footer className="bg-navy-ink text-white/70">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="col-span-2">
-            <Link href="/" aria-label="The Carry Collective — home">
-              <Logo height={52} textClassName="text-cream" />
-            </Link>
-            <p className="text-sm leading-relaxed text-cream/60 mt-4 max-w-xs">
-              Field notes on the gear you carry — every day, on the trail, and
-              on the road. Expert reviews and buyer&apos;s guides, nothing else.
+            <p className="font-display text-2xl font-bold text-white leading-none">
+              Chris Briden
             </p>
-            <p className="text-sm text-cream/60 mt-3">
-              <a
-                href="mailto:support@jointhecarry.com"
-                className="text-tan hover:text-cream transition"
-              >
-                support@jointhecarry.com
-              </a>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
+              Consulting for Small and Medium Businesses
             </p>
-            <p className="text-xs text-cream/40 mt-1 font-medium">
-              jointhecarry.com
+            <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
+              Practical AI, lead generation, sales process and strategy help
+              for small and medium businesses, backed by fifteen years of
+              enterprise sales leadership.
+            </p>
+            <p className="text-sm text-white/60 mt-4">
+              Based in Vaughan, Ontario, serving the Greater Toronto Area.
             </p>
           </div>
 
-          {/* Pillars */}
+          {/* Site */}
           <div>
-            <h4 className="font-display font-bold text-cream mb-3 text-sm uppercase tracking-wider">
-              Explore
+            <h4 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
+              Site
             </h4>
             <ul className="space-y-2 text-sm">
-              {PILLARS.map((p) => (
-                <li key={p.href}>
-                  <Link href={p.href} className="hover:text-rust transition">
-                    {p.label}
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-white transition">
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Read */}
+          {/* Practices */}
           <div>
-            <h4 className="font-display font-bold text-cream mb-3 text-sm uppercase tracking-wider">
-              Read
+            <h4 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
+              How I help
             </h4>
             <ul className="space-y-2 text-sm">
-              {READ.map((p) => (
-                <li key={p.label}>
-                  <Link href={p.href} className="hover:text-rust transition">
-                    {p.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="font-display font-bold text-cream mb-3 text-sm uppercase tracking-wider">
-              Company
-            </h4>
-            <ul className="space-y-2 text-sm">
-              {COMPANY.map((p) => (
-                <li key={p.label}>
-                  <Link href={p.href} className="hover:text-rust transition">
-                    {p.label}
+              {PRACTICES.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-white transition">
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 mt-10 pt-6 text-center text-xs text-cream/40">
-          &copy; 2026 The Carry Collective. All rights reserved. Some links are
-          affiliate links — they keep the field notes free.
+        <div className="border-t border-white/10 mt-10 pt-6 text-xs text-white/40">
+          &copy; 2026 Chris Briden. All rights reserved.
         </div>
       </div>
     </footer>
