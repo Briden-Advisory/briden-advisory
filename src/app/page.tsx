@@ -114,10 +114,11 @@ export default function HomePage() {
             </h1>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
               I am Chris Briden, a Vaughan-based consultant. I spent fifteen
-              years in enterprise sales and operations at companies like Red
-              Hat, CloudBees and Docker, and now I bring that corporate
-              playbook to small businesses across the GTA. I use AI to
-              operationalize the work that eats an owner's week: rev ops,
+              years in enterprise sales and operations at companies like
+              BlackBerry, Red Hat, Docker, Datadog and CloudBees, and now
+              I bring that corporate playbook to small businesses across
+              the GTA. I use AI to operationalize the work that eats an
+              owner's week: rev ops,
               finance, quoting, invoicing, sales and lead generation, so a
               business doing too much by hand can scale without hiring a
               back office.
