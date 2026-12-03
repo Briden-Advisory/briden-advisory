@@ -201,25 +201,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Credibility strip */}
-      <section className="bg-mist border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            The background behind the advice
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
-            {PROOF_STATS.map((stat) => (
-              <div key={stat.figure}>
-                <p className="font-display text-2xl font-bold text-navy-ink leading-tight">
-                  {stat.figure}
-                </p>
-                <p className="text-sm text-ink-soft leading-relaxed mt-2">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How engagements work */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
@@ -252,6 +233,19 @@ export default function HomePage() {
             numbers were large and the scrutiny was real. Here is the short
             version of the track record behind it.
           </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mt-10">
+            The background behind the advice
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+            {PROOF_STATS.map((stat) => (
+              <div key={stat.figure}>
+                <p className="font-display text-2xl font-bold text-white leading-tight">
+                  {stat.figure}
+                </p>
+                <p className="text-sm text-white/70 leading-relaxed mt-2">{stat.label}</p>
+              </div>
+            ))}
+          </div>
           <ul className="mt-10 space-y-4 max-w-3xl">
             {TRACK_RECORD.map((item) => (
               <li key={item} className="flex gap-3 text-white/80 leading-relaxed">
