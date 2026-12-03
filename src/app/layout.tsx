@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import "./globals.css";
+
+const GA_MEASUREMENT_ID = "G-LXXF8H2W9S";
 
 export const metadata: Metadata = {
   title: {
@@ -118,6 +121,18 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-gray-50 text-gray-900 antialiased">
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         {children}
         <Toaster position="bottom-right" richColors />
       </body>
