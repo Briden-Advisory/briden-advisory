@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Briden Advisory",
   },
   description:
-    "Briden Advisory is Chris Briden's Vaughan-based consulting practice, helping small businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Twenty years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+    "Briden Advisory is Chris Briden's consulting practice, based in Vaughan and helping small businesses across the Greater Toronto Area grow: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Twenty years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   keywords: [
     "small business consultant GTA",
     "business consultant Vaughan",

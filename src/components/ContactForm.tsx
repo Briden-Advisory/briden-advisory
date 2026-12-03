@@ -3,11 +3,9 @@
 import { useState } from "react";
 
 const HELP_OPTIONS = [
-  "AI for my business",
-  "Lead generation",
-  "Sales process or team",
-  "Business strategy",
-  "A mix of these",
+  "Fix a Leak: one scoped job",
+  "The Digital Arm: a front office that runs while I work",
+  "One Front Door: a bigger project",
   "Not sure yet",
 ];
 

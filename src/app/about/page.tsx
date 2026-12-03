@@ -48,9 +48,9 @@ export default function AboutPage() {
               priority
             />
             <p className="text-sm text-ink-soft mt-4 leading-relaxed">
-              Vaughan, Ontario
-              <br />
               Serving the Greater Toronto Area
+              <br />
+              Based in Vaughan, Ontario
             </p>
           </div>
           <div className="max-w-2xl">

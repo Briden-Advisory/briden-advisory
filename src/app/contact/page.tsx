@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
@@ -7,7 +8,7 @@ import { MapPin } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Briden Advisory, Chris Briden's Vaughan-based consulting practice for small businesses across the Greater Toronto Area. Practical AI, lead generation, sales process and strategy help.",
+    "Contact Briden Advisory, Chris Briden's consulting practice for small businesses across the Greater Toronto Area, based in Vaughan. Practical AI, lead generation, sales process and strategy help.",
   alternates: { canonical: "https://bridenadvisory.com/contact" },
 };
 
@@ -57,18 +58,33 @@ export default function ContactPage() {
               Where I work
             </h2>
             <p className="text-ink-soft leading-relaxed mt-3">
-              Based in Vaughan, Ontario, and serving small
-              businesses across the Greater Toronto Area. Most advisory and
+              Serving small businesses across the Greater Toronto Area,
+              from my base in Vaughan, Ontario. Most advisory and
               project work runs fine over video calls; for ongoing support I
               am on site where it helps.
             </p>
           </div>
           <div className="bg-mist border border-line rounded-lg p-5">
-            <h2 className="font-display text-lg font-bold text-navy-ink">Engagement shapes</h2>
+            <h2 className="font-display text-lg font-bold text-navy-ink">Ways to work together</h2>
             <ul className="text-sm text-ink-soft leading-relaxed mt-2.5 space-y-1.5 list-disc list-inside">
-              <li>Advisory: ongoing counsel on a regular rhythm</li>
-              <li>Fix a Leak: a defined outcome for a defined price</li>
-              <li>Fractional: embedded support, set days each week or month</li>
+              <li>
+                <Link href="/services/fix-a-leak" className="font-semibold text-navy-deep hover:underline">
+                  Fix a Leak
+                </Link>
+                : a defined outcome for a defined price
+              </li>
+              <li>
+                <Link href="/services/digital-arm" className="font-semibold text-navy-deep hover:underline">
+                  The Digital Arm
+                </Link>
+                : your front office, built with you and owned by you
+              </li>
+              <li>
+                <Link href="/services/one-front-door" className="font-semibold text-navy-deep hover:underline">
+                  One Front Door
+                </Link>
+                : a bigger project, scoped and managed end to end
+              </li>
             </ul>
           </div>
         </aside>

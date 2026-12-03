@@ -125,10 +125,11 @@ export default function HomePage() {
               />
             </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I am Chris Briden, a Vaughan-based consultant. I spent twenty
-              years in enterprise sales and operations at companies like
-              BlackBerry, Red Hat, Docker, Datadog and CloudBees. Now I
-              help small businesses across the GTA fix the work that
+              I am Chris Briden, a consultant based in Vaughan, working
+              with small businesses across the Greater Toronto Area. I
+              spent twenty years in enterprise sales and operations at
+              companies like BlackBerry, Red Hat, Docker, Datadog and
+              CloudBees. Now I help those businesses fix the work that
               happens between the jobs: the calls that go unanswered while
               you are working, the quotes that go quiet, and the invoices
               that wait until Sunday night. Practical AI and the right
@@ -161,7 +162,7 @@ export default function HomePage() {
               priority
             />
             <p className="text-sm font-semibold text-navy-ink mt-4">Chris Briden</p>
-            <p className="text-xs text-ink-soft mt-0.5">Vaughan, Ontario · Serving the GTA</p>
+            <p className="text-xs text-ink-soft mt-0.5">Serving the GTA · Vaughan, Ontario</p>
           </div>
         </div>
       </section>

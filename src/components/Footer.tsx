@@ -34,7 +34,7 @@ export default function Footer() {
               enterprise sales leadership. Founded and run by Chris Briden.
             </p>
             <p className="text-sm text-white/60 mt-4">
-              Based in Vaughan, Ontario, serving the Greater Toronto Area.
+              Serving small businesses across the Greater Toronto Area, from a base in Vaughan, Ontario.
             </p>
           </div>
 
