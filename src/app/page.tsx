@@ -18,6 +18,18 @@ const PROOF_STATS = [
     figure: "A tech stack that fits",
     label: "Guiding businesses to the right technology for each job, AI or proven tools, assembled into a back office that runs itself.",
   },
+  {
+    figure: "Transformation programs, led",
+    label: "Led DevOps modernization and digital transformation programs at Canada's largest banks and enterprises, and across many Canadian organizations.",
+  },
+  {
+    figure: "Partnerships that grow business",
+    label: "Recruited and onboarded the Canadian channel, cloud and systems integrator partners behind the CloudBees region's growth.",
+  },
+  {
+    figure: "Teams hired and coached",
+    label: "Hired, onboarded and coached the local sales team at CloudBees, building the team that ran the Canadian business day to day.",
+  },
 ];
 
 const PRACTICES = [
