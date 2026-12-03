@@ -110,7 +110,7 @@ export default function AboutPage() {
 
       {/* Methodologies and education */}
       <section className="bg-mist border-y border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid md:grid-cols-2 gap-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16 grid md:grid-cols-2 gap-10">
           <div>
             <h2 className="font-display text-2xl font-bold text-navy-ink">
               The methodology behind it
@@ -154,17 +154,17 @@ export default function AboutPage() {
               delivering them.
             </p>
           </div>
-          <div className="md:col-span-2">
-            <Link
-              href="https://www.linkedin.com/in/chrisbriden/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-semibold text-navy-deep hover:text-navy transition"
-            >
-              View my LinkedIn profile
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 -mt-2">
+          <Link
+            href="https://www.linkedin.com/in/chrisbriden/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-semibold text-navy-deep hover:text-navy transition"
+          >
+            View my LinkedIn profile
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
