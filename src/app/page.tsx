@@ -24,47 +24,15 @@ const PROOF_STATS = [
   },
 ];
 
-const STARTERS = [
-  {
-    title: "Missed-call text-back",
-    desc: "You are on a job, the phone rings out, and the caller moves on to the next company on the list. With text-back set up, that caller gets a text within seconds, in words you approve, and the conversation stays with you instead of your competitor.",
-    done: "Done when every missed call gets a reply while you are still on the tools.",
-  },
-  {
-    title: "After-hours phone answering",
-    desc: "A voice assistant answers the calls you cannot get to: evenings, weekends and mid-job. It says up front that it is an assistant, books real appointments into your calendar, and passes anything urgent straight to a person. It never quotes a price it was not given.",
-    done: "Done when after-hours calls end in bookings, not voicemail.",
-  },
-  {
-    title: "Booking without the phone tag",
-    desc: "Customers pick a real time online instead of trading calls and messages, and reminders go out on their own before the visit. Fewer no-shows, fewer scheduling calls, and a calendar you can trust.",
-    done: "Done when bookings and reminders happen without you touching them.",
-  },
-  {
-    title: "Quotes and invoices, done faster",
-    desc: "Templates built around how you actually price work, so a quote goes out the same day instead of after dinner, and the invoice follows the moment the job is done. The Sunday-night paperwork session is the thing being fixed.",
-    done: "Done when quotes and invoices take minutes, not evenings.",
-  },
-  {
-    title: "Follow-up for quotes that went quiet",
-    desc: "Most quotes do not get a no. They get silence, and following up feels pushy, so they sit. A short follow-up routine, in wording you approve first, checks in politely until there is an answer, so the work you already quoted has a fair chance to close.",
-    done: "Done when every quote gets followed up without you chasing it.",
-  },
-  {
-    title: "Bring back past customers",
-    desc: "The easiest work to win is from people who already trust you. A reach-out to past customers, plus a review request after every finished job, brings in repeat work and the ratings that help the next customer pick you.",
-    done: "Done when past customers hear from you again, and every finished job asks for a review.",
-  },
-  {
-    title: "Straight advice on which AI tools fit",
-    desc: "Every vendor says their tool is the one. Before you buy or build anything, we look at how your business actually runs and sort what would earn its keep from what would sit unused: AI where it helps, plain tools where they serve better. You get a short list and the reasoning, in plain language.",
-    done: "Done when you know exactly what to buy, what to skip, and why.",
-  },
-  {
-    title: "Get your team actually using it",
-    desc: "Tools do not help if your people route around them. Hands-on training with your customer-facing team, on their real work, so the new way becomes the normal way: answering, booking, quoting and follow-up, done the same way every time.",
-    done: "Done when your team uses the tools confidently, without you standing over them.",
-  },
+const STARTER_NAMES = [
+  "Missed-call text-back",
+  "After-hours phone answering",
+  "Booking without the phone tag",
+  "Quotes and invoices, done faster",
+  "Follow-up for quotes that went quiet",
+  "Bring back past customers",
+  "Straight advice on which AI tools fit",
+  "Get your team actually using it",
 ];
 
 const WHO_I_HELP = [
@@ -90,17 +58,17 @@ const HOW_IT_WORKS = [
   {
     step: "Step 1",
     title: "We look at how the work flows now",
-    desc: "A short working session, and it is free. We trace one job from the first call to the final invoice and find where time and work leak out. You get a plain-language read on what I would fix first, whether you hire me or not.",
+    desc: "A free working session. We trace one job from the first call to the final invoice and find where time and work leak out.",
   },
   {
     step: "Step 2",
     title: "You get one first job, with a finish line",
-    desc: "Not a transformation programme and not a twelve-month contract. One named job to fix first, a fixed price in writing, and a clear picture of what done looks like. Small enough to prove itself, real enough to matter.",
+    desc: "One named job to fix first, a fixed price in writing, and a clear picture of what done looks like. Not a twelve-month contract.",
   },
   {
     step: "Step 3",
     title: "I build it, and I stay reachable",
-    desc: "I set it up in your accounts, train you and your crew, and stay the person you call when something needs adjusting. If a system needs babysitting, it was the wrong system, and that is on me to fix.",
+    desc: "I set it up in your accounts, train you and your crew, and stay the person you call when something needs adjusting.",
   },
 ];
 
@@ -253,134 +221,125 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How it works */}
+      {/* Ways to get started */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
           Getting started
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-          How it works
+          Ways to get started
         </h2>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {HOW_IT_WORKS.map((item) => (
-            <div key={item.title} className="border-t-2 border-navy pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">{item.step}</p>
-              <h3 className="font-display text-xl font-bold text-navy-ink mt-2">{item.title}</h3>
-              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Ways to get started */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-        <div className="flex items-center gap-5">
-          <Image
-            src="/fix-a-leak-icon.webp"
-            alt="Fix a Leak"
-            width={72}
-            height={72}
-            className="rounded-md shrink-0"
-          />
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-              Fix a Leak
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-              Ways to get started
-            </h2>
-          </div>
-        </div>
         <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl">
           You do not start with a transformation. You start with one job that
-          is costing you work, or costing you evenings, fixed properly for a
-          fixed price. These are the first jobs owners usually pick. Pick the
-          one that sounds like your week.
+          is costing you work, or costing you evenings. Three ways in, sized
+          to how much you want to hand over.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-          {STARTERS.map((item) => (
-            <div key={item.title} className="border border-line rounded-lg p-6">
-              <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.title}</h3>
-              <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.desc}</p>
-              <p className="text-sm font-semibold text-navy-deep leading-relaxed mt-4">{item.done}</p>
+        <div className="grid md:grid-cols-3 gap-6 mt-10 items-start">
+          {/* Fix a Leak */}
+          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8">
+            <Image
+              src="/fix-a-leak-icon.webp"
+              alt="Fix a Leak"
+              width={72}
+              height={72}
+              className="rounded-md"
+            />
+            <h3 className="font-display text-2xl font-bold mt-5">Fix a Leak</h3>
+            <p className="text-white/75 leading-relaxed mt-3">
+              A one-and-done job: one scoped fix for a problem that is
+              already costing you work, or costing you evenings.
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mt-6">
+              First jobs owners pick
+            </p>
+            <ul className="mt-3 space-y-2">
+              {STARTER_NAMES.map((name) => (
+                <li key={name} className="flex items-start gap-2.5 text-white/85 leading-snug">
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-white/50" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-6"
+            >
+              See the details
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <div className="border-t border-white/15 mt-7 pt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+                How it works
+              </p>
+              <div className="space-y-5 mt-4">
+                {HOW_IT_WORKS.map((item) => (
+                  <div key={item.title}>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{item.step}</p>
+                    <h4 className="font-display text-lg font-bold mt-1">{item.title}</h4>
+                    <p className="text-white/75 leading-relaxed mt-1.5 text-[0.95rem]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Digital Arm */}
-        <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10 mt-10">
-          <div className="flex items-center gap-5">
+          {/* The Digital Arm */}
+          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8">
             <Image
               src="/digital-arm-icon.webp"
               alt="The Digital Arm"
               width={72}
               height={72}
-              className="rounded-md shrink-0"
+              className="rounded-md"
             />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-                Or all of it, working together
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold mt-3">
-                The Digital Arm
-              </h3>
-            </div>
+            <h3 className="font-display text-2xl font-bold mt-5">The Digital Arm</h3>
+            <p className="text-white/75 leading-relaxed mt-3">
+              All of it, working together: every Fix a Leak job combined
+              into one front office. The calls answered, the bookings made,
+              the quotes followed up and the invoices sent, while you do the
+              work only you can do. We build it together, in your accounts,
+              on tools you own, and I train you to run it yourself. If you
+              would rather I run it for you, I can; that is an option, never
+              a lock-in.
+            </p>
+            <Link
+              href="/services#digital-arm"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-6"
+            >
+              See how the Digital Arm works
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
-            Each job above fixes one leak. The Digital Arm is all of them
-            combined into one front office: the calls answered, the bookings
-            made, the quotes followed up and the invoices sent, while you do
-            the work only you can do. We build it together, in your accounts,
-            on tools you own, and I train you to run it yourself. If you
-            would rather I run it for you, I can; that is an option, never a
-            lock-in.
-          </p>
-          <Link
-            href="/services#digital-arm"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white text-navy-deep font-semibold hover:bg-mist transition mt-8"
-          >
-            See how the Digital Arm works
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
 
-        {/* Bigger projects */}
-        <div className="bg-mist border border-line rounded-lg p-6 sm:p-10 mt-6">
-          <div className="flex items-center gap-5">
+          {/* One Front Door */}
+          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8">
             <Image
               src="/one-front-door-icon.webp"
               alt="One Front Door"
               width={72}
               height={72}
-              className="rounded-md shrink-0"
+              className="rounded-md"
             />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-                One Front Door
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
-                A bigger project?
-              </h3>
-            </div>
+            <h3 className="font-display text-2xl font-bold mt-5">One Front Door</h3>
+            <p className="font-display text-lg font-bold mt-3">A bigger project?</p>
+            <p className="text-white/75 leading-relaxed mt-2">
+              A deeper project, a new system across the whole business, work
+              that needs developers or other specialists I do not keep
+              in-house. I scope the whole project, choose the third-party
+              companies from my partner network, manage them day to day, and
+              handle the vendor side, including software purchasing and
+              licences. They do their parts; I answer for the whole. You
+              explain it once, to one person, and you call that same person
+              when anything needs attention.
+            </p>
+            <Link
+              href="/services#procurement"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-6"
+            >
+              See Technology Procurement and Advisory
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
-            Some jobs are bigger than one pair of hands: a deeper
-            transformation, a new system across the whole business, work that
-            needs developers or other specialists I do not keep in-house.
-            For those, I act as your front end. I scope the whole project,
-            choose the third-party companies from my partner network, manage
-            them day to day, and handle the vendor side, including software
-            purchasing and licences. They do their parts; I answer for the
-            whole. You explain it once, to one person, and you call that same
-            person when anything needs attention.
-          </p>
-          <Link
-            href="/services#procurement"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy mt-6"
-          >
-            See Technology Procurement and Advisory
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
