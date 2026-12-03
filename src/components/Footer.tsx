@@ -26,11 +26,11 @@ export default function Footer() {
               Briden Advisory
             </p>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
-              Consulting for Small and Medium Businesses
+              Consulting for Small Businesses
             </p>
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
               Practical AI, lead generation, sales process and strategy help
-              for small and medium businesses, backed by fifteen years of
+              for small businesses, backed by fifteen years of
               enterprise sales leadership. Founded and run by Chris Briden.
             </p>
             <p className="text-sm text-white/60 mt-4">

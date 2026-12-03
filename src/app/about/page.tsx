@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Briden Advisory and its founder, Chris Briden: fifteen years of enterprise sales and leadership across BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker, now applied to small and medium businesses across the Greater Toronto Area. Honours BBA, Wilfrid Laurier University.",
+    "About Briden Advisory and its founder, Chris Briden: fifteen years of enterprise sales and leadership across BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker, now applied to small businesses across the Greater Toronto Area. Honours BBA, Wilfrid Laurier University.",
   alternates: { canonical: "https://bridenadvisory.com/about" },
 };
 
@@ -142,7 +142,7 @@ export default function AboutPage() {
                 department.
               </p>
               <p>
-                That is the work I do now for small and medium businesses
+                That is the work I do now for small businesses
                 across the Greater Toronto Area: practical AI, lead
                 generation, sales process and strategy, delivered in plain
                 language and built to run without me in the room.

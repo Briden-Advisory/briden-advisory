@@ -1,4 +1,4 @@
-// src/app/page.tsx: Briden Advisory, Consulting for GTA Small and Medium Businesses (Home)
+// src/app/page.tsx: Briden Advisory, Consulting for GTA Small Businesses (Home)
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -20,7 +20,7 @@ const PROOF_STATS = [
   },
   {
     figure: "Now in the GTA",
-    label: "Bringing that playbook to small and medium businesses across the Greater Toronto Area",
+    label: "Bringing that playbook to small businesses across the Greater Toronto Area",
   },
 ];
 
@@ -107,19 +107,20 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid md:grid-cols-[1fr_auto] gap-10 items-center">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
-              Consulting for Small and Medium Businesses · Greater Toronto Area
+              Consulting for Small Businesses · Greater Toronto Area
             </p>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-5">
-              More leads. Fuller calendars. Less manual work.
+              I help small businesses scale with AI.
             </h1>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
               I am Chris Briden, a Vaughan-based consultant. I spent fifteen
-              years in enterprise sales and sales leadership at companies like
-              Red Hat, CloudBees and Docker. Now I bring that same playbook to
-              small and medium businesses across the GTA: practical AI that
-              saves your staff time, a pipeline that does not depend on
-              referrals alone, and a sales process that works even when the
-              owner is not in the room.
+              years in enterprise sales and operations at companies like Red
+              Hat, CloudBees and Docker, and now I bring that corporate
+              playbook to small businesses across the GTA. I use AI to
+              operationalize the work that eats an owner's week: rev ops,
+              finance, quoting, invoicing, sales and lead generation, so a
+              business doing too much by hand can scale without hiring a
+              back office.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link

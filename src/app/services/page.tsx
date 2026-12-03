@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Consulting services for GTA small and medium businesses: practical AI for operations and lead generation, go-to-market and pipeline building, sales process and coaching, and business strategy for growth and new markets.",
+    "Consulting services for GTA small businesses: practical AI for operations and lead generation, go-to-market and pipeline building, sales process and coaching, and business strategy for growth and new markets.",
   alternates: { canonical: "https://bridenadvisory.com/services" },
 };
 
@@ -115,7 +115,7 @@ export default function ServicesPage() {
             Practical help for the problems that stall growing businesses.
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
-            Five areas of help for small and medium businesses in the Greater
+            Five areas of help for small businesses in the Greater
             Toronto Area. Engagements are advisory, project-based or ongoing
             support, and every one is scoped around a result you can see.
           </p>

@@ -7,7 +7,7 @@ import { MapPin, MessagesSquare, ClipboardList, Handshake } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Briden Advisory, Chris Briden's Vaughan-based consulting practice for small and medium businesses across the Greater Toronto Area. Practical AI, lead generation, sales process and strategy help.",
+    "Contact Briden Advisory, Chris Briden's Vaughan-based consulting practice for small businesses across the Greater Toronto Area. Practical AI, lead generation, sales process and strategy help.",
   alternates: { canonical: "https://bridenadvisory.com/contact" },
 };
 
@@ -60,7 +60,7 @@ export default function ContactPage() {
               Where I work
             </h2>
             <p className="text-ink-soft leading-relaxed mt-3">
-              Based in Vaughan, Ontario, and serving small and medium
+              Based in Vaughan, Ontario, and serving small
               businesses across the Greater Toronto Area. Most advisory and
               project work runs fine over video calls; for ongoing support I
               am on site where it helps.
