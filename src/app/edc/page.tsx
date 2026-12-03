@@ -6,7 +6,7 @@ import { getArticlesByPillar } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'EDC — Everyday Carry Reviews, Guides',
   description:
-    'Expert reviews and buyer's guides for everyday carry gear. Knives, flashlights, multi-tools, pens, wallets, and more.',
+    'Expert reviews and buyer\'s guides for everyday carry gear. Knives, flashlights, multi-tools, pens, wallets, and more.',
   alternates: { canonical: 'https://jointhecarry.com/edc' },
 };
 

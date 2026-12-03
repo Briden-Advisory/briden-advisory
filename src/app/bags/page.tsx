@@ -6,7 +6,7 @@ import { getArticlesByPillar } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Bags & Packs — Backpack Reviews, Guides',
   description:
-    'Expert reviews and buyer's guides for backpacks, sling bags, messengers, duffels, and carry systems.',
+    'Expert reviews and buyer\'s guides for backpacks, sling bags, messengers, duffels, and carry systems.',
   alternates: { canonical: 'https://jointhecarry.com/bags' },
 };
 
