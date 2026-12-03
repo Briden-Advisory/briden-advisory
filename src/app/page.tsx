@@ -28,7 +28,7 @@ const PRACTICES = [
   {
     title: "AI for Operations and Growth",
     href: "/services#ai",
-    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back.",
+    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back. It includes the Digital Arm, a done-for-you front office for owner-operators: calls answered, appointments booked and leads qualified while you are out doing the work.",
   },
   {
     title: "Go-to-Market and Lead Generation",
@@ -64,6 +64,10 @@ const WHO_I_HELP = [
   {
     title: "Businesses losing hours to manual work",
     desc: "Follow-up, booking, quoting and admin eat the week. Practical AI and simple systems can take the repetitive work off your staff, without an enterprise budget or an IT department.",
+  },
+  {
+    title: "Owner-operators whose phone rings while they work",
+    desc: "You spend the day on appointments, doing the work customers pay for, while calls go to voicemail and booking, invoicing and follow-up pile up for the evening. The Digital Arm takes that front office off your plate: an AI voice assistant on your main number, appointments booked, leads qualified, follow-ups sent.",
   },
 ];
 
@@ -204,7 +208,7 @@ export default function HomePage() {
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
             Sound familiar?
           </h2>
-          <div className="grid md:grid-cols-3 gap-6 mt-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
             {WHO_I_HELP.map((item) => (
               <div key={item.title} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
                 <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.title}</h3>

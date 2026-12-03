@@ -82,6 +82,24 @@ const PRACTICES = [
   },
 ];
 
+const DIGITAL_ARM = {
+  eyebrow: "Featured offering: done for you, not just advice",
+  title: "The Digital Arm: a front office that runs while you work",
+  intro:
+    "Some owners do not need more advice. They need hours back. If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. While you are working, the phone rings, and every call that lands in voicemail is a job that may go to whoever answers first. The Digital Arm is a managed service that takes the digital side of the business off your plate, so the work only you can do gets your full attention.",
+  example:
+    "Picture a plumber out on jobs from morning to evening. While they are under a sink, their calls are answered and triaged, new appointments land in the calendar, invoices go out, and yesterday's enquiries get followed up. The same setup serves any owner-operator whose customers book appointments: trades, home services, clinics, studios and more.",
+  bullets: [
+    "An AI voice assistant connected to your main business number, answering and triaging front-line calls while you are on a job",
+    "Automated appointment setting and online booking, including building a website with booking built in if your business needs one",
+    "Lead qualification as a regular service: enquiries checked and prioritized, so your time goes to the work most likely to pay",
+    "Sales calls taken on behalf of your business where that helps, handled as an ongoing part of the service",
+    "Invoicing and customer follow-ups taken care of as routine, instead of piling up for evenings and weekends",
+  ],
+  closing:
+    "It is an ongoing managed service for a fee, set up around how your business already runs and refined as we learn what your customers need. You keep doing the work your customers pay for. The digital arm handles the rest.",
+};
+
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -126,26 +144,62 @@ export default function ServicesPage() {
               : "scroll-mt-24"
           }
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid lg:grid-cols-[1fr_1.2fr] gap-10">
-            <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
-                {practice.title}
-              </h2>
-              <p className="text-ink-soft leading-relaxed mt-4">{practice.intro}</p>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+            <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10">
+              <div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
+                  {practice.title}
+                </h2>
+                <p className="text-ink-soft leading-relaxed mt-4">{practice.intro}</p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-navy">
+                  What you get
+                </h3>
+                <ul className="mt-4 space-y-3.5">
+                  {practice.deliverables.map((item) => (
+                    <li key={item} className="flex gap-3 leading-relaxed text-ink">
+                      <CheckCircle2 className="w-5 h-5 text-navy shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-navy">
-                What you get
-              </h3>
-              <ul className="mt-4 space-y-3.5">
-                {practice.deliverables.map((item) => (
-                  <li key={item} className="flex gap-3 leading-relaxed text-ink">
-                    <CheckCircle2 className="w-5 h-5 text-navy shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {practice.id === "ai" && (
+              <div className="mt-12 bg-navy-ink text-white rounded-lg p-6 sm:p-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+                  {DIGITAL_ARM.eyebrow}
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold mt-3">
+                  {DIGITAL_ARM.title}
+                </h3>
+                <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
+                  {DIGITAL_ARM.intro}
+                </p>
+                <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
+                  {DIGITAL_ARM.example}
+                </p>
+                <ul className="mt-7 grid sm:grid-cols-2 gap-x-10 gap-y-3.5">
+                  {DIGITAL_ARM.bullets.map((item) => (
+                    <li key={item} className="flex gap-3 leading-relaxed text-white/85">
+                      <CheckCircle2 className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-white/75 leading-relaxed mt-7 max-w-3xl">
+                  {DIGITAL_ARM.closing}
+                </p>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white text-navy-deep font-semibold hover:bg-mist transition mt-8"
+                >
+                  Talk about the Digital Arm
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
           </div>
         </section>
       ))}
