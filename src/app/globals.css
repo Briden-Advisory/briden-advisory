@@ -1,2 +1,31 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* ──────────────────────────────────────────────
+   The Carry Collective — field-guide theme
+   Royal navy + rust on cream, serif display type.
+   ────────────────────────────────────────────── */
+@theme {
+  --color-navy: #2b5aa6;
+  --color-navy-deep: #16294d;
+  --color-navy-ink: #0d1b33;
+  --color-rust: #c05a2e;
+  --color-rust-deep: #9a451f;
+  --color-tan: #c9b18c;
+  --color-tan-soft: #e6dcc3;
+  --color-cream: #f7f3e8;
+  --color-parchment: #efe7d2;
+  --color-ink: #22303e;
+
+  --font-display: Georgia, "Times New Roman", Times, serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background-color: var(--color-rust);
+  color: #fff;
+}

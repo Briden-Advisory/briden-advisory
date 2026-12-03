@@ -7,11 +7,11 @@ const GA_MEASUREMENT_ID = "G-LXXF8H2W9S";
 
 export const metadata: Metadata = {
   title: {
-    default: "The Carry Collective — Gear Reviews, Guides & Marketplace",
+    default: "The Carry Collective — Gear Reviews & Buyer's Guides",
     template: "%s | The Carry Collective",
   },
   description:
-    "The carry culture community. Expert reviews, buyer's guides, and marketplace for EDC, bags, travel gear, and rucking. Join the collective at jointhecarry.com.",
+    "Field notes on the gear you carry. Expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
   keywords: [
     "everyday carry",
     "EDC",
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
     "backpack reviews",
     "travel carry",
     "rucking gear",
-    "EDC marketplace",
     "carry-on luggage",
     "sling bags",
     "pocket knife reviews",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "The Carry Collective — Gear Reviews, Guides & Marketplace",
+    title: "The Carry Collective — Gear Reviews & Buyer's Guides",
     description:
-      "The carry culture community. Reviews, guides, and marketplace for EDC, bags, travel gear, and rucking. Join the collective.",
+      "Field notes on the gear you carry. Reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
     url: "https://jointhecarry.com",
     siteName: "The Carry Collective",
     type: "website",
@@ -48,15 +47,15 @@ export const metadata: Metadata = {
         url: "https://jointhecarry.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "The Carry Collective — Gear Reviews, Guides & Community Marketplace",
+        alt: "The Carry Collective — Gear Reviews & Buyer's Guides",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Carry Collective — Gear Reviews, Guides & Marketplace",
+    title: "The Carry Collective — Gear Reviews & Buyer's Guides",
     description:
-      "The carry culture community. Reviews, guides, and marketplace for EDC, bags, travel gear, and rucking.",
+      "Field notes on the gear you carry. Reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
     images: ["https://jointhecarry.com/og-image.png"],
   },
   alternates: {
@@ -73,9 +72,9 @@ const jsonLd = {
   "@type": "Organization",
   name: "The Carry Collective",
   url: "https://jointhecarry.com",
-  logo: "https://jointhecarry.com/tcc-shield-logo.png",
+  logo: "https://jointhecarry.com/logo.png",
   description:
-    "The carry culture community. Expert reviews, buyer's guides, and marketplace for EDC, bags, travel gear, and rucking.",
+    "Field notes on the gear you carry. Expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
   sameAs: [
     "https://www.instagram.com/thecarrycollective/",
     "https://www.facebook.com/profile.php?id=61587984548075",
@@ -95,12 +94,7 @@ const websiteJsonLd = {
   name: "The Carry Collective",
   url: "https://jointhecarry.com",
   description:
-    "Expert reviews, buyer's guides, and marketplace for EDC, bags, travel gear, and rucking. The carry culture community.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://jointhecarry.com/categories?search={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
+    "Expert reviews and buyer's guides for EDC, bags, camping & outdoors, travel gear, tech carry, and rucking.",
 };
 
 export default function RootLayout({
@@ -120,7 +114,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="bg-gray-50 text-gray-900 antialiased">
+      <body className="bg-cream text-ink antialiased">
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"

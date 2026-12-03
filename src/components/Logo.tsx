@@ -4,30 +4,38 @@ interface LogoProps {
   height?: number;
   showText?: boolean;
   textClassName?: string;
-  variant?: "icon" | "shield";
 }
 
-export default function Logo({ height = 48, showText = true, textClassName = "", variant = "icon" }: LogoProps) {
-  const src = variant === "shield" ? "/tcc-shield-logo.png" : "/tcc-icon.png";
-  const imgWidth = variant === "shield" ? 850 : 620;
-  const imgHeight = variant === "shield" ? 795 : 640;
-
+/**
+ * The Carry Collective shield logo (royal navy + rust).
+ * Source artwork: public/logo.png
+ */
+export default function Logo({
+  height = 48,
+  showText = true,
+  textClassName = "",
+}: LogoProps) {
   return (
-    <div className="flex items-center gap-3">
+    <span className="flex items-center gap-3">
       <Image
-        src={src}
+        src="/logo.png"
         alt="The Carry Collective"
-        width={imgWidth}
-        height={imgHeight}
-        className="shrink-0"
+        width={1920}
+        height={1280}
+        className="shrink-0 rounded-sm"
         style={{ height: `${height}px`, width: "auto" }}
+        priority
       />
       {showText && (
-        <span className={`font-bold tracking-wide text-white ${textClassName}`}>
-          The Carry Collective
+        <span className={`flex flex-col leading-none ${textClassName}`}>
+          <span className="font-display text-base sm:text-lg font-bold tracking-wide uppercase">
+            The Carry
+          </span>
+          <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] text-rust uppercase">
+            Collective
+          </span>
         </span>
       )}
-    </div>
+    </span>
   );
 }
-
