@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/auth/', '/login/', '/signup/'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: 'https://jointhecarry.com/sitemap.xml',

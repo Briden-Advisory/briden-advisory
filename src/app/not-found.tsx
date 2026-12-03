@@ -3,33 +3,37 @@ import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-cream px-4">
       <div className="text-center max-w-md">
-        <div className="flex justify-center items-center gap-3 mb-6">
-          <Image src="/tcc-icon.png" alt="The Carry Collective" width={1024} height={1024} className="h-12 w-12" />
-          <span className="text-xl font-bold tracking-wide text-gray-900">The Carry Collective</span>
+        <div className="flex justify-center mb-6">
+          <Image
+            src="/logo.png"
+            alt="The Carry Collective"
+            width={1920}
+            height={1280}
+            className="h-16 w-auto rounded"
+          />
         </div>
-        <h1 className="text-6xl font-extrabold text-gray-900 mb-2">404</h1>
-        <p className="text-xl font-semibold text-gray-700 mb-2">Page not found</p>
-        <p className="text-gray-500 mb-8">
+        <h1 className="font-display text-6xl font-bold text-navy-ink mb-2">404</h1>
+        <p className="text-xl font-semibold text-navy-deep mb-2">Page not found</p>
+        <p className="text-ink/60 mb-8">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/"
-            className="px-6 py-3 rounded-full bg-orange-700 text-white font-semibold hover:bg-orange-600 shadow-lg shadow-orange-900/50 transition"
+            className="px-6 py-3 rounded-full bg-rust text-white font-semibold hover:bg-rust-deep shadow-lg shadow-rust/25 transition"
           >
             Go Home
           </Link>
           <Link
-            href="/categories"
-            className="px-6 py-3 rounded-full border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition"
+            href="/blog"
+            className="px-6 py-3 rounded-full border border-tan text-navy-deep font-semibold hover:bg-white/70 transition"
           >
-            Browse Marketplace
+            Browse the Articles
           </Link>
         </div>
       </div>
     </div>
   );
 }
-
