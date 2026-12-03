@@ -18,10 +18,6 @@ const PROOF_STATS = [
     figure: "Every size of business",
     label: "From Canada's largest banks and public sector organizations to owner-led companies: revenue growth, streamlined operations, digital transformation",
   },
-  {
-    figure: "Now in the GTA",
-    label: "Bringing that playbook to small businesses across the Greater Toronto Area",
-  },
 ];
 
 const PRACTICES = [
@@ -237,7 +233,7 @@ export default function HomePage() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mt-10">
             The background behind the advice
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
             {PROOF_STATS.map((stat) => (
               <div key={stat.figure}>
                 <p className="font-display text-2xl font-bold text-white leading-tight">
