@@ -15,8 +15,8 @@ const PROOF_STATS = [
     label: "Ran Canada as a sales region at CloudBees, growing the business 25% year over year for five years",
   },
   {
-    figure: "Every size of business",
-    label: "From Canada's largest banks and public sector organizations to owner-led companies: revenue growth, streamlined operations, digital transformation",
+    figure: "A tech stack that fits",
+    label: "Guiding businesses to the right technology for each job, AI or proven tools, assembled into a back office that runs itself.",
   },
 ];
 
