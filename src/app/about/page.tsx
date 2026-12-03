@@ -138,16 +138,20 @@ export default function AboutPage() {
               Honours Bachelor of Business Administration, Wilfrid Laurier
               University, 2007.
             </p>
+            <h2 className="font-display text-2xl font-bold text-navy-ink mt-10">Experience</h2>
+            <p className="text-ink-soft leading-relaxed mt-5">
+              Twenty plus years working across large technology companies,
+              from BlackBerry and Red Hat to Datadog, CloudBees and Docker.
+            </p>
             <h2 className="font-display text-2xl font-bold text-navy-ink mt-10">Working style</h2>
             <p className="text-ink-soft leading-relaxed mt-5">
-              Land-and-expand thinking; partners and referrals as a pipeline
-              source, not an afterthought; forecast discipline; and AI used as
-              a working tool, not a talking point. I run my own operation
-              with AI tooling daily, so the advice comes from practice. That
-              career has also meant working alongside many resellers, systems
-              integrators and technology stacks, which is where the
-              procurement and partner advisory work comes from: I know how
-              the selling side builds its prices, because it was my side.
+              Consultative, always: decisions are made with you, the owner,
+              not handed down to you. Plain language: if something cannot be
+              explained simply, it is not ready. Concise communication:
+              short, clear updates and agreed next steps, so you always know
+              where things stand. And accountability: we agree the outcomes
+              up front, track them with honest numbers, and I own my side of
+              delivering them.
             </p>
           </div>
           <div className="md:col-span-2">
