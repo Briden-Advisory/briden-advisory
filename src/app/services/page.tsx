@@ -173,7 +173,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Digital Arm */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+      <section id="digital-arm" className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 scroll-mt-24">
         <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
             {DIGITAL_ARM.eyebrow}

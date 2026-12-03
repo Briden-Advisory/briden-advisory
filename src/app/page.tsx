@@ -24,31 +24,46 @@ const PROOF_STATS = [
   },
 ];
 
-const PRACTICES = [
+const STARTERS = [
   {
-    title: "AI for Operations and Growth",
-    href: "/services#ai",
-    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back. It includes the Digital Arm: a front office we build together, on tools you own, so the calls you cannot get to are answered, appointments are booked and leads are qualified while you are out doing the work, and you can run it yourself.",
+    title: "Missed-call text-back",
+    desc: "You are on a job, the phone rings out, and the caller moves on to the next company on the list. With text-back set up, that caller gets a text within seconds, in words you approve, and the conversation stays with you instead of your competitor.",
+    done: "Done when every missed call gets a reply while you are still on the tools.",
   },
   {
-    title: "Go-to-Market and Lead Generation",
-    href: "/services#go-to-market",
-    desc: "A clear offer and a visible presence in your market: building a pipeline from scratch, or fixing one that has stalled, using channels a business your size can actually run.",
+    title: "After-hours phone answering",
+    desc: "A voice assistant answers the calls you cannot get to: evenings, weekends and mid-job. It says up front that it is an assistant, books real appointments into your calendar, and passes anything urgent straight to a person. It never quotes a price it was not given.",
+    done: "Done when after-hours calls end in bookings, not voicemail.",
   },
   {
-    title: "Sales",
-    href: "/services#sales",
-    desc: "A sales process that does not depend on the owner being in every deal. Hiring and coaching a first salesperson or small team, and the deal discipline that turns quotes into closed business.",
+    title: "Booking without the phone tag",
+    desc: "Customers pick a real time online instead of trading calls and messages, and reminders go out on their own before the visit. Fewer no-shows, fewer scheduling calls, and a calendar you can trust.",
+    done: "Done when bookings and reminders happen without you touching them.",
   },
   {
-    title: "Technology Procurement and Advisory",
-    href: "/services#procurement",
-    desc: "Buying technology without overpaying for it: negotiating and renewing vendor, hardware and managed services contracts, and choosing the right technology and partners for a transformation or launch. Twenty years on the selling side, now working for the buyer.",
+    title: "Quotes and invoices, done faster",
+    desc: "Templates built around how you actually price work, so a quote goes out the same day instead of after dinner, and the invoice follows the moment the job is done. The Sunday-night paperwork session is the thing being fixed.",
+    done: "Done when quotes and invoices take minutes, not evenings.",
   },
   {
-    title: "Business Strategy",
-    href: "/services#strategy",
-    desc: "Growth planning, entering new markets and building the team and partner network to support it, decided with evidence instead of guesswork.",
+    title: "Follow-up for quotes that went quiet",
+    desc: "Most quotes do not get a no. They get silence, and following up feels pushy, so they sit. A short follow-up routine, in wording you approve first, checks in politely until there is an answer, so the work you already quoted has a fair chance to close.",
+    done: "Done when every quote gets followed up without you chasing it.",
+  },
+  {
+    title: "Bring back past customers",
+    desc: "The easiest work to win is from people who already trust you. A reach-out to past customers, plus a review request after every finished job, brings in repeat work and the ratings that help the next customer pick you.",
+    done: "Done when past customers hear from you again, and every finished job asks for a review.",
+  },
+  {
+    title: "Straight advice on which AI tools fit",
+    desc: "Every vendor says their tool is the one. Before you buy or build anything, we look at how your business actually runs and sort what would earn its keep from what would sit unused: AI where it helps, plain tools where they serve better. You get a short list and the reasoning, in plain language.",
+    done: "Done when you know exactly what to buy, what to skip, and why.",
+  },
+  {
+    title: "Get your team actually using it",
+    desc: "Tools do not help if your people route around them. Hands-on training with your customer-facing team, on their real work, so the new way becomes the normal way: answering, booking, quoting and follow-up, done the same way every time.",
+    done: "Done when your team uses the tools confidently, without you standing over them.",
   },
 ];
 
@@ -257,31 +272,54 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Practice areas */}
+      {/* Ways to get started */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-          How I help
+          Start with one job
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-          Five ways we can work on your business
+          Ways to get started
         </h2>
-        <div className="grid sm:grid-cols-2 gap-6 mt-10">
-          {PRACTICES.map((practice) => (
-            <Link
-              key={practice.title}
-              href={practice.href}
-              className="group block border border-line rounded-lg p-6 sm:p-8 hover:border-navy hover:shadow-sm transition"
-            >
-              <h3 className="font-display text-2xl font-bold text-navy-ink group-hover:text-navy transition">
-                {practice.title}
-              </h3>
-              <p className="text-ink-soft leading-relaxed mt-3">{practice.desc}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy mt-5">
-                What this covers
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
+        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl">
+          You do not start with a transformation. You start with one job that
+          is costing you work, or costing you evenings, fixed properly for a
+          fixed price. These are the first jobs owners usually pick. Pick the
+          one that sounds like your week.
+        </p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+          {STARTERS.map((item) => (
+            <div key={item.title} className="border border-line rounded-lg p-6">
+              <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.title}</h3>
+              <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.desc}</p>
+              <p className="text-sm font-semibold text-navy-deep leading-relaxed mt-4">{item.done}</p>
+            </div>
           ))}
+        </div>
+
+        {/* Digital Arm */}
+        <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10 mt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+            Or all of it, working together
+          </p>
+          <h3 className="font-display text-2xl sm:text-3xl font-bold mt-3">
+            The Digital Arm
+          </h3>
+          <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
+            Each job above fixes one leak. The Digital Arm is all of them
+            combined into one front office: the calls answered, the bookings
+            made, the quotes followed up and the invoices sent, while you do
+            the work only you can do. We build it together, in your accounts,
+            on tools you own, and I train you to run it yourself. If you
+            would rather I run it for you, I can; that is an option, never a
+            lock-in.
+          </p>
+          <Link
+            href="/services#digital-arm"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white text-navy-deep font-semibold hover:bg-mist transition mt-8"
+          >
+            See how the Digital Arm works
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
