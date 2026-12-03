@@ -8,19 +8,19 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 const PROOF_STATS = [
   {
     figure: "20+ years",
-    label: "Experience in technology and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker",
+    label: "Experience in technology and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   },
   {
-    figure: "25% growth, five years running",
-    label: "Grew the Canadian business at CloudBees to roughly $4M, at 25% a year for five years.",
+    figure: "AI, put to work",
+    label: "At CloudBees, I brought AI into the Canadian business I ran. It helped us win business and took routine work off the team, and I helped roll the same approach out across the whole company. The business grew 25% a year for five years, to roughly $4M.",
   },
   {
     figure: "A tech stack that fits",
-    label: "Guiding businesses to the right technology for each job.",
+    label: "I have spent my career helping organizations choose the technology that was right for their business, not always the one I was selling, and putting the pieces together into a solution that works.",
   },
   {
     figure: "Outcomes Delivered",
-    label: "Led modernization and digital transformation programs from start-ups to large organizations across Canada.",
+    label: "I am accountable for the outcome, not just the pitch. The work is not done when the plan is presented; it is done when the result shows up in your business.",
   },
 ];
 
