@@ -305,7 +305,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="border border-line rounded-lg p-6">
-            <h3 className="font-display text-xl font-bold text-navy-ink">One Job, Done Right</h3>
+            <h3 className="font-display text-xl font-bold text-navy-ink">Fix a Leak</h3>
             <p className="text-ink-soft leading-relaxed mt-2.5">
               A fixed scope with a fixed outcome: an AI booking and follow-up
               setup, a lead generation launch, a documented sales process or a

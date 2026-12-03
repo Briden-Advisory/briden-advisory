@@ -110,7 +110,7 @@ const ENGAGEMENTS = [
     desc: "Ongoing counsel for owners and leaders: a senior sounding board for the decisions that decide the quarter, with direct access when something cannot wait for the next meeting.",
   },
   {
-    title: "One Job, Done Right",
+    title: "Fix a Leak",
     desc: "A defined piece of work with a clear outcome: an AI booking and follow-up setup, a lead generation launch, a documented sales process, or a plan for a new market.",
   },
   {
@@ -274,12 +274,23 @@ export default function HomePage() {
 
       {/* Ways to get started */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-          One Job, Done Right
-        </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-          Ways to get started
-        </h2>
+        <div className="flex items-center gap-5">
+          <Image
+            src="/fix-a-leak-icon.webp"
+            alt="Fix a Leak"
+            width={72}
+            height={72}
+            className="rounded-md shrink-0"
+          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+              Fix a Leak
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+              Ways to get started
+            </h2>
+          </div>
+        </div>
         <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl">
           You do not start with a transformation. You start with one job that
           is costing you work, or costing you evenings, fixed properly for a
@@ -335,12 +346,23 @@ export default function HomePage() {
 
         {/* Bigger projects */}
         <div className="bg-mist border border-line rounded-lg p-6 sm:p-10 mt-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            One Front Door
-          </p>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
-            A bigger project?
-          </h3>
+          <div className="flex items-center gap-5">
+            <Image
+              src="/one-front-door-icon.webp"
+              alt="One Front Door"
+              width={72}
+              height={72}
+              className="rounded-md shrink-0"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+                One Front Door
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
+                A bigger project?
+              </h3>
+            </div>
+          </div>
           <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
             Some jobs are bigger than one pair of hands: a deeper
             transformation, a new system across the whole business, work that
