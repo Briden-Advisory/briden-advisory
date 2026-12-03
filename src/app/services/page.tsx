@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -175,12 +176,23 @@ export default function ServicesPage() {
       {/* Digital Arm */}
       <section id="digital-arm" className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 scroll-mt-24">
         <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-            {DIGITAL_ARM.eyebrow}
-          </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">
-            {DIGITAL_ARM.title}
-          </h2>
+          <div className="flex items-center gap-5">
+            <Image
+              src="/digital-arm-icon.webp"
+              alt="The Digital Arm"
+              width={72}
+              height={72}
+              className="rounded-md shrink-0"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+                {DIGITAL_ARM.eyebrow}
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">
+                {DIGITAL_ARM.title}
+              </h2>
+            </div>
+          </div>
           <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
             {DIGITAL_ARM.intro}
           </p>

@@ -298,12 +298,23 @@ export default function HomePage() {
 
         {/* Digital Arm */}
         <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10 mt-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-            Or all of it, working together
-          </p>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold mt-3">
-            The Digital Arm
-          </h3>
+          <div className="flex items-center gap-5">
+            <Image
+              src="/digital-arm-icon.webp"
+              alt="The Digital Arm"
+              width={72}
+              height={72}
+              className="rounded-md shrink-0"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+                Or all of it, working together
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold mt-3">
+                The Digital Arm
+              </h3>
+            </div>
+          </div>
           <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
             Each job above fixes one leak. The Digital Arm is all of them
             combined into one front office: the calls answered, the bookings
