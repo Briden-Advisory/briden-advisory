@@ -36,7 +36,7 @@ export default function ContactPage() {
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink">What happens next</h2>
         <div className="grid md:grid-cols-3 gap-6 mt-8">
           <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">1. I read it myself and reply personally. No assistant, no auto-responder sequence.</p>
+            <p className="text-ink-soft leading-relaxed">1. I read every enquiry myself and reply within 24 hours. No assistant, no auto-responder sequence.</p>
           </div>
           <div className="border-t-2 border-navy pt-5">
             <p className="text-ink-soft leading-relaxed">2. If it sounds like a fit, we have a short call and I look at how the work flows in your business today.</p>

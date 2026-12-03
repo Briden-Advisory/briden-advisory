@@ -83,22 +83,23 @@ const PRACTICES = [
 ];
 
 const DIGITAL_ARM = {
-  eyebrow: "Featured offering: done for you, not just advice",
+  eyebrow: "Featured offering: built with you, owned by you",
   title: "The Digital Arm: a front office that runs while you work",
   intro:
-    "Some owners do not need more advice. They need hours back. If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. While you are working, the phone rings, and every call that lands in voicemail is a job that may go to whoever answers first. The Digital Arm is a managed service that takes the digital side of the business off your plate, so the work only you can do gets your full attention.",
+    "Some owners do not need more advice. They need hours back. If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. While you are working, the phone rings, and every call that lands in voicemail is a job that may go to whoever answers first. The Digital Arm is the technology we build together to take that digital side off your plate: set up in your accounts, on tools you own, so the work only you can do gets your full attention. It is yours, not a platform you rent from me.",
   example:
     "Picture a plumber out on jobs from morning to evening. While they are under a sink, their calls are answered and triaged, new appointments land in the calendar, invoices go out, and yesterday's enquiries get followed up. The same setup serves any owner-operator whose customers book appointments: trades, home services, clinics, studios and more.",
   bullets: [
     "An AI voice assistant connected to your main business number, answering the calls you cannot get to: after hours, overflow, and while you are on a job. It introduces itself honestly as an assistant, books real appointments, and passes emergencies straight to a human.",
     "Automated appointment setting and online booking, including building a website with booking built in if your business needs one",
-    "Lead qualification as a regular service: enquiries checked and prioritized, so your time goes to the work most likely to pay",
-    "Sales calls taken on behalf of your business where that helps, handled as an ongoing part of the service",
-    "Invoicing and customer follow-ups taken care of as routine, instead of piling up for evenings and weekends",
+    "Lead qualification built into the routine: enquiries checked and prioritized, so your time goes to the work most likely to pay",
+    "Sales calls taken on behalf of your business where that helps, until your own routine can carry them",
+    "Invoicing and customer follow-ups handled as routine, instead of piling up for evenings and weekends",
+    "Built in your accounts, on tools in your name, with training for you and your crew, so you can run it yourself day to day",
     "Guardrails we set together: it never quotes a price it was not given, and it never promises what your business cannot deliver.",
   ],
   closing:
-    "It is an ongoing managed service for a fee, set up around how your business already runs and refined as we learn what your customers need. You keep doing the work your customers pay for. The digital arm handles the rest.",
+    "We build it around how your business already runs, and I train you and your crew to run it, so it keeps working in your accounts whether we stay in touch or not. And if you would rather I run it for you, I can; that is an option, never a lock-in. You keep doing the work your customers pay for. Your digital arm handles the rest.",
 };
 
 export default function ServicesPage() {
@@ -253,7 +254,7 @@ export default function ServicesPage() {
           <div className="border border-line rounded-lg p-6">
             <p className="text-ink-soft leading-relaxed">
               <span className="font-semibold text-navy-deep">No surprises on price.</span>{" "}
-              Every engagement is scoped and quoted as a fixed price in writing before work starts, so you always know what you are paying for.
+              There is no published price list, because no two businesses need the same thing. We talk first, and the proposal is built around what your business actually needs. Every engagement is then scoped and quoted as a fixed price in writing before work starts, so you always know what you are paying for.
             </p>
           </div>
           <div className="border border-line rounded-lg p-6">

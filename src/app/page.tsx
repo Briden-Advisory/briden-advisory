@@ -11,8 +11,8 @@ const PROOF_STATS = [
     label: "Experience in technology and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker",
   },
   {
-    figure: "Growth",
-    label: "Ran Canada as a growth region for several large software and technology companies.",
+    figure: "25% growth, five years running",
+    label: "Grew the Canadian business at CloudBees to roughly $4M, at 25% a year for five years.",
   },
   {
     figure: "A tech stack that fits",
@@ -28,7 +28,7 @@ const PRACTICES = [
   {
     title: "AI for Operations and Growth",
     href: "/services#ai",
-    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back. It includes the Digital Arm, a done-for-you front office for owner-operators: the calls you cannot get to are answered, appointments are booked and leads are qualified while you are out doing the work.",
+    desc: "Practical AI that earns its keep: lead follow-up that never sits overnight, appointment booking that runs itself, and workflows that give your staff their time back. It includes the Digital Arm: a front office we build together, on tools you own, so the calls you cannot get to are answered, appointments are booked and leads are qualified while you are out doing the work, and you can run it yourself.",
   },
   {
     title: "Go-to-Market and Lead Generation",
@@ -115,7 +115,7 @@ const FAQS = [
   },
   {
     q: "What will it cost?",
-    a: "That depends on the job, which is why every engagement starts with a fixed price in writing before any work begins. No per-minute surprise bills and no vague retainer you cannot explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
+    a: "There is no published price list, because no two businesses need the same thing. We talk first: you tell me what is not working, and I build a proposal around what your business actually needs. The price is then fixed in writing before any work begins. No per-minute surprise bills and no vague retainer you cannot explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
   },
   {
     q: "What happens when it gets something wrong?",
