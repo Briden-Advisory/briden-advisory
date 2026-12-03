@@ -8,11 +8,11 @@ const NAV = [
 ];
 
 const PRACTICES = [
-  { label: "AI for Your Business", href: "/services#ai" },
-  { label: "Go-to-Market and Leads", href: "/services#go-to-market" },
-  { label: "Sales", href: "/services#sales" },
-  { label: "Technology Procurement", href: "/services#procurement" },
-  { label: "Business Strategy", href: "/services#strategy" },
+  { label: "AI for Your Business", href: "/services/one-front-door#ai" },
+  { label: "Go-to-Market and Leads", href: "/services/one-front-door#go-to-market" },
+  { label: "Sales", href: "/services/one-front-door#sales" },
+  { label: "Technology Procurement", href: "/services/one-front-door" },
+  { label: "Business Strategy", href: "/services/one-front-door#strategy" },
 ];
 
 export default function Footer() {

@@ -140,7 +140,7 @@ export default function HomePage() {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
               >
-                Start a conversation
+                Book a conversation
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
@@ -247,7 +247,7 @@ export default function HomePage() {
               ))}
             </ul>
             <Link
-              href="/services"
+              href="/services/fix-a-leak"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
               See the details
@@ -275,7 +275,7 @@ export default function HomePage() {
               a lock-in.
             </p>
             <Link
-              href="/services#digital-arm"
+              href="/services/digital-arm"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
               See how the Digital Arm works
@@ -305,7 +305,7 @@ export default function HomePage() {
               when anything needs attention.
             </p>
             <Link
-              href="/services#procurement"
+              href="/services/one-front-door"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
             >
               See Technology Procurement and Advisory
@@ -405,7 +405,7 @@ export default function HomePage() {
           href="/contact"
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-8"
         >
-          Get in touch
+          Book a conversation
           <ArrowRight className="w-4 h-4" />
         </Link>
       </section>
