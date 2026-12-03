@@ -119,7 +119,7 @@ export default function ServicesPage() {
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
             Five areas of help for trades, home services, small retail
             and other appointment-based businesses in the Greater
-            Toronto Area. Engagements are advisory, project-based or ongoing
+            Toronto Area. Engagements are advisory, one job at a time or ongoing
             support, and every one is scoped around a result you can see.
           </p>
           <div className="flex flex-wrap gap-2 mt-8">
@@ -293,7 +293,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="border border-line rounded-lg p-6">
-            <h3 className="font-display text-xl font-bold text-navy-ink">Project-based</h3>
+            <h3 className="font-display text-xl font-bold text-navy-ink">One Job, Done Right</h3>
             <p className="text-ink-soft leading-relaxed mt-2.5">
               A fixed scope with a fixed outcome: an AI booking and follow-up
               setup, a lead generation launch, a documented sales process or a

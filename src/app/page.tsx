@@ -110,7 +110,7 @@ const ENGAGEMENTS = [
     desc: "Ongoing counsel for owners and leaders: a senior sounding board for the decisions that decide the quarter, with direct access when something cannot wait for the next meeting.",
   },
   {
-    title: "Project-based",
+    title: "One Job, Done Right",
     desc: "A defined piece of work with a clear outcome: an AI booking and follow-up setup, a lead generation launch, a documented sales process, or a plan for a new market.",
   },
   {
@@ -275,7 +275,7 @@ export default function HomePage() {
       {/* Ways to get started */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-          Start with one job
+          One Job, Done Right
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
           Ways to get started
@@ -325,10 +325,10 @@ export default function HomePage() {
         {/* Bigger projects */}
         <div className="bg-mist border border-line rounded-lg p-6 sm:p-10 mt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            Bigger projects
+            One Front Door
           </p>
           <h3 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
-            A bigger project? One front door.
+            A bigger project?
           </h3>
           <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
             Some jobs are bigger than one pair of hands: a deeper

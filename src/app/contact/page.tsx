@@ -67,7 +67,7 @@ export default function ContactPage() {
             <h2 className="font-display text-lg font-bold text-navy-ink">Engagement shapes</h2>
             <ul className="text-sm text-ink-soft leading-relaxed mt-2.5 space-y-1.5 list-disc list-inside">
               <li>Advisory: ongoing counsel on a regular rhythm</li>
-              <li>Project-based: a defined outcome for a defined price</li>
+              <li>One Job, Done Right: a defined outcome for a defined price</li>
               <li>Fractional: embedded support, set days each week or month</li>
             </ul>
           </div>
