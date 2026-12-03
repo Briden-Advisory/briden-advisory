@@ -11,24 +11,24 @@ const PROOF_STATS = [
     label: "In enterprise sales and sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker",
   },
   {
-    figure: "$4M region",
-    label: "Ran Canada as a sales region at CloudBees, growing the business 25% year over year for five years",
+    figure: "Managed multi-million dollar regions",
+    label: "Ran Canada as a sales region for several large software and technology companies.",
   },
   {
     figure: "A tech stack that fits",
     label: "Guiding businesses to the right technology for each job, AI or proven tools, assembled into a back office that runs itself.",
   },
   {
-    figure: "Transformation programs, led",
-    label: "Led DevOps modernization and digital transformation programs at Canada's largest banks and enterprises, and across many Canadian organizations.",
+    figure: "Successful transformations",
+    label: "Led modernization and digital transformation programs at small, medium and large organizations across Canada.",
   },
   {
     figure: "Partnerships that grow business",
-    label: "Recruited and onboarded the Canadian channel, cloud and systems integrator partners behind the CloudBees region's growth.",
+    label: "Helped organizations establish partnerships in the Toronto region.",
   },
   {
-    figure: "Teams hired and coached",
-    label: "Hired, onboarded and coached the local sales team at CloudBees, building the team that ran the Canadian business day to day.",
+    figure: "Strong GTA network",
+    label: "Strong network in the business community in the GTA.",
   },
 ];
 
