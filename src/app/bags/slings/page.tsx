@@ -4,9 +4,9 @@ import { BAGS_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Sling Bags — Crossbody & Chest Pack Reviews & Price Comparison',
+  title: 'Sling Bags — Crossbody & Chest Pack Reviews',
   description:
-    'Expert reviews and price comparison for crossbody slings, chest packs, and hip bags. The fastest-growing carry category.',
+    'Expert reviews and guides for crossbody slings, chest packs, and hip bags. The fastest-growing carry category.',
   alternates: { canonical: 'https://jointhecarry.com/bags/slings' },
 };
 

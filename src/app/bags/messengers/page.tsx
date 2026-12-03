@@ -4,9 +4,9 @@ import { BAGS_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Messenger Bags & Briefcases — Reviews & Price Comparison',
+  title: 'Messenger Bags & Briefcases — Reviews',
   description:
-    'Expert reviews and price comparison for laptop messengers, leather briefcases, and professional carry bags.',
+    'Expert reviews and guides for laptop messengers, leather briefcases, and professional carry bags.',
   alternates: { canonical: 'https://jointhecarry.com/bags/messengers' },
 };
 

@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Tote Bags — Canvas Totes, Market Bags & Carryall Reviews',
   description:
-    'Expert reviews and price comparison for canvas totes, market bags, and carryalls. Versatile haulers for every occasion.',
+    'Expert reviews and guides for canvas totes, market bags, and carryalls. Versatile haulers for every occasion.',
   alternates: { canonical: 'https://jointhecarry.com/bags/totes' },
 };
 

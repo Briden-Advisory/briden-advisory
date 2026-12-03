@@ -9,16 +9,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/reviews`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: 'monthly', priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: 'monthly', priority: 0.3 },
+    { url: `${baseUrl}/trust-safety`, lastModified: now, changeFrequency: 'monthly', priority: 0.3 },
   ];
 
   // ── Pillar landing pages ──────────────────────────────────────
   const pillars: { slug: Pillar; subcategories: string[] }[] = [
     { slug: 'edc', subcategories: ['knives', 'flashlights', 'multi-tools', 'pens', 'wallets', 'accessories'] },
     { slug: 'bags', subcategories: ['backpacks', 'slings', 'messengers', 'duffels', 'pouches', 'totes'] },
+    { slug: 'camping', subcategories: [] },
     { slug: 'travel', subcategories: ['carry-on', 'packing', 'tech-kits', 'airline-guides', 'accessories', 'one-bag'] },
+    { slug: 'tech-carry', subcategories: [] },
     { slug: 'ruck', subcategories: ['rucksacks', 'training', 'vests', 'footwear', 'events', 'clubs'] },
   ];
 

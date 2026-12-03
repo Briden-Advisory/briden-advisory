@@ -4,7 +4,7 @@ import { PILLAR_HEROES, TRAVEL_IMAGES } from '@/lib/images';
 import { getArticlesByPillar } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Travel Carry — Luggage Reviews, Packing Guides & Price Comparison',
+  title: 'Travel Carry — Luggage Reviews, Packing Guides',
   description:
     'Expert reviews and guides for carry-on luggage, packing systems, tech travel kits, and airline carry-on rules. Travel lighter, travel smarter.',
   alternates: { canonical: 'https://jointhecarry.com/travel' },

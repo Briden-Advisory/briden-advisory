@@ -4,9 +4,9 @@ import { BAGS_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Backpacks — EDC Backpack Reviews, Guides & Price Comparison',
+  title: 'Backpacks — EDC Backpack Reviews, Guides',
   description:
-    'Expert reviews and price comparison for urban EDC backpacks, tech packs, heritage rucksacks, and ultralight daypacks.',
+    'Expert reviews and guides for urban EDC backpacks, tech packs, heritage rucksacks, and ultralight daypacks.',
   alternates: { canonical: 'https://jointhecarry.com/bags/backpacks' },
 };
 

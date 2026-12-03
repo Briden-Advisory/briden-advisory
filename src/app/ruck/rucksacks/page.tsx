@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Rucksacks & Packs — GORUCK, Mystery Ranch & More Reviews',
   description:
-    'Expert reviews and price comparison for rucking packs. GORUCK, Mystery Ranch, 5.11, and more purpose-built rucksacks compared.',
+    'Expert reviews and guides for rucking packs. GORUCK, Mystery Ranch, 5.11, and more purpose-built rucksacks compared.',
   alternates: { canonical: 'https://jointhecarry.com/ruck/rucksacks' },
 };
 

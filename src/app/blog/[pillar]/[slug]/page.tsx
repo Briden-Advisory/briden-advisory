@@ -4,7 +4,7 @@ import { getArticle, getAllArticleSlugs, type Pillar } from '@/lib/content';
 import ArticleLayout from '@/components/ArticleLayout';
 import MDXContent from '@/components/mdx/MDXContent';
 
-const VALID_PILLARS: Pillar[] = ['edc', 'bags', 'travel', 'ruck'];
+const VALID_PILLARS: Pillar[] = ['edc', 'bags', 'camping', 'travel', 'tech-carry', 'ruck'];
 
 interface PageProps {
   params: Promise<{ pillar: string; slug: string }>;

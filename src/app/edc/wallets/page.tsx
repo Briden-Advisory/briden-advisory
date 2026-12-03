@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'EDC Wallets & Organizers — Minimalist Wallet Reviews & Prices',
   description:
-    'Expert reviews and price comparison for minimalist wallets, ridge wallets, card holders, key organizers, and pocket trays.',
+    'Expert reviews and guides for minimalist wallets, ridge wallets, card holders, key organizers, and pocket trays.',
   alternates: { canonical: 'https://jointhecarry.com/edc/wallets' },
 };
 

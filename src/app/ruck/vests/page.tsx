@@ -4,7 +4,7 @@ import { RUCK_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Weighted Vests & Ruck Plates — Reviews & Price Comparison',
+  title: 'Weighted Vests & Ruck Plates — Reviews',
   description:
     'Expert reviews for ruck plates, weight vests, sandbags, and loading systems for training and events.',
   alternates: { canonical: 'https://jointhecarry.com/ruck/vests' },

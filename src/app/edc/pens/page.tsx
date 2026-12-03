@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'EDC Pens & Writing — Bolt-Action, Tactical & Fountain Pen Reviews',
   description:
-    'Expert reviews and price comparison for EDC pens. Bolt-action pens, tactical pens, fountain pens, and refill guides.',
+    'Expert reviews and guides for EDC pens. Bolt-action pens, tactical pens, fountain pens, and refill guides.',
   alternates: { canonical: 'https://jointhecarry.com/edc/pens' },
 };
 

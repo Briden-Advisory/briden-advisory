@@ -4,9 +4,9 @@ import { EDC_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Knives & Blades — EDC Knife Reviews, Guides & Price Comparison',
+  title: 'Knives & Blades — EDC Knife Reviews, Guides',
   description:
-    'Expert reviews and price comparison for folding knives, fixed blades, OTF automatics, and slip joints. From budget blades to grail knives.',
+    'Expert reviews and guides for folding knives, fixed blades, OTF automatics, and slip joints. From budget blades to grail knives.',
   alternates: { canonical: 'https://jointhecarry.com/edc/knives' },
 };
 

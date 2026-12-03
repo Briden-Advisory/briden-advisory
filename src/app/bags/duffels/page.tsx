@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Duffel Bags — Gym, Weekender & Expedition Bag Reviews & Prices',
   description:
-    'Expert reviews and price comparison for gym duffels, weekenders, and expedition bags. From GORUCK to Patagonia.',
+    'Expert reviews and guides for gym duffels, weekenders, and expedition bags. From GORUCK to Patagonia.',
   alternates: { canonical: 'https://jointhecarry.com/bags/duffels' },
 };
 

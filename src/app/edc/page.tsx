@@ -4,9 +4,9 @@ import { PILLAR_HEROES, EDC_IMAGES } from '@/lib/images';
 import { getArticlesByPillar } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'EDC — Everyday Carry Reviews, Guides & Price Comparison',
+  title: 'EDC — Everyday Carry Reviews, Guides',
   description:
-    'Expert reviews, buyer\'s guides, and price comparison for everyday carry gear. Knives, flashlights, multi-tools, pens, wallets, and more.',
+    'Expert reviews and buyer's guides for everyday carry gear. Knives, flashlights, multi-tools, pens, wallets, and more.',
   alternates: { canonical: 'https://jointhecarry.com/edc' },
 };
 
@@ -74,7 +74,7 @@ export default function EDCPage() {
     <PillarLanding
       title="Everyday Carry"
       subtitle="EDC — Pocket Gear"
-      description="The gear in your pockets, on your belt, and around your neck. Expert reviews and the best prices on knives, flashlights, multi-tools, pens, and wallets."
+      description="The gear in your pockets, on your belt, and around your neck. Expert reviews of knives, flashlights, multi-tools, pens, and wallets."
       iconName="pocket"
       accentColor="orange"
       heroImage={PILLAR_HEROES.edc}

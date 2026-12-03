@@ -4,9 +4,9 @@ import { TRAVEL_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Carry-On Luggage — Reviews, Size Guides & Price Comparison',
+  title: 'Carry-On Luggage — Reviews, Size Guides',
   description:
-    'Expert reviews and price comparison for carry-on luggage. Hardside spinners, soft-side rollers, and travel backpacks that fit every airline.',
+    'Expert reviews and guides for carry-on luggage. Hardside spinners, soft-side rollers, and travel backpacks that fit every airline.',
   alternates: { canonical: 'https://jointhecarry.com/travel/carry-on' },
 };
 

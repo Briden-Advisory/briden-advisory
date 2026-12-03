@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Multi-Tools — Leatherman, Victorinox & More Reviews & Prices',
   description:
-    'Expert reviews and price comparison for multi-tools. Leatherman, Victorinox, and boutique brands compared.',
+    'Expert reviews and guides for multi-tools. Leatherman, Victorinox, and boutique brands compared.',
   alternates: { canonical: 'https://jointhecarry.com/edc/multi-tools' },
 };
 

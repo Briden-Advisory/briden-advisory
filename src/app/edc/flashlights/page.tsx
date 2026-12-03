@@ -4,9 +4,9 @@ import { EDC_IMAGES } from '@/lib/images';
 import { getArticlesByCategory } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'EDC Flashlights — Reviews, Guides & Price Comparison',
+  title: 'EDC Flashlights — Reviews, Guides',
   description:
-    'Expert reviews and price comparison for EDC flashlights, keychain lights, headlamps, and tactical torches. Lumens compared.',
+    'Expert reviews and guides for EDC flashlights, keychain lights, headlamps, and tactical torches. Lumens compared.',
   alternates: { canonical: 'https://jointhecarry.com/edc/flashlights' },
 };
 

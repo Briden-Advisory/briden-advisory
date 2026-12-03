@@ -6,7 +6,7 @@ import { getArticlesByCategory } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Pouches & Organizers — Tech Pouch, Dopp Kit & Admin Panel Reviews',
   description:
-    'Expert reviews and price comparison for tech pouches, dopp kits, admin panels, and modular organizers.',
+    'Expert reviews and guides for tech pouches, dopp kits, admin panels, and modular organizers.',
   alternates: { canonical: 'https://jointhecarry.com/bags/pouches' },
 };
 

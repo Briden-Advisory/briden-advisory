@@ -6,7 +6,7 @@ import { getArticlesByPillar } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Ruck & Fitness — Rucking Gear Reviews, Training Plans & Community',
   description:
-    'Expert reviews and guides for rucksacks, weighted vests, ruck plates, training plans, and ruck club directory. The rucking community hub.',
+    'Expert reviews and guides for rucksacks, weighted vests, ruck plates, training plans, and ruck club directory. Built for people who ruck.',
   alternates: { canonical: 'https://jointhecarry.com/ruck' },
 };
 

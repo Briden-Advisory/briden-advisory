@@ -7,7 +7,7 @@ import readingTime from 'reading-time';
 // Types
 // ──────────────────────────────────────────────
 
-export type Pillar = 'edc' | 'bags' | 'travel' | 'ruck';
+export type Pillar = 'edc' | 'bags' | 'camping' | 'travel' | 'tech-carry' | 'ruck';
 export type ContentType = 'review' | 'guide' | 'comparison' | 'news' | 'opinion';
 
 export interface ArticleFrontmatter {
@@ -125,7 +125,7 @@ export function getArticlesByPillar(pillar: Pillar): ArticleMeta[] {
  * Get all articles across all pillars, sorted by date descending.
  */
 export function getAllArticles(): ArticleMeta[] {
-  const pillars: Pillar[] = ['edc', 'bags', 'travel', 'ruck'];
+  const pillars: Pillar[] = ['edc', 'bags', 'camping', 'travel', 'tech-carry', 'ruck'];
   return pillars
     .flatMap((pillar) => getArticlesByPillar(pillar))
     .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
@@ -172,7 +172,7 @@ export function getArticlesByCategory(pillar: Pillar, category: string): Article
  * Get all slugs for static generation (generateStaticParams).
  */
 export function getAllArticleSlugs(): { pillar: Pillar; slug: string }[] {
-  const pillars: Pillar[] = ['edc', 'bags', 'travel', 'ruck'];
+  const pillars: Pillar[] = ['edc', 'bags', 'camping', 'travel', 'tech-carry', 'ruck'];
   return pillars.flatMap((pillar) => {
     const dir = getPillarDir(pillar);
     if (!fs.existsSync(dir)) return [];
