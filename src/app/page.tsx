@@ -157,6 +157,15 @@ export default function HomePage() {
               technology, set up properly, take that work off your plate,
               without hiring a back office.
             </p>
+            <div className="md:hidden text-center mt-8">
+              <Image
+                src="/chris-briden.jpg"
+                alt="Chris Briden"
+                width={150}
+                height={150}
+                className="rounded-full border border-line shadow-sm mx-auto"
+              />
+            </div>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
                 href="/contact"
