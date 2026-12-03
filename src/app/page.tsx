@@ -72,20 +72,6 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const ENGAGEMENTS = [
-  {
-    title: "Advisory",
-    desc: "Ongoing counsel for owners and leaders: a senior sounding board for the decisions that decide the quarter, with direct access when something cannot wait for the next meeting.",
-  },
-  {
-    title: "Fix a Leak",
-    desc: "A defined piece of work with a clear outcome: an AI booking and follow-up setup, a lead generation launch, a documented sales process, or a plan for a new market.",
-  },
-  {
-    title: "Fractional and ongoing support",
-    desc: "Embedded help for a set number of days each week or month: running the pipeline, coaching your salesperson or team, and keeping the new systems working after launch.",
-  },
-];
 
 const FAQS = [
   {
@@ -340,24 +326,6 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* How engagements work */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-          How engagements work
-        </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-          Three shapes, sized for a small business
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {ENGAGEMENTS.map((item) => (
-            <div key={item.title} className="border-t-2 border-navy pt-5">
-              <h3 className="font-display text-xl font-bold text-navy-ink">{item.title}</h3>
-              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
-            </div>
-          ))}
         </div>
       </section>
 
