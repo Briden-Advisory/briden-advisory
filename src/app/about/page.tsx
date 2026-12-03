@@ -12,12 +12,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://bridenadvisory.com/about" },
 };
 
-const METHODOLOGIES = [
-  "Command of the Message",
-  "MEDDPICC",
-  "Challenger: Teach, Tailor, Take Control",
-  "SPI Solution Selling",
-  "Value selling",
+const PRINCIPLES = [
+  {
+    title: "Consultative and solution oriented",
+    body: "We start from the problem your business actually has, not from a product or a tool. The recommendation follows the diagnosis.",
+  },
+  {
+    title: "A challenger mentality",
+    body: "Expect to be challenged. The changes that move a business are often a break from how things have always been done, and I will say so plainly. Changing the status quo is the point.",
+  },
+  {
+    title: "Best-of-breed technology",
+    body: "We pick the best technology for each job: AI where it earns its keep, proven tools where they serve better. I have no vendor to push.",
+  },
+  {
+    title: "Support and mentorship to operationalize",
+    body: "The work does not end with a recommendation. I support and mentor the business to put the changes into daily operation, so they stick long after the engagement ends.",
+  },
 ];
 
 export default function AboutPage() {
@@ -97,24 +108,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Track record */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-t border-line">
-        <h2 className="font-display text-3xl font-bold text-navy-ink">The track record</h2>
-        <p className="text-ink-soft leading-relaxed mt-3 max-w-2xl">
-          The short version is on the home page. The full history, roles
-          and dates, lives on my LinkedIn.
-        </p>
-        <Link
-          href="https://www.linkedin.com/in/chrisbriden/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-semibold text-navy-deep hover:text-navy transition mt-5"
-        >
-          View my LinkedIn profile
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </section>
-
       {/* Methodologies and education */}
       <section className="bg-mist border-y border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid md:grid-cols-2 gap-10">
@@ -122,19 +115,22 @@ export default function AboutPage() {
             <h2 className="font-display text-2xl font-bold text-navy-ink">
               The methodology behind it
             </h2>
-            <ul className="mt-5 space-y-2.5">
-              {METHODOLOGIES.map((item) => (
-                <li key={item} className="flex gap-2.5 text-ink-soft leading-relaxed">
-                  <span className="text-navy mt-1.5 shrink-0 block w-1.5 h-1.5 rounded-full bg-navy" />
-                  <span>{item}</span>
+            <p className="text-ink-soft leading-relaxed mt-5">
+              How I work with a business is a methodology of its own. It is
+              not a sales framework; it is how we will work on your business
+              together.
+            </p>
+            <ul className="mt-5 space-y-4">
+              {PRINCIPLES.map((item) => (
+                <li key={item.title} className="flex gap-2.5 text-ink-soft leading-relaxed">
+                  <span className="text-navy mt-2 shrink-0 block w-1.5 h-1.5 rounded-full bg-navy" />
+                  <span>
+                    <strong className="font-semibold text-navy-ink">{item.title}.</strong>{" "}
+                    {item.body}
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="text-ink-soft leading-relaxed mt-5">
-              You will not hear these names unless you ask. They are the
-              background discipline; what you get is plain language, a clear
-              process and honest numbers.
-            </p>
           </div>
           <div>
             <h2 className="font-display text-2xl font-bold text-navy-ink">Education</h2>
@@ -153,6 +149,17 @@ export default function AboutPage() {
               procurement and partner advisory work comes from: I know how
               the selling side builds its prices, because it was my side.
             </p>
+          </div>
+          <div className="md:col-span-2">
+            <Link
+              href="https://www.linkedin.com/in/chrisbriden/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-semibold text-navy-deep hover:text-navy transition"
+            >
+              View my LinkedIn profile
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
