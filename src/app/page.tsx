@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const PROOF_STATS = [
   {
@@ -80,17 +80,6 @@ const ENGAGEMENTS = [
     title: "Fractional and ongoing support",
     desc: "Embedded help for a set number of days each week or month: running the pipeline, coaching your salesperson or team, and keeping the new systems working after launch.",
   },
-];
-
-const TRACK_RECORD = [
-  "Ran Canada as a sales region at CloudBees: a roughly $4M enterprise business growing 25% year over year, with a locally hired and coached sales team",
-  "Recruited and onboarded the Canadian channel, cloud and systems integrator partners behind that growth",
-  "Led DevOps modernization programs at Canada's largest banks and enterprises",
-  "Grew a Red Hat territory year after year, closing the largest new-logo deal of FY14 ($800K, a major insurer) and the largest professional services deal of FY16 ($1M, financial services)",
-  "Repeatedly recognized as one of the top sellers on the Red Hat team across multiple years",
-  "Worked with public sector clients at Datadog, where buying runs through formal RFP responses and procurement rules",
-  "Promoted to senior enterprise account executive within six months at New Relic, across a portfolio of 15 enterprise accounts",
-  "Named Channel Rep of the Quarter twice at BlackBerry and closed the largest net-new services contract of 2009",
 ];
 
 export default function HomePage() {
@@ -243,14 +232,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <ul className="mt-10 space-y-4 max-w-3xl">
-            {TRACK_RECORD.map((item) => (
-              <li key={item} className="flex gap-3 text-white/80 leading-relaxed">
-                <CheckCircle2 className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
           <Link
             href="/about"
             className="inline-flex items-center gap-2 text-sm font-semibold text-white mt-10 border-b border-white/40 pb-0.5 hover:border-white transition"
