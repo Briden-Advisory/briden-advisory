@@ -299,8 +299,7 @@ export default function HomePage() {
               className="rounded-md"
             />
             <h3 className="font-display text-2xl font-bold mt-5">One Front Door</h3>
-            <p className="font-display text-lg font-bold mt-3">A bigger project?</p>
-            <p className="text-white/75 leading-relaxed mt-2">
+            <p className="text-white/75 leading-relaxed mt-3">
               A deeper project, a new system across the whole business, work
               that needs developers or other specialists I do not keep
               in-house. I scope the whole project, choose the third-party
