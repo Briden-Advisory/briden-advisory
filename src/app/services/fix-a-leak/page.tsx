@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://bridenadvisory.com/services/fix-a-leak" },
 };
 
+function jobId(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 const FIXES = [
   {
     title: "Missed-call text-back",
@@ -94,8 +101,16 @@ export default function FixALeakPage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div className="grid sm:grid-cols-2 gap-6">
           {FIXES.map((job) => (
-            <div key={job.title} className="border border-line rounded-lg p-6">
-              <h2 className="font-display text-xl font-bold text-navy-ink">{job.title}</h2>
+            <div
+              key={job.title}
+              id={jobId(job.title)}
+              className="border border-line rounded-lg p-6 scroll-mt-24"
+            >
+              <h2 className="font-display text-xl font-bold text-navy-ink">
+                <a href={`#${jobId(job.title)}`} className="hover:underline">
+                  {job.title}
+                </a>
+              </h2>
               <p className="text-ink-soft leading-relaxed mt-2.5">{job.desc}</p>
               <p className="text-sm font-semibold text-navy-deep mt-4">{job.done}</p>
             </div>
