@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
-  title: "The Digital Arm",
+  title: "The Digital Arm: a front office that runs while you work",
   description:
     "The Digital Arm: a front office built with you, in your accounts, on tools you own. Calls answered, bookings made, quotes followed up and invoices sent while you work.",
   path: "/services/digital-arm",

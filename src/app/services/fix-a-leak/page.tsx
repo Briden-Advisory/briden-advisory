@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fix a Leak",
+  title: "Fix a Leak: missed calls, quotes and follow-up",
   description:
     "Fix a Leak: one scoped fix at a fixed price agreed in writing, from missed-call text-back to quote follow-up, for small businesses in the GTA.",
   path: "/services/fix-a-leak",
