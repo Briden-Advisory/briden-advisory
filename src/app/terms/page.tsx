@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms",
   description:
     "The terms for using the Briden Advisory website: general information only, no client relationship until an engagement is agreed in writing.",
-  alternates: { canonical: "https://bridenadvisory.com/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

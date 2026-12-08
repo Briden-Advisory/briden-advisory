@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import { MapPin } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Book a conversation",
   description:
-    "Contact Briden Advisory, Chris Briden's consulting practice for small businesses across the Greater Toronto Area, based in Vaughan. Practical AI, lead generation, sales process and strategy help.",
-  alternates: { canonical: "https://bridenadvisory.com/contact" },
-};
+    "Book a conversation with Briden Advisory. Tell me what is not working; every enquiry gets a personal reply. Serving small businesses across the GTA from Vaughan.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -23,13 +24,19 @@ export default function ContactPage() {
             Contact
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy-ink mt-4 max-w-3xl">
-            Tell me what is not working.
+            Book a conversation. Tell me what is not working.
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
             Leads dried up, follow-up slipping, every sale running through
             you, staff buried in manual work: whatever it is, start with a
             few lines. There is no pitch on the other side of this form.
           </p>
+          <a
+            href="#contact-form"
+            className="inline-flex items-center mt-6 text-sm font-semibold text-navy border-b border-navy/40 pb-0.5 hover:border-navy transition"
+          >
+            Go to the form
+          </a>
         </div>
       </section>
 
@@ -49,7 +56,9 @@ export default function ContactPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-[1.5fr_1fr] gap-12">
-        <ContactForm />
+        <div id="contact-form" className="scroll-mt-24">
+          <ContactForm />
+        </div>
 
         <aside className="space-y-8">
           <div>

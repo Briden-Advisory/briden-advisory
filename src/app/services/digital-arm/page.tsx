@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Digital Arm",
   description:
-    "The Digital Arm from Briden Advisory: a front office built with you, in your accounts, on tools you own. Calls answered, bookings made, quotes followed up and invoices sent while you do the work only you can do.",
-  alternates: { canonical: "https://bridenadvisory.com/services/digital-arm" },
-};
+    "The Digital Arm: a front office built with you, in your accounts, on tools you own. Calls answered, bookings made, quotes followed up and invoices sent while you work.",
+  path: "/services/digital-arm",
+});
 
 const DIGITAL_ARM = {
   intro:
@@ -58,6 +59,21 @@ export default function DigitalArmPage() {
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">
             A front office that runs while you work.
           </p>
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+            <Link
+              href="/contact?offer=digital-arm"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
+            >
+              Book a conversation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/guides/front-office-checklist"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
+            >
+              Try the front office checklist
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -82,7 +98,7 @@ export default function DigitalArmPage() {
             {DIGITAL_ARM.closing}
           </p>
           <Link
-            href="/contact"
+            href="/contact?offer=digital-arm"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white text-navy-deep font-semibold hover:bg-mist transition mt-8"
           >
             Book a conversation
@@ -95,16 +111,21 @@ export default function DigitalArmPage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
         <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
-            <h3 className="font-display text-2xl font-bold text-navy-ink">
+            <h2 className="font-display text-2xl font-bold text-navy-ink">
               Book a conversation about the Digital Arm
-            </h3>
+            </h2>
             <p className="text-ink-soft leading-relaxed mt-2 max-w-xl">
               Tell me where the hours go in your week. I will reply with an
               honest read on what a digital arm would take off your plate.
+              Want to check first? Work through the{" "}
+              <Link href="/guides/front-office-checklist" className="font-semibold text-navy-deep hover:underline">
+                front office checklist
+              </Link>
+              .
             </p>
           </div>
           <Link
-            href="/contact"
+            href="/contact?offer=digital-arm"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
           >
             Book a conversation

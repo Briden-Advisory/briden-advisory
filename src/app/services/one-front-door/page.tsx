@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "One Front Door",
   description:
-    "One Front Door from Briden Advisory: bigger projects scoped, staffed and managed through one accountable person, covering AI, go-to-market, sales, technology procurement and business strategy for small businesses in the GTA.",
-  alternates: { canonical: "https://bridenadvisory.com/services/one-front-door" },
-};
+    "One Front Door: bigger projects scoped and managed through one accountable person, covering AI, go-to-market, sales, technology procurement and strategy.",
+  path: "/services/one-front-door",
+});
 
 const WORKSTREAMS = [
   {
@@ -80,6 +81,15 @@ export default function OneFrontDoorPage() {
             whole. You explain it once, to one person, and you call that
             same person when anything needs attention.
           </p>
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+            <Link
+              href="/contact?offer=one-front-door"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
+            >
+              Book a conversation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -122,7 +132,7 @@ export default function OneFrontDoorPage() {
             </p>
           </div>
           <Link
-            href="/contact"
+            href="/contact?offer=one-front-door"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
           >
             Book a conversation

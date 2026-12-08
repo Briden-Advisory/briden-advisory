@@ -4,12 +4,13 @@ import "./globals.css";
 import PlausibleAnalytics from "@/components/PlausibleAnalytics";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bridenadvisory.com"),
   title: {
     default: "Briden Advisory | AI Consulting for Small Businesses",
     template: "%s | Briden Advisory",
   },
   description:
-    "Briden Advisory is Chris Briden's consulting practice, helping small businesses across the Greater Toronto Area grow, from a base in Vaughan: practical AI, lead generation, a sales process that does not depend on the owner, and grounded business strategy. Twenty years of enterprise sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+    "AI consulting for small businesses across the Greater Toronto Area, from Chris Briden in Vaughan: practical AI, lead generation, sales process and strategy help.",
   keywords: [
     "small business consultant GTA",
     "business consultant Vaughan",
@@ -60,6 +61,7 @@ const jsonLd = {
   founder: {
     "@type": "Person",
     name: "Chris Briden",
+    sameAs: ["https://www.linkedin.com/in/chrisbriden/"],
     jobTitle: "Business Consultant",
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -73,6 +75,7 @@ const jsonLd = {
     addressCountry: "CA",
   },
   areaServed: "Greater Toronto Area",
+  sameAs: ["https://www.linkedin.com/in/chrisbriden/"],
   knowsAbout: [
     "Small business growth",
     "AI implementation for small business",

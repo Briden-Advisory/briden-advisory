@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileBookBar from "@/components/MobileBookBar";
 
 const NAV = [
   { label: "Home", href: "/" },
@@ -86,6 +87,7 @@ export default function Footer() {
           </a>
         </div>
       </div>
+      <MobileBookBar />
     </footer>
   );
 }
