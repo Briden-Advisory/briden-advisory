@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
 
     const name = clean(body.name, 120);
     const email = clean(body.email, 200);
+    const phone = clean(body.phone, 40);
     const business = clean(body.business, 200);
     const helpWith = clean(body.helpWith, 80);
     const message = clean(body.message, 5000);
@@ -57,6 +58,7 @@ export async function POST(request: NextRequest) {
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
+        phone ? `Phone: ${phone}` : null,
         business ? `Business: ${business}` : null,
         `Needs help with: ${helpWith || "Not specified"}`,
         "",

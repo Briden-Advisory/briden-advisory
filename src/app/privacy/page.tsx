@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "How Briden Advisory handles the information you share through this website: contact form enquiries, and nothing beyond what running the site requires.",
+    "How Briden Advisory handles the information you share through this website: contact form enquiries, privacy-friendly analytics, and nothing beyond what running the site requires.",
   alternates: { canonical: "https://bridenadvisory.com/privacy" },
 };
 
@@ -34,9 +34,9 @@ export default function PrivacyPage() {
         <div>
           <h2 className="font-display text-2xl font-bold text-navy-ink">What you send through the contact form</h2>
           <p className="mt-3">
-            The contact form asks for your name, email address, business
-            name (optional), the kind of help you are looking for, and your
-            message. That information is delivered to Briden Advisory by
+            The contact form asks for your name, email address, phone
+            number (optional), business name (optional), the kind of help
+            you are looking for, and your message. That information is delivered to Briden Advisory by
             email and is used only to read and reply to your enquiry. It is
             not added to a marketing list, and it is not sold or rented to
             anyone.
@@ -45,17 +45,20 @@ export default function PrivacyPage() {
         <div>
           <h2 className="font-display text-2xl font-bold text-navy-ink">Analytics</h2>
           <p className="mt-3">
-            This site does not currently run analytics or advertising
-            trackers. The hosting provider keeps standard server logs (such
-            as IP addresses and pages requested) as part of running the
-            site.
+            This site uses Plausible Analytics, a privacy-friendly service,
+            to count visits and see which pages are read. It does not use
+            cookies, so there is no cookie banner. This site does not run
+            advertising trackers. The hosting provider also keeps standard
+            server logs (such as IP addresses and pages requested) as part
+            of running the site.
           </p>
         </div>
         <div>
           <h2 className="font-display text-2xl font-bold text-navy-ink">Who else is involved</h2>
           <p className="mt-3">
-            The site is hosted on Vercel, and contact form messages are
-            sent using Resend. Each of those services processes information
+            The site is hosted on Vercel, visit counts are collected by
+            Plausible Analytics, and contact form messages are sent using
+            Resend. Each of those services processes information
             only as needed to provide its service. Briden Advisory does not
             share your information with anyone else, except where the law
             requires it.
