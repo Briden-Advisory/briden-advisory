@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Services from Briden Advisory, AI consulting for small businesses in the GTA: Fix a Leak single scoped jobs, the Digital Arm front office built in your accounts, and One Front Door bigger projects with specialists brought in and managed for you.",
-  alternates: { canonical: "https://bridenadvisory.com/services" },
-};
+    "Three ways to work together: Fix a Leak scoped jobs, the Digital Arm front office in your accounts, and One Front Door bigger projects, for GTA small businesses.",
+  path: "/services",
+});
 
 const TIERS = [
   { href: "/services/fix-a-leak", label: "Fix a Leak" },
@@ -50,6 +51,16 @@ export default function ServicesPage() {
                 {tier.label}
               </Link>
             ))}
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-8">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
+            >
+              Book a conversation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <p className="text-sm text-ink-soft">Not sure which fits? Describe the situation in a few lines.</p>
           </div>
         </div>
       </section>

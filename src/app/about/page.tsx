@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "About Briden Advisory and its founder, Chris Briden: twenty years of technology and sales leadership across BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker, now applied to small businesses across the Greater Toronto Area. Honours BBA, Wilfrid Laurier University.",
-  alternates: { canonical: "https://bridenadvisory.com/about" },
-};
+    "Chris Briden: twenty years of technology and sales leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker, now applied to GTA small businesses.",
+  path: "/about",
+});
 
 const PRINCIPLES = [
   {
@@ -78,6 +79,13 @@ export default function AboutPage() {
                 the finance department.
               </p>
             </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-8"
+            >
+              Book a conversation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>

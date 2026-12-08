@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     const business = clean(body.business, 200);
     const helpWith = clean(body.helpWith, 80);
     const message = clean(body.message, 5000);
+    const wantsCall = body.wantsCall === true;
 
     if (!name || !EMAIL_REGEX.test(email)) {
       return NextResponse.json(
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
         phone ? `Phone: ${phone}` : null,
         business ? `Business: ${business}` : null,
         `Needs help with: ${helpWith || "Not specified"}`,
+        `Would like a short call: ${wantsCall ? "Yes" : "No"}`,
         "",
         message || "No message provided.",
       ]

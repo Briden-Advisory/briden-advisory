@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
     "How Briden Advisory handles the information you share through this website: contact form enquiries, privacy-friendly analytics, and nothing beyond what running the site requires.",
-  alternates: { canonical: "https://bridenadvisory.com/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -46,7 +47,10 @@ export default function PrivacyPage() {
           <h2 className="font-display text-2xl font-bold text-navy-ink">Analytics</h2>
           <p className="mt-3">
             This site uses Plausible Analytics, a privacy-friendly service,
-            to count visits and see which pages are read. It does not use
+            to count visits and see which pages are read. It also counts
+            when a Book a conversation button is clicked and when the
+            contact form is sent, without recording what you wrote or
+            who you are. It does not use
             cookies, so there is no cookie banner. This site does not run
             advertising trackers. The hosting provider also keeps standard
             server logs (such as IP addresses and pages requested) as part

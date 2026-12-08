@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Fix a Leak",
   description:
-    "Fix a Leak jobs from Briden Advisory: one scoped fix at a fixed price agreed in writing, from missed-call text-back and after-hours phone answering to quote follow-up and team training, for small businesses in the GTA.",
-  alternates: { canonical: "https://bridenadvisory.com/services/fix-a-leak" },
-};
+    "Fix a Leak: one scoped fix at a fixed price agreed in writing, from missed-call text-back to quote follow-up, for small businesses in the GTA.",
+  path: "/services/fix-a-leak",
+});
 
 function jobId(title: string) {
   return title
@@ -92,8 +93,23 @@ export default function FixALeakPage() {
             job fixed properly, then the next. A Fix a Leak job is one scoped
             fix, at a fixed price agreed in writing before we start, with a
             finish line you can check. These are the first jobs owners usually
-            pick:
+            pick.
           </p>
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+            <Link
+              href="/contact?offer=fix-a-leak"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
+            >
+              Book a conversation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/guides/missed-call-checklist"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
+            >
+              Try the missed-call checklist
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -120,6 +136,13 @@ export default function FixALeakPage() {
           One job at a time, each with a finish line. When the first one
           proves itself, we talk about the second.
         </p>
+        <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
+          Not sure which job comes first? Work through the{" "}
+          <Link href="/guides/missed-call-checklist" className="font-semibold text-navy-deep hover:underline">
+            missed-call checklist
+          </Link>{" "}
+          and pick the box that hurts most.
+        </p>
       </section>
 
       {/* Closing CTA */}
@@ -135,7 +158,7 @@ export default function FixALeakPage() {
             </p>
           </div>
           <Link
-            href="/contact"
+            href="/contact?offer=fix-a-leak"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
           >
             Book a conversation

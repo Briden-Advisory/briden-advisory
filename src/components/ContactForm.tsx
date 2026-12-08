@@ -1,13 +1,8 @@
 "use client";
 
-import { useState } from "react";
-
-const HELP_OPTIONS = [
-  "Fix a Leak: one scoped job",
-  "The Digital Arm: a front office that runs while I work",
-  "One Front Door: a bigger project",
-  "Not sure yet",
-];
+import { useEffect, useState } from "react";
+import { EVENT_CONTACT_FORM_SUBMITTED, trackEvent } from "@/lib/analytics";
+import { DEFAULT_HELP_OPTION, HELP_OPTIONS, OFFER_OPTIONS, offerKeyForOption } from "@/lib/offers";
 
 const inputClass =
   "w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy transition";
@@ -15,6 +10,14 @@ const inputClass =
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [helpWith, setHelpWith] = useState(DEFAULT_HELP_OPTION);
+
+  // Offer pages link to /contact?offer=fix-a-leak (and so on); preselect
+  // the matching option. Read on the client so the page stays static.
+  useEffect(() => {
+    const offer = new URLSearchParams(window.location.search).get("offer");
+    if (offer && OFFER_OPTIONS[offer]) setHelpWith(OFFER_OPTIONS[offer]);
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,6 +26,8 @@ export default function ContactForm() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+    const wantsCall = data.get("wantsCall") === "yes";
+    const selectedHelp = String(data.get("helpWith") || DEFAULT_HELP_OPTION);
 
     try {
       const response = await fetch("/api/contact", {
@@ -35,6 +40,7 @@ export default function ContactForm() {
           business: data.get("business"),
           helpWith: data.get("helpWith"),
           message: data.get("message"),
+          wantsCall,
         }),
       });
 
@@ -44,6 +50,10 @@ export default function ContactForm() {
       }
 
       setStatus("sent");
+      trackEvent(EVENT_CONTACT_FORM_SUBMITTED, {
+        offer: offerKeyForOption(selectedHelp),
+        short_call: wantsCall ? "yes" : "no",
+      });
       form.reset();
     } catch (err) {
       setStatus("error");
@@ -105,7 +115,13 @@ export default function ContactForm() {
         <label htmlFor="helpWith" className="block text-sm font-semibold text-navy-deep mb-1.5">
           What do you need help with?
         </label>
-        <select id="helpWith" name="helpWith" className={inputClass} defaultValue="Not sure yet">
+        <select
+          id="helpWith"
+          name="helpWith"
+          className={inputClass}
+          value={helpWith}
+          onChange={(event) => setHelpWith(event.target.value)}
+        >
           {HELP_OPTIONS.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -124,6 +140,19 @@ export default function ContactForm() {
           className={inputClass}
           placeholder="A few lines is plenty: what the business does, how big the team is, and where growth feels stuck."
         />
+      </div>
+      <div className="flex items-start gap-3">
+        <input
+          id="wantsCall"
+          name="wantsCall"
+          type="checkbox"
+          value="yes"
+          className="mt-1 h-4 w-4 shrink-0 rounded border-line accent-navy-deep"
+        />
+        <label htmlFor="wantsCall" className="text-sm text-ink leading-relaxed">
+          <span className="font-semibold text-navy-deep">I would like a short call.</span>{" "}
+          <span className="text-ink-soft">Optional; tick this if you would rather talk it through on a call.</span>
+        </label>
       </div>
       {status === "error" && (
         <p className="text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-md px-4 py-3">

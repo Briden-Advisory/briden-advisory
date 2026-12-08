@@ -1,5 +1,6 @@
 // src/app/page.tsx: Briden Advisory, Consulting for GTA Small Businesses (Home)
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -101,9 +102,11 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  alternates: { canonical: "https://bridenadvisory.com" },
-};
+export const metadata: Metadata = pageMetadata({
+  description:
+    "AI consulting for small businesses across the Greater Toronto Area, from Chris Briden in Vaughan: practical AI, lead generation, sales process and strategy help.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (
