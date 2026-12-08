@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
-  title: "One Front Door",
+  title: "One Front Door: bigger projects with one accountable person",
   description:
     "One Front Door: bigger projects scoped and managed through one accountable person, covering AI, go-to-market, sales, technology procurement and strategy.",
   path: "/services/one-front-door",
