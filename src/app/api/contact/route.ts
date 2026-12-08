@@ -41,9 +41,9 @@ export async function POST(request: NextRequest) {
     const helpWith = clean(body.helpWith, 80);
     const message = clean(body.message, 5000);
 
-    if (!name || !EMAIL_REGEX.test(email) || !message) {
+    if (!name || !EMAIL_REGEX.test(email)) {
       return NextResponse.json(
-        { error: "Please include your name, a valid email address and a message." },
+        { error: "Please include your name and a valid email address." },
         { status: 400 }
       );
     }
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
         business ? `Business: ${business}` : null,
         `Needs help with: ${helpWith || "Not specified"}`,
         "",
-        message,
+        message || "No message provided.",
       ]
         .filter(Boolean)
         .join("\n"),

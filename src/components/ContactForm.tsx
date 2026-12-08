@@ -115,12 +115,11 @@ export default function ContactForm() {
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-semibold text-navy-deep mb-1.5">
-          Tell me about your business and what is not working *
+          Tell me about your business and what is not working (optional)
         </label>
         <textarea
           id="message"
           name="message"
-          required
           rows={6}
           className={inputClass}
           placeholder="A few lines is plenty: what the business does, how big the team is, and where growth feels stuck."
