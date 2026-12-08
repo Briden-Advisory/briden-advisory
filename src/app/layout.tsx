@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";
+import PlausibleAnalytics from "@/components/PlausibleAnalytics";
 
 export const metadata: Metadata = {
   title: {
@@ -30,12 +31,21 @@ export const metadata: Metadata = {
     url: "https://bridenadvisory.com",
     siteName: "Briden Advisory",
     type: "website",
+    images: [
+      {
+        url: "https://bridenadvisory.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Briden Advisory: I help small businesses scale with AI. AI consulting for small businesses in the Greater Toronto Area.",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Briden Advisory | AI Consulting for Small Businesses",
     description:
       "Practical AI, lead generation, sales process and strategy help for GTA small businesses.",
+    images: ["https://bridenadvisory.com/og-image.png"],
   },
 };
 
@@ -89,6 +99,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-paper text-ink antialiased">
+        <PlausibleAnalytics />
         {children}
         <Toaster position="bottom-right" richColors />
       </body>

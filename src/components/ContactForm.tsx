@@ -31,6 +31,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
+          phone: data.get("phone"),
           business: data.get("business"),
           helpWith: data.get("helpWith"),
           message: data.get("message"),
@@ -94,17 +95,23 @@ export default function ContactForm() {
           <input id="business" name="business" autoComplete="organization" className={inputClass} placeholder="Your business" />
         </div>
         <div>
-          <label htmlFor="helpWith" className="block text-sm font-semibold text-navy-deep mb-1.5">
-            What do you need help with?
+          <label htmlFor="phone" className="block text-sm font-semibold text-navy-deep mb-1.5">
+            Phone (optional)
           </label>
-          <select id="helpWith" name="helpWith" className={inputClass} defaultValue="Not sure yet">
-            {HELP_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputClass} placeholder="416-555-0123" />
         </div>
+      </div>
+      <div>
+        <label htmlFor="helpWith" className="block text-sm font-semibold text-navy-deep mb-1.5">
+          What do you need help with?
+        </label>
+        <select id="helpWith" name="helpWith" className={inputClass} defaultValue="Not sure yet">
+          {HELP_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-semibold text-navy-deep mb-1.5">

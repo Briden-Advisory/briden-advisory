@@ -1,4 +1,5 @@
 // src/app/page.tsx: Briden Advisory, Consulting for GTA Small Businesses (Home)
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -99,6 +100,10 @@ const FAQS = [
     a: "No. Choosing tools that fit a business your size, and setting them up so they run without you, is the work. If a tool needs constant babysitting, it is the wrong tool, and I will say so before you spend money on it.",
   },
 ];
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://bridenadvisory.com" },
+};
 
 export default function HomePage() {
   return (
