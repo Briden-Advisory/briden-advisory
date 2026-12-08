@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-// Lazy-initialize Resend client (same pattern as src/lib/resend.ts)
+// Lazy-initialize the Resend client so the build does not require the API key
 let _resend: Resend | null = null;
 
 function getResend(): Resend {
