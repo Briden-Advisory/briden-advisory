@@ -164,7 +164,7 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition disabled:opacity-60"
       >
-        {status === "sending" ? "Sending..." : "Send message"}
+        {status === "sending" ? "Sending..." : "Book a conversation"}
       </button>
       <p className="text-xs text-ink-soft leading-relaxed">
         Your details go only to Chris Briden and are used only to reply to
