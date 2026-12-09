@@ -12,6 +12,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PlumbingPage() {
   return (
+    // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
+    // Trade-page intro: the title ("Your phones, ...") and the intro
+    // paragraph ("the systems that answer those calls") are about answering
+    // the phone. The "Urgent calls during a job." and "After-hours calls." problem cards below are about calls too.
     <TradePage
       eyebrow="Trades · Plumbing"
       title="Your phones, quotes and follow-up, handled, for plumbers in the GTA."

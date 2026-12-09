@@ -57,6 +57,8 @@ const SECTIONS: ChecklistSection[] = [
 
 export default function MissedCallChecklistPage() {
   return (
+    // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
+    // Missed-call guide: the whole guide (title, intro, checklist and answers) is about phone calls; decide whether to rework, keep as general information, or unlink.
     <GuideChecklist
       guide={MISSED_CALL_GUIDE}
       eyebrow="Guide · Fix a Leak"

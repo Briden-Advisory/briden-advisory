@@ -57,6 +57,8 @@ const SECTIONS: ChecklistSection[] = [
 
 export default function AfterHoursCallCoveragePage() {
   return (
+    // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
+    // After-hours guide: the whole guide (title, intro, checklist and answers) is about phone call coverage; decide whether to rework, keep as general information, or unlink.
     <GuideChecklist
       guide={AFTER_HOURS_GUIDE}
       eyebrow="Guide · Call coverage"

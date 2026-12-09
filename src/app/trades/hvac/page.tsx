@@ -12,6 +12,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HvacPage() {
   return (
+    // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
+    // Trade-page intro: the title ("Your phones, ...") and the intro
+    // paragraph ("the systems that answer those calls") are about answering
+    // the phone. The "No heat, no cooling, no answer." problem card below are about calls too.
     <TradePage
       eyebrow="Trades · HVAC"
       title="Your phones, quotes and follow-up, handled, for HVAC companies in the GTA."
