@@ -128,3 +128,20 @@ export const CARE_PLAN = {
 // Dec 8, 2026. A separate line, not part of the tier copy.
 export const CASL_LINE =
   "Built for Canadian rules: consent records, sender identification and unsubscribe handling are set up as part of the build, in line with CASL.";
+
+// Add-ons (services page). Short list, no fixed prices: every add-on is
+// scoped and priced in the client's proposal from the build rate.
+// PLACEHOLDER lines from Bertram's Dec 9 decisions; Bertram to finalize
+// the item wording before merge. Each item renders as `label`, a colon,
+// then `detail` (no em dashes in site copy).
+export const BUILD_RATE = "C$100 an hour";
+
+export const ADD_ONS = {
+  heading: "Add-ons",
+  items: [
+    { label: "Additional workflow build", detail: "priced in your proposal" },
+    { label: "Connecting an additional system or tool", detail: "priced in your proposal" },
+    { label: "Extra training session", detail: "priced in your proposal" },
+  ],
+  note: `Add-ons are scoped and priced in your proposal from our current build rate of ${BUILD_RATE}.`,
+};
