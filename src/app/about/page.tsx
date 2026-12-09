@@ -58,6 +58,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Navbar />
+      <main>
 
       <section className="border-b border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid md:grid-cols-[auto_1fr] gap-10 items-start">
@@ -67,7 +68,7 @@ export default function AboutPage() {
               alt="Chris Briden"
               width={150}
               height={150}
-              className="rounded-2xl border border-line shadow-sm mx-auto md:mx-0"
+              className="rounded-2xl border border-line shadow-sm mx-auto md:mx-0 object-cover"
               priority
             />
             <p className="text-sm text-ink-soft mt-4 leading-relaxed">
@@ -216,6 +217,7 @@ export default function AboutPage() {
         </Link>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
