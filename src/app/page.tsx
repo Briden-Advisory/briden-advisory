@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TierPricing from "@/components/TierPricing";
-import CallFlow from "@/components/CallFlow";
+import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
+import { OFFER } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const PROOF_STATS = [
@@ -47,25 +47,6 @@ const WHO_I_HELP = [
   },
 ];
 
-const HOW_IT_WORKS = [
-  {
-    step: "Step 1",
-    title: "We start with your challenges",
-    desc: "A free working session. We look at how the work flows now, where it is costing you time or jobs, and where you would most like to improve.",
-  },
-  {
-    step: "Step 2",
-    title: "We pick the right shape together",
-    desc: "One scoped job to fix a specific problem, the Digital Arm to run your front office, or One Front Door to handle your whole front door. You get a proposal built around your business, with the scope and price in writing before anything starts.",
-  },
-  {
-    step: "Step 3",
-    title: "I build it, and I stay reachable",
-    desc: "I build it in your accounts and show you and your crew how it works. On The Digital Arm and One Front Door, we manage it from there. Either way, I stay the person you call when something needs adjusting.",
-  },
-];
-
-
 const FAQS = [
   {
     q: "Will my customers hate dealing with an AI?",
@@ -96,7 +77,7 @@ const FAQS = [
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "AI Consulting for GTA Small Businesses | Briden Advisory",
   description:
-    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: missed calls, booking, follow-up and reviews, handled. Published prices from C$500.",
+    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: your own AI assistant, set up and trained for your business, in your accounts. Fixed prices from C$1,000.",
   path: "/",
 });
 
@@ -206,7 +187,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CallFlow />
+      {/* The offer */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            What I do
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3 max-w-3xl">
+            {OFFER.lead}
+          </h2>
+          <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">{OFFER.rest}</p>
+        </div>
+      </section>
 
       {/* Ways to get started */}
       <section id="pricing" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-20">
@@ -231,18 +223,7 @@ export default function HomePage() {
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
           How it works
         </h2>
-        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">
-          The same three steps, whichever shape the work takes.
-        </p>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {HOW_IT_WORKS.map((item) => (
-            <div key={item.title} className="border-t-2 border-navy pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">{item.step}</p>
-              <h3 className="font-display text-xl font-bold text-navy-ink mt-2">{item.title}</h3>
-              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
-            </div>
-          ))}
-        </div>
+        <HowItWorksSteps className="mt-10" />
       </section>
 
       {/* Track record */}
