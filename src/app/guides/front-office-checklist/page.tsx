@@ -40,8 +40,8 @@ const SECTIONS: ChecklistSection[] = [
     items: [
       "Are the tools in your accounts and in your name, so the setup keeps working whether or not you stay in touch with whoever built it?",
       "Are the guardrails clear: it never quotes a price it was not given, and it never promises what your business cannot deliver?",
-      "Have you and your crew been trained to run it yourselves?",
-      "Is ongoing help an option rather than a lock-in?",
+      "Is someone keeping it running and up to date, so it is not another job on your list?",
+      "Do you know what it costs each month, including usage?",
     ],
   },
 ];
@@ -55,7 +55,8 @@ export default function FrontOfficeChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "The Digital Arm is every Fix a Leak job combined into one front office, built with you, in your accounts, on tools you own. You keep doing the work your customers pay for. Your digital arm handles the rest.",
+        "The Digital Arm is your CRM, booking, follow-up automations, and review engine, built with you and managed by us: C$1,500 to build, then C$650 a month. You keep doing the work your customers pay for. Your digital arm handles the rest.",
+        "If calls are the box that hurts most, One Front Door is everything in The Digital Arm, plus an AI voice assistant that answers your phone around the clock.",
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See how the Digital Arm works"

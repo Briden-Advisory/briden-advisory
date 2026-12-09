@@ -4,12 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { TierPriceNote } from "@/components/TierPricing";
+import { FIX_A_LEAK_COPY } from "@/lib/tiers";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
   title: "Fix a Leak: missed calls, quotes and follow-up",
   description:
-    "Fix a Leak: one scoped fix at a fixed price agreed in writing, from missed-call text-back to quote follow-up, for small businesses in the GTA.",
+    "Fix a Leak: a C$500 diagnostic with a written fix list, or single-system sprints from C$750, from missed-call text-back to quote follow-up, for GTA businesses.",
   path: "/services/fix-a-leak",
 });
 
@@ -90,11 +92,11 @@ export default function FixALeakPage() {
           </div>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">
             Most owners do not need everything at once. They need one painful
-            job fixed properly, then the next. A Fix a Leak job is one scoped
-            fix, at a fixed price agreed in writing before we start, with a
-            finish line you can check. These are the first jobs owners usually
-            pick.
+            job fixed properly, then the next. A Fix a Leak sprint is one
+            scoped fix, priced in writing before we start, with a finish line
+            you can check. These are the fixes owners usually pick.
           </p>
+          <TierPriceNote copy={FIX_A_LEAK_COPY} className="mt-8" />
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link
               href="/contact?offer=fix-a-leak"

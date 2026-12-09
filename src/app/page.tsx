@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import TierPricing from "@/components/TierPricing";
+import CallFlow from "@/components/CallFlow";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const PROOF_STATS = [
@@ -24,17 +26,6 @@ const PROOF_STATS = [
     figure: "Outcomes Delivered",
     label: "I am accountable for the outcome, not just the pitch. The work is not done when the plan is presented; it is done when the result shows up in your business.",
   },
-];
-
-const STARTER_NAMES = [
-  "Missed-call text-back",
-  "After-hours phone answering",
-  "Booking without the phone tag",
-  "Quotes and invoices, done faster",
-  "Follow-up for quotes that went quiet",
-  "Bring back past customers",
-  "Straight advice on which AI tools fit",
-  "Get your team actually using it",
 ];
 
 const WHO_I_HELP = [
@@ -65,12 +56,12 @@ const HOW_IT_WORKS = [
   {
     step: "Step 2",
     title: "We pick the right shape together",
-    desc: "One scoped job to fix a specific problem, the Digital Arm to run your front office, or a bigger project with specialists brought in. You get a proposal built around your business, with a fixed price in writing before anything starts.",
+    desc: "One scoped job to fix a specific problem, the Digital Arm to run your front office, or One Front Door to handle your whole front door. You get a proposal built around your business, with the scope and price in writing before anything starts.",
   },
   {
     step: "Step 3",
     title: "I build it, and I stay reachable",
-    desc: "I set it up in your accounts, train you and your crew, and stay the person you call when something needs adjusting.",
+    desc: "I build it in your accounts and show you and your crew how it works. On The Digital Arm and One Front Door, we manage it from there. Either way, I stay the person you call when something needs adjusting.",
   },
 ];
 
@@ -86,7 +77,7 @@ const FAQS = [
   },
   {
     q: "What will it cost?",
-    a: "There is no published price list, because no two businesses need the same thing. We talk first: you tell me what is not working, and I build a proposal around what your business actually needs. The price is then fixed in writing before any work begins. No per-minute surprise bills and no vague retainer you cannot explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
+    a: "Prices are published on this page: a Fix a Leak diagnostic is C$500, the Digital Arm is C$1,500 to build then C$650 a month, and One Front Door is C$3,500 to build then C$1,200 a month. We talk first, and the scope and price are confirmed in writing before any work begins. Usage beyond the included credit is billed at cost, with no markup, so the monthly bill stays easy to explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
   },
   {
     q: "What happens when it gets something wrong?",
@@ -94,17 +85,17 @@ const FAQS = [
   },
   {
     q: "Am I locked into a contract?",
-    a: "No. We start with one job with a finish line. Ongoing help is there if the first job proves itself, and the systems and your data are yours either way.",
+    a: "Fix a Leak is a single job with a finish line, and One Front Door is month to month after the build. The terms for any engagement are set out in writing before you start, and your data stays yours either way.",
   },
   {
     q: "I am not technical. Is this just more software to babysit?",
-    a: "No. Choosing tools that fit a business your size, and setting them up so they run without you, is the work. If a tool needs constant babysitting, it is the wrong tool, and I will say so before you spend money on it.",
+    a: "No. Choosing tools that fit a business your size, and setting them up so they run without you, is the work. On The Digital Arm and One Front Door, we manage it for you. If a tool needs constant babysitting, it is the wrong tool, and I will say so before you spend money on it.",
   },
 ];
 
 export const metadata: Metadata = pageMetadata({
   description:
-    "AI consulting for small businesses across the Greater Toronto Area, from Chris Briden in Vaughan: practical AI, lead generation, sales process and strategy help.",
+    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: missed calls, booking, follow-up and reviews, handled. Published prices from C$500.",
   path: "/",
 });
 
@@ -153,12 +144,15 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/services"
+                href="#pricing"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
               >
-                See how I can help
+                See the prices
               </Link>
             </div>
+            <p className="text-sm text-ink-soft mt-4">
+              The first conversation is free, and every enquiry gets a personal reply.
+            </p>
           </div>
           <div className="hidden md:block text-center">
             <Image
@@ -184,7 +178,7 @@ export default function HomePage() {
           </p>
           <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
             <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
-            A fixed price in writing before we start
+            Published prices, confirmed in writing before we start
           </p>
           <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
             <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
@@ -216,8 +210,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <CallFlow />
+
       {/* Ways to get started */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <section id="pricing" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-20">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
           Getting started
         </p>
@@ -227,99 +223,10 @@ export default function HomePage() {
         <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl">
           You do not start with a transformation. You start with one job that
           is costing you work, or costing you evenings. Three ways in, sized
-          to how much you want to hand over.
+          to how much you want to hand over, with the prices up front.
         </p>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {/* Fix a Leak */}
-          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full">
-            <Image
-              src="/fix-a-leak-icon.webp"
-              alt="Fix a Leak"
-              width={72}
-              height={72}
-              className="rounded-md"
-            />
-            <h3 className="font-display text-2xl font-bold mt-5">Fix a Leak</h3>
-            <p className="text-white/75 leading-relaxed mt-3">
-              A one-and-done job: one scoped fix for a problem that is
-              already costing you work, or costing you evenings.
-            </p>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50 mt-6">
-              First jobs owners pick
-            </p>
-            <ul className="mt-3 space-y-2">
-              {STARTER_NAMES.map((name) => (
-                <li key={name} className="flex items-start gap-2.5 text-white/85 leading-snug">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-white/50" />
-                  {name}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/services/fix-a-leak"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
-            >
-              See the details
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* The Digital Arm */}
-          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full">
-            <Image
-              src="/digital-arm-icon.webp"
-              alt="The Digital Arm"
-              width={72}
-              height={72}
-              className="rounded-md"
-            />
-            <h3 className="font-display text-2xl font-bold mt-5">The Digital Arm</h3>
-            <p className="text-white/75 leading-relaxed mt-3">
-              All of it, working together: every Fix a Leak job combined
-              into one front office. The calls answered, the bookings made,
-              the quotes followed up and the invoices sent, while you do the
-              work only you can do. We build it together, in your accounts,
-              on tools you own, and I train you to run it yourself. If you
-              would rather I run it for you, I can; that is an option, never
-              a lock-in.
-            </p>
-            <Link
-              href="/services/digital-arm"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
-            >
-              See how the Digital Arm works
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* One Front Door */}
-          <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full">
-            <Image
-              src="/one-front-door-icon.webp"
-              alt="One Front Door"
-              width={72}
-              height={72}
-              className="rounded-md"
-            />
-            <h3 className="font-display text-2xl font-bold mt-5">One Front Door</h3>
-            <p className="text-white/75 leading-relaxed mt-3">
-              A deeper project, a new system across the whole business, work
-              that needs developers or other specialists I do not keep
-              in-house. I scope the whole project, choose the third-party
-              companies from my partner network, manage them day to day, and
-              handle the vendor side, including software purchasing and
-              licences. They do their parts; I answer for the whole. You
-              explain it once, to one person, and you call that same person
-              when anything needs attention.
-            </p>
-            <Link
-              href="/services/one-front-door"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-auto pt-6 self-start"
-            >
-              See how One Front Door works
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+        <div className="mt-10">
+          <TierPricing level={3} />
         </div>
       </section>
 

@@ -72,7 +72,7 @@ export default function AboutPage() {
                 while they work.
               </p>
               <p>
-                Briden Advisory is a one-person practice, on purpose. When
+                Briden Advisory is small and owner-led, on purpose. When
                 you call, you get me. When we plan, we plan in plain
                 language. And everything we build has to work in a business
                 where the owner is also the sales team, the service team and

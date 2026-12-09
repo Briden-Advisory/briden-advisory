@@ -44,7 +44,7 @@ export default function QuoteFollowUpChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "A Fix a Leak job can set up a short follow-up routine, in wording you approve first, that checks in politely until there is an answer, so the work you already quoted has a fair chance to close. It is one scoped fix, at a fixed price agreed in writing before we start, with a finish line you can check.",
+        "A Fix a Leak sprint can set up a short follow-up routine, in wording you approve first, that checks in politely until there is an answer, so the work you already quoted has a fair chance to close. It is one scoped fix with a finish line you can check; single-system sprints start at C$750.",
       ]}
       offerHref="/services/fix-a-leak"
       offerLabel="See the Fix a Leak jobs"

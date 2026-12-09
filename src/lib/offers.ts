@@ -1,9 +1,9 @@
 // Offer keys used in Book a conversation links, for example
 // /contact?offer=fix-a-leak. Each maps to a contact form option.
 export const HELP_OPTIONS = [
-  "Fix a Leak: one scoped job",
+  "Fix a Leak: a diagnostic or one fix",
   "The Digital Arm: a front office that runs while I work",
-  "One Front Door: a bigger project",
+  "One Front Door: your whole front door, handled",
   "Not sure yet",
 ];
 
