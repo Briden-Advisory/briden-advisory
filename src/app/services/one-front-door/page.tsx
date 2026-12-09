@@ -11,7 +11,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = pageMetadata({
   title: "One Front Door: your whole front door, handled",
   description:
-    "One Front Door: everything in The Digital Arm, plus an AI voice assistant that answers your phone around the clock, and a managed service that keeps your marketing moving every month.",
+    "One Front Door: The Digital Arm plus an AI voice assistant that answers around the clock and a monthly managed campaign. C$3,500 to build, then C$1,200 a month.",
   path: "/services/one-front-door",
 });
 

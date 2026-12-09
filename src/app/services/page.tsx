@@ -4,20 +4,15 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing from "@/components/TierPricing";
+import TierChooser from "@/components/TierChooser";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Three ways to work together, with published prices: Fix a Leak, the Digital Arm front office, and One Front Door, your whole front door handled, for GTA small businesses.",
+    "Three ways to work together, with published prices: Fix a Leak, The Digital Arm and One Front Door, for trades and small businesses in the GTA.",
   path: "/services",
 });
-
-const TIERS = [
-  { href: "/services/fix-a-leak", label: "Fix a Leak" },
-  { href: "/services/digital-arm", label: "The Digital Arm" },
-  { href: "/services/one-front-door", label: "One Front Door" },
-];
 
 export default function ServicesPage() {
   return (
@@ -41,17 +36,7 @@ export default function ServicesPage() {
             businesses in the Greater Toronto Area, and every engagement is
             scoped around a result you can see.
           </p>
-          <div className="flex flex-wrap gap-2 mt-8">
-            {TIERS.map((tier) => (
-              <Link
-                key={tier.href}
-                href={tier.href}
-                className="px-4 py-2 rounded-full border border-line text-sm font-semibold text-navy-deep hover:bg-mist transition"
-              >
-                {tier.label}
-              </Link>
-            ))}
-          </div>
+          <TierChooser className="mt-8" />
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-8">
             <Link
               href="/contact"
@@ -66,7 +51,7 @@ export default function ServicesPage() {
       </section>
 
       {/* The three tiers, with prices */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <section id="pricing" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 scroll-mt-20">
         <TierPricing level={2} anchors />
       </section>
 
@@ -84,14 +69,14 @@ export default function ServicesPage() {
           </div>
           <div className="border border-line rounded-lg p-6">
             <p className="text-ink-soft leading-relaxed">
-              <span className="font-semibold text-navy-deep">One job first.</span>{" "}
-              We start with a single job with a finish line, prove it, and only then talk about more.
+              <span className="font-semibold text-navy-deep">Start small if you like.</span>{" "}
+              The diagnostic gives you a written fix list, and the full $500 is credited toward your build if you go ahead within 30 days.
             </p>
           </div>
           <div className="border border-line rounded-lg p-6">
             <p className="text-ink-soft leading-relaxed">
               <span className="font-semibold text-navy-deep">Yours, in your accounts.</span>{" "}
-              Systems are set up in your accounts with your data. If we ever stop working together, everything keeps running and stays with you.
+              Systems are set up in your accounts with your data, so your data stays with you whatever happens.
             </p>
           </div>
           <div className="border border-line rounded-lg p-6">

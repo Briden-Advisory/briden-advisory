@@ -4,6 +4,7 @@ import MobileBookBar from "@/components/MobileBookBar";
 const NAV = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/services#pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -34,9 +35,9 @@ export default function Footer() {
               AI Consulting for Small Businesses
             </p>
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
-              Practical AI, lead generation, sales process and strategy help
-              for small businesses, backed by twenty years of
-              enterprise sales leadership. Founded and run by Chris Briden.
+              Missed calls, booking, follow-up and reviews for GTA trades and
+              appointment-based businesses, built with you and managed by
+              us, with published prices. Founded and run by Chris Briden.
             </p>
             <p className="text-sm text-white/60 mt-4">
               Serving small businesses across the Greater Toronto Area, from a base in Vaughan, Ontario.

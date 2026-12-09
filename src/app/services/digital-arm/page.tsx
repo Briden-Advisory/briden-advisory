@@ -11,26 +11,25 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const metadata: Metadata = pageMetadata({
   title: "The Digital Arm: a front office that runs while you work",
   description:
-    "The Digital Arm: a front office built with you, in your accounts, on tools you own. Calls answered, bookings made, quotes followed up and invoices sent while you work.",
+    "The Digital Arm: your CRM, booking, follow-up automations and review engine, built with you and managed by us. C$1,500 to build, then C$650 a month.",
   path: "/services/digital-arm",
 });
 
 const DIGITAL_ARM = {
   intro:
-    "Some owners do not need more advice. They need hours back. If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. While you are working, the phone rings, and every call that lands in voicemail is a job that may go to whoever answers first. The Digital Arm is the technology we build together to take that digital side off your plate: set up in your accounts, on tools you own, so the work only you can do gets your full attention. It is yours, not a platform you rent from me.",
+    "Some owners do not need more advice. They need hours back. If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. While you are working, enquiries pile up, quotes go quiet and finished jobs never get a review request. The Digital Arm is the technology we build together to take that digital side off your plate: your CRM, booking, follow-up and reviews, built with you and managed by us, so the work only you can do gets your full attention.",
   example:
-    "Picture a plumber out on jobs from morning to evening. While they are under a sink, their calls are answered and triaged, new appointments land in the calendar, invoices go out, and yesterday's enquiries get followed up. The same setup serves any owner-operator whose customers book appointments: trades, home services, clinics, studios and more.",
+    "Picture a plumber out on jobs from morning to evening. While they are under a sink, new enquiries land in one place, customers book a real time online, yesterday's quotes get a polite follow-up, and last week's finished jobs get a review request. The same setup serves any owner-operator whose customers book appointments: trades, home services, clinics, studios and more.",
   bullets: [
-    "An AI voice assistant connected to your main business number, answering the calls you cannot get to: after hours, overflow, and while you are on a job. It introduces itself honestly as an assistant, books real appointments, and passes emergencies straight to a human.",
-    "Automated appointment setting and online booking, including building a website with booking built in if your business needs one",
-    "Lead qualification built into the routine: enquiries checked and prioritized, so your time goes to the work most likely to pay",
-    "Sales calls taken on behalf of your business where that helps, until your own routine can carry them",
-    "Invoicing and customer follow-ups handled as routine, instead of piling up for evenings and weekends",
-    "Built in your accounts, on tools in your name, with training for you and your crew, so you can run it yourself day to day",
-    "Guardrails we set together: it never quotes a price it was not given, and it never promises what your business cannot deliver.",
+    "Your CRM: every enquiry and customer in one place, checked and prioritized, so your time goes to the work most likely to pay",
+    "Booking: customers pick a real time online and get reminders before the visit, including a website with booking built in if your business needs one",
+    "Follow-up automations: quotes that went quiet get a polite check-in, and invoices and customer follow-ups go out as routine instead of piling up for evenings and weekends",
+    "Review engine: a review request after every finished job, so the ratings that help the next customer pick you keep growing",
+    "Built with you, in your accounts, then managed by us, so keeping it running is not another job on your list",
+    "Guardrails we set together: messages go out in wording you approve, and nothing promises what your business cannot deliver",
   ],
   closing:
-    "We build it around how your business already runs, and I train you and your crew to run it, so it keeps working in your accounts whether we stay in touch or not. And if you would rather I run it for you, I can; that is an option, never a lock-in. You keep doing the work your customers pay for. Your digital arm handles the rest.",
+    "We build it with you, around how your business already runs, and then we manage it, so it keeps working without you having to babysit it. You keep doing the work your customers pay for. Your digital arm handles the rest.",
 };
 
 export default function DigitalArmPage() {
@@ -51,7 +50,7 @@ export default function DigitalArmPage() {
             />
             <div>
               <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
-                Services · Tier 2 of 3: built with you, owned by you
+                Services · Tier 2 of 3: built with you, managed by us
               </p>
               <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy-ink mt-3">
                 The Digital Arm
@@ -99,6 +98,13 @@ export default function DigitalArmPage() {
           </ul>
           <p className="text-white/75 leading-relaxed mt-7 max-w-3xl">
             {DIGITAL_ARM.closing}
+          </p>
+          <p className="text-white/75 leading-relaxed mt-4 max-w-3xl">
+            Want your phone answered around the clock too?{" "}
+            <Link href="/services/one-front-door" className="font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">
+              One Front Door
+            </Link>{" "}
+            is everything in The Digital Arm, plus an AI voice assistant and a monthly managed campaign.
           </p>
           <Link
             href="/contact?offer=digital-arm"

@@ -133,7 +133,7 @@ const CARDS = [
     copy: FIX_A_LEAK_COPY,
     href: "/services/fix-a-leak",
     linkLabel: "See the Fix a Leak jobs",
-    anchor: undefined as string | undefined,
+    anchor: "fix-a-leak" as string | undefined,
   },
   {
     key: "digital-arm",
@@ -198,8 +198,9 @@ export default function TierPricing({
       {/* One Front Door: full-width featured band */}
       <div
         id={anchors ? "procurement" : undefined}
-        className="bg-navy-ink text-white rounded-lg p-6 sm:p-8 lg:p-10 mt-6 scroll-mt-24"
+        className="relative bg-navy-ink text-white rounded-lg p-6 sm:p-8 lg:p-10 mt-6 scroll-mt-24"
       >
+        {anchors && <span id="one-front-door" className="absolute top-0 scroll-mt-24" aria-hidden="true" />}
         <div className="flex items-center gap-4">
           <Image
             src="/one-front-door-icon.webp"
@@ -218,7 +219,9 @@ export default function TierPricing({
         </div>
       </div>
 
-      <ALaCarte level={level} className="mt-6" />
+      <div id={anchors ? "add-ons" : undefined} className="scroll-mt-24">
+        <ALaCarte level={level} className="mt-6" />
+      </div>
     </div>
   );
 }
@@ -229,6 +232,13 @@ export function TierPriceNote({ copy, className = "" }: { copy: TierCopy; classN
     <div className={`bg-navy-deep text-white rounded-lg p-6 sm:p-8 max-w-3xl ${className}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Pricing</p>
       <TierCopyText copy={copy} className="mt-3" />
+      <Link
+        href="/services#pricing"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-5"
+      >
+        Compare all three tiers
+        <ArrowRight className="w-4 h-4" />
+      </Link>
     </div>
   );
 }

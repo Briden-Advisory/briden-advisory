@@ -50,7 +50,7 @@ export default function ContactPage() {
             <p className="text-ink-soft leading-relaxed">2. If it sounds like a fit, we have a short call and I look at how the work flows in your business today.</p>
           </div>
           <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">3. You get a plain-language plan: the first job I would fix, a fixed price, and a finish line. Read it, sit with it, decide. No pitch deck and no pressure.</p>
+            <p className="text-ink-soft leading-relaxed">3. You get a plain-language plan: the tier that fits, the scope and price in writing, and a finish line. Read it, sit with it, decide. No pitch deck and no pressure.</p>
           </div>
         </div>
       </section>
@@ -68,8 +68,8 @@ export default function ContactPage() {
             </h2>
             <p className="text-ink-soft leading-relaxed mt-3">
               Serving small businesses across the Greater Toronto Area,
-              from my base in Vaughan, Ontario. Most advisory and
-              project work runs fine over video calls; for ongoing support I
+              from my base in Vaughan, Ontario. Most of the work
+              runs fine over video calls; for ongoing support I
               am on site where it helps.
             </p>
           </div>
@@ -80,19 +80,19 @@ export default function ContactPage() {
                 <Link href="/services/fix-a-leak" className="font-semibold text-navy-deep hover:underline">
                   Fix a Leak
                 </Link>
-                : a defined outcome for a defined price
+                : a C$500 diagnostic, or one fix from C$750
               </li>
               <li>
                 <Link href="/services/digital-arm" className="font-semibold text-navy-deep hover:underline">
                   The Digital Arm
                 </Link>
-                : your front office, built with you and owned by you
+                : built with you and managed by us; C$1,500 to build, then C$650 a month
               </li>
               <li>
                 <Link href="/services/one-front-door" className="font-semibold text-navy-deep hover:underline">
                   One Front Door
                 </Link>
-                : your whole front door, handled
+                : your whole front door, handled; C$3,500 to build, then C$1,200 a month
               </li>
             </ul>
           </div>
