@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import { MapPin } from "lucide-react";
+import { TIERS } from "@/lib/tiers";
 
 export const metadata: Metadata = pageMetadata({
   title: "Book a conversation",
@@ -77,26 +78,18 @@ export default function ContactPage() {
           <div className="bg-mist border border-line rounded-lg p-5">
             <h2 className="font-display text-lg font-bold text-navy-ink">Ways to work together</h2>
             <ul className="text-sm text-ink-soft leading-relaxed mt-2.5 space-y-1.5 list-disc list-inside">
-              <li>
-                <Link href="/services/fix-a-leak" className="font-semibold text-navy-deep hover:underline">
-                  Fix a Leak
-                </Link>
-                : a C$500 diagnostic, or one fix from C$750
-              </li>
-              <li>
-                <Link href="/services/digital-arm" className="font-semibold text-navy-deep hover:underline">
-                  The Digital Arm
-                </Link>
-                : built with you and managed by us; C$1,500 to build, then C$650 a month,
-                month to month, or C$585 a month if you commit for 12 months
-              </li>
-              <li>
-                <Link href="/services/one-front-door" className="font-semibold text-navy-deep hover:underline">
-                  One Front Door
-                </Link>
-                : your whole front door, handled; C$3,500 to build, then C$1,200 a month
-              </li>
+              {TIERS.map((tier) => (
+                <li key={tier.key}>
+                  <Link href={tier.href} className="font-semibold text-navy-deep hover:underline">
+                    {tier.name}
+                  </Link>
+                  : {tier.price}. {tier.descriptor}
+                </li>
+              ))}
             </ul>
+            <p className="text-sm text-ink-soft leading-relaxed mt-2.5">
+              Fixed prices, in writing before work starts. The assessment is free.
+            </p>
           </div>
         </aside>
       </section>
