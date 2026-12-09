@@ -125,7 +125,7 @@ export default function ContactForm() {
           <label htmlFor="phone" className="block text-sm font-semibold text-navy-deep mb-1.5">
             Phone (optional)
           </label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputClass} placeholder="416-555-0123" />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputClass} />
         </div>
       </div>
       <div>
