@@ -73,6 +73,7 @@ export default function FixALeakPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
+      <main>
 
       {/* Hero */}
       <section className="border-b border-line">
@@ -203,6 +204,7 @@ export default function FixALeakPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

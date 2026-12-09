@@ -55,9 +55,9 @@ export default function Footer() {
 
           {/* Site */}
           <div>
-            <h4 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
+            <h2 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
               Site
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               {NAV.map((item) => (
                 <li key={item.href}>
@@ -71,9 +71,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
+            <h2 className="font-semibold text-white mb-3 text-sm uppercase tracking-wider">
               Services
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               {SERVICES.map((item) => (
                 <li key={item.href}>
@@ -83,9 +83,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <h4 className="font-semibold text-white mb-3 mt-6 text-sm uppercase tracking-wider">
+            <h2 className="font-semibold text-white mb-3 mt-6 text-sm uppercase tracking-wider">
               Trades
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               {TRADES.map((item) => (
                 <li key={item.href}>
@@ -95,9 +95,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <h4 className="font-semibold text-white mb-3 mt-6 text-sm uppercase tracking-wider">
+            <h2 className="font-semibold text-white mb-3 mt-6 text-sm uppercase tracking-wider">
               Guides
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               {GUIDES.map((item) => (
                 <li key={item.href}>
@@ -109,7 +109,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 mt-10 pt-6 text-xs text-white/40 flex flex-wrap gap-x-5 gap-y-2">
+        <div className="border-t border-white/10 mt-10 pt-6 text-xs text-white/60 flex flex-wrap gap-x-5 gap-y-2">
           <span>&copy; 2026 Briden Advisory. All rights reserved.</span>
           <Link href="/privacy" className="hover:text-white transition">
             Privacy

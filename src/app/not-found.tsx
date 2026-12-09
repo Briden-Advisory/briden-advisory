@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-paper px-4">
+    <main className="min-h-screen flex items-center justify-center bg-paper px-4">
       <div className="text-center max-w-md">
         <p className="font-display text-2xl font-bold text-navy-ink">Briden Advisory</p>
         <h1 className="font-display text-6xl font-bold text-navy-ink mt-8 mb-2">404</h1>
@@ -25,6 +25,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

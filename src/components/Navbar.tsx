@@ -20,7 +20,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 sm:h-[4.5rem] gap-4">
           {/* Wordmark */}
-          <Link href="/" className="shrink-0" aria-label="Briden Advisory, home">
+          <Link href="/" className="shrink-0">
             <span className="block font-display text-xl sm:text-2xl font-bold leading-none text-navy-ink">
               Briden Advisory
             </span>

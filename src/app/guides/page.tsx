@@ -17,6 +17,7 @@ export default function GuidesPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
+      <main>
 
       <section className="border-b border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
@@ -76,6 +77,7 @@ export default function GuidesPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

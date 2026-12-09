@@ -58,6 +58,7 @@ export default function GuideChecklist({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guideArticleJsonLd(guide, title)) }}
       />
       <Navbar />
+      <main>
 
       <section className="border-b border-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
@@ -196,6 +197,7 @@ export default function GuideChecklist({
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

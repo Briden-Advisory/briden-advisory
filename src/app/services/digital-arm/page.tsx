@@ -36,6 +36,7 @@ export default function DigitalArmPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
+      <main>
 
       {/* Hero */}
       <section className="border-b border-line">
@@ -144,6 +145,7 @@ export default function DigitalArmPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

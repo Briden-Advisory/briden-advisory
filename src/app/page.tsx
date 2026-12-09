@@ -104,6 +104,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
+      <main>
 
       {/* Hero */}
       <section className="border-b border-line">
@@ -121,7 +122,7 @@ export default function HomePage() {
                 alt="Chris Briden"
                 width={150}
                 height={150}
-                className="rounded-full border border-line shadow-sm mx-auto"
+                className="rounded-full border border-line shadow-sm mx-auto object-cover"
               />
             </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
@@ -155,7 +156,7 @@ export default function HomePage() {
               alt="Chris Briden"
               width={150}
               height={150}
-              className="rounded-full border border-line shadow-sm mx-auto"
+              className="rounded-full border border-line shadow-sm mx-auto object-cover"
               priority
             />
             <p className="text-sm font-semibold text-navy-ink mt-4">Chris Briden</p>
@@ -322,6 +323,7 @@ export default function HomePage() {
         </Link>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

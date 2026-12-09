@@ -23,6 +23,7 @@ export default function OneFrontDoorPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
+      <main>
 
       {/* Hero */}
       <section className="border-b border-line">
@@ -102,6 +103,7 @@ export default function OneFrontDoorPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
