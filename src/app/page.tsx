@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TierPricing from "@/components/TierPricing";
-import CallFlow from "@/components/CallFlow";
+import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
+import { OFFER } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const PROOF_STATS = [
@@ -30,8 +30,8 @@ const PROOF_STATS = [
 
 const WHO_I_HELP = [
   {
-    title: "The phone rings while you are on a job",
-    desc: "You are under a sink, up a ladder or behind the wheel, and the call goes to voicemail. Most callers do not leave a message. They call the next company on the list. Evenings and weekends are the worst, because that is when homeowners finally have time to call.",
+    title: "The enquiry that sat unanswered",
+    desc: "A customer emails or messages you for a quote while you are on a job. By the time you see it that evening, they have booked someone else. It was never your work that lost the job; it was the reply that came too late.",
   },
   {
     title: "Quotes go out. Then radio silence.",
@@ -46,25 +46,6 @@ const WHO_I_HELP = [
     desc: "The admin work is real, but hiring means payroll, training and managing another person. You do not need another job as a manager. You need the work done. That is the gap I fill.",
   },
 ];
-
-const HOW_IT_WORKS = [
-  {
-    step: "Step 1",
-    title: "We start with your challenges",
-    desc: "A free working session. We look at how the work flows now, where it is costing you time or jobs, and where you would most like to improve.",
-  },
-  {
-    step: "Step 2",
-    title: "We pick the right shape together",
-    desc: "One scoped job to fix a specific problem, the Digital Arm to run your front office, or One Front Door to handle your whole front door. You get a proposal built around your business, with the scope and price in writing before anything starts.",
-  },
-  {
-    step: "Step 3",
-    title: "I build it, and I stay reachable",
-    desc: "I build it in your accounts and show you and your crew how it works. On The Digital Arm and One Front Door, we manage it from there. Either way, I stay the person you call when something needs adjusting.",
-  },
-];
-
 
 const FAQS = [
   {
@@ -96,7 +77,7 @@ const FAQS = [
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "AI Consulting for GTA Small Businesses | Briden Advisory",
   description:
-    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: missed calls, booking, follow-up and reviews, handled. Published prices from C$500.",
+    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: your own AI assistant, set up and trained for your business, in your accounts. Fixed prices from C$1,000.",
   path: "/",
 });
 
@@ -126,10 +107,12 @@ export default function HomePage() {
               />
             </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I work with trades, home services and other appointment-based
-              businesses across the GTA, setting up the systems that answer
-              calls, chase quotes and send invoices, so you are not doing it
-              on Sunday night.
+              Most small businesses do not lose work on the tools. They lose it
+              in the inbox: the enquiry answered two days late, the quote that
+              never went out, the follow-up nobody sent. Briden Advisory builds
+              you an AI assistant, on the platform that fits your business, that
+              handles that work in your accounts, in your voice, inside rules
+              you set.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
@@ -206,7 +189,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CallFlow />
+      {/* The offer */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            What I do
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3 max-w-3xl">
+            {OFFER.lead}
+          </h2>
+          <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">{OFFER.rest}</p>
+        </div>
+      </section>
 
       {/* Ways to get started */}
       <section id="pricing" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-20">
@@ -231,18 +225,7 @@ export default function HomePage() {
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
           How it works
         </h2>
-        <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-3xl">
-          The same three steps, whichever shape the work takes.
-        </p>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {HOW_IT_WORKS.map((item) => (
-            <div key={item.title} className="border-t-2 border-navy pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">{item.step}</p>
-              <h3 className="font-display text-xl font-bold text-navy-ink mt-2">{item.title}</h3>
-              <p className="text-ink-soft leading-relaxed mt-2.5">{item.desc}</p>
-            </div>
-          ))}
-        </div>
+        <HowItWorksSteps className="mt-10" />
       </section>
 
       {/* Track record */}
