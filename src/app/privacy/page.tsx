@@ -85,7 +85,7 @@ export default function PrivacyPage() {
             contact page and ask. Every request gets a personal reply.
           </p>
         </div>
-        <p className="text-sm text-ink-soft/80">
+        <p className="text-sm text-ink-soft">
           Last updated December 2026. If this policy changes in a way that
           affects how your information is handled, the updated version will
           be posted on this page.

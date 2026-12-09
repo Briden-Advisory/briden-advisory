@@ -83,7 +83,7 @@ export default function TermsPage() {
             and the laws of Canada that apply there.
           </p>
         </div>
-        <p className="text-sm text-ink-soft/80">
+        <p className="text-sm text-ink-soft">
           Last updated December 2026. These terms may be updated from time
           to time; the version posted here is the current one.
         </p>
