@@ -17,6 +17,8 @@ const ENTRIES: { path: Route; changeFrequency: "weekly" | "monthly" | "yearly"; 
   { path: "/guides/front-office-checklist", changeFrequency: "monthly", priority: 0.7 },
   { path: "/guides/quote-follow-up-checklist", changeFrequency: "monthly", priority: 0.7 },
   { path: "/guides/texting-customers-casl", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/guides/asking-for-google-reviews", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/guides/after-hours-call-coverage", changeFrequency: "monthly", priority: 0.7 },
   { path: "/trades/hvac", changeFrequency: "monthly", priority: 0.8 },
   { path: "/trades/plumbing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },

@@ -57,13 +57,18 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://bridenadvisory.com/#organization",
   name: "Briden Advisory",
   url: "https://bridenadvisory.com",
+  logo: "https://bridenadvisory.com/apple-touch-icon.png",
+  image: "https://bridenadvisory.com/og-image.png",
   description:
     "AI consulting for trades, home services and other appointment-based small businesses in the Greater Toronto Area: CRM, booking, follow-up automations, review engines and AI voice assistants, built with you and managed by us. Founded by Chris Briden, whose background is twenty years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   founder: {
     "@type": "Person",
+    "@id": "https://bridenadvisory.com/about#chris-briden",
     name: "Chris Briden",
+    url: "https://bridenadvisory.com/about",
     sameAs: ["https://www.linkedin.com/in/chrisbriden/"],
     jobTitle: "Business Consultant",
     alumniOf: {

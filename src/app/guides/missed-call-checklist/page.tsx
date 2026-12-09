@@ -58,6 +58,7 @@ const SECTIONS: ChecklistSection[] = [
 export default function MissedCallChecklistPage() {
   return (
     <GuideChecklist
+      guide={MISSED_CALL_GUIDE}
       eyebrow="Guide · Fix a Leak"
       title="Where do the calls go? A missed-call checklist for small business owners"
       intro="If you work in the trades, home services or another appointment-based business, your day belongs to the work customers pay for. The phone does not wait for a good moment. Use this checklist to see where calls and follow-up are slipping."

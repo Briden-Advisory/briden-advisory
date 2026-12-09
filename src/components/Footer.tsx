@@ -21,6 +21,8 @@ const GUIDES = [
   { label: "Front office checklist", href: "/guides/front-office-checklist" },
   { label: "Quote follow-up checklist", href: "/guides/quote-follow-up-checklist" },
   { label: "Texting customers: CASL basics", href: "/guides/texting-customers-casl" },
+  { label: "Asking for Google reviews", href: "/guides/asking-for-google-reviews" },
+  { label: "After-hours call coverage", href: "/guides/after-hours-call-coverage" },
 ];
 
 const TRADES = [

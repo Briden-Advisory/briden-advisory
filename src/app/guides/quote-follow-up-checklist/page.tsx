@@ -38,6 +38,7 @@ const SECTIONS: ChecklistSection[] = [
 export default function QuoteFollowUpChecklistPage() {
   return (
     <GuideChecklist
+      guide={QUOTE_FOLLOW_UP_GUIDE}
       eyebrow="Guide · Fix a Leak"
       title="Quotes that went quiet: a follow-up checklist for small business owners"
       intro="Most quotes do not get a no. They get silence, and following up feels pushy, so they sit. Use this checklist to see whether quotes go out promptly and whether anyone follows up until there is an answer."
