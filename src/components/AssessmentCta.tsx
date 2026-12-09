@@ -1,12 +1,13 @@
 // Free assessment calls to action, the site's conversion goal, and the
-// single premium "Book a conversation" button.
+// single "Book a conversation" button.
 //
 // Rules (Bertram, Dec 2026):
-// - "Book your free assessment" is the standard CTA everywhere (navy).
+// - "Book your free assessment" is the filled rust/orange button (white
+//   text) wherever it appears, including the navbar and mobile book bar.
 //   Tier blocks and tier pages name the tier as the starting point.
-// - "Book a conversation" appears once per page, at the page close, as the
-//   only filled rust/orange element on the page (ConversationButton).
-//   Do not use the rust colour anywhere else.
+// - "Book a conversation" appears once per page, at the page close, as a
+//   standard navy button (ConversationButton), plus the Contact form submit.
+//   Do not use the rust colour for anything other than the assessment CTA.
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Tier } from "@/lib/tiers";
@@ -25,12 +26,14 @@ const ASSESSMENT_POINTS = [
 type Tone = "navy" | "white";
 
 const TONES: Record<Tone, string> = {
-  navy: "bg-navy-deep text-white hover:bg-navy",
-  white: "bg-white text-navy-deep hover:bg-mist",
+  // Both tones use the rust fill (Chris, Dec 9 2026); the prop is kept so
+  // existing call sites on light and dark panels do not change.
+  navy: "bg-rust text-white hover:bg-rust-deep",
+  white: "bg-rust text-white hover:bg-rust-deep",
 };
 
 /**
- * "Book your free assessment" button (navy, or white on dark panels).
+ * "Book your free assessment" button: filled rust/orange, white text.
  * With a tier: "Book your free assessment: start with <tier>", and the
  * contact form preselects that tier. Counted by the analytics click
  * listener as a free assessment click.
@@ -65,9 +68,9 @@ export function AssessmentLink({
 }
 
 /**
- * The once-per-page premium "Book a conversation" button: filled rust,
- * white text, larger than the standard buttons. Use exactly once per page,
- * at the page close. Nothing else on the site uses the rust fill.
+ * The once-per-page "Book a conversation" button: standard navy button,
+ * same size as the other standard buttons. Use exactly once per page, at
+ * the page close.
  */
 export function ConversationButton({
   href = "/contact",
@@ -80,10 +83,10 @@ export function ConversationButton({
     <Link
       href={href}
       data-cta="book-a-conversation"
-      className={`inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-md bg-rust text-white text-lg font-bold shadow-sm hover:bg-rust-deep transition ${className}`}
+      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition ${className}`}
     >
       Book a conversation
-      <ArrowRight className="w-5 h-5 shrink-0" />
+      <ArrowRight className="w-4 h-4 shrink-0" />
     </Link>
   );
 }
@@ -126,7 +129,7 @@ export function AssessmentBlock({
 
 /**
  * Closing free assessment banner. With `conversation`, the page's single
- * premium "Book a conversation" button follows as the very page close.
+ * "Book a conversation" button follows as the very page close.
  */
 export function AssessmentBanner({
   tier,

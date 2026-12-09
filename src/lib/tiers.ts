@@ -159,7 +159,7 @@ export const OFFER_FAQS = [
 // voice assistant line is Bertram's wording, verbatim, and is scoped and
 // priced in the conversation. Each item renders as `label`, a colon,
 // then `detail` (no em dashes in site copy).
-export const BUILD_RATE = "C$100 an hour";
+export const BUILD_RATE = "C$100/hr";
 
 export const ADD_ONS = {
   heading: "Add-ons",
@@ -173,5 +173,5 @@ export const ADD_ONS = {
         "a voice agent that answers your calls, takes the details and books the job into your calendar. Every voice build is different, so this one is scoped and priced with you in the conversation, in writing, before any work starts.",
     },
   ],
-  note: `Add-ons are scoped and priced in your proposal from our current build rate of ${BUILD_RATE}.`,
+  note: "Add-on builds are priced from our current build rate of C$100/hr and confirmed in your proposal. The AI voice assistant is scoped to your business and priced in the conversation, in writing, before any work starts.",
 };

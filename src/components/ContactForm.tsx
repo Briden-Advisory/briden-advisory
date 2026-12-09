@@ -179,7 +179,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center justify-center px-8 py-4 rounded-md bg-rust text-white text-lg font-bold shadow-sm hover:bg-rust-deep transition disabled:opacity-60"
+        className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : "Book a conversation"}
       </button>
