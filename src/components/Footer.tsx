@@ -20,6 +20,12 @@ const GUIDES = [
   { label: "Missed-call checklist", href: "/guides/missed-call-checklist" },
   { label: "Front office checklist", href: "/guides/front-office-checklist" },
   { label: "Quote follow-up checklist", href: "/guides/quote-follow-up-checklist" },
+  { label: "Texting customers: CASL basics", href: "/guides/texting-customers-casl" },
+];
+
+const TRADES = [
+  { label: "HVAC companies", href: "/trades/hvac" },
+  { label: "Plumbers", href: "/trades/plumbing" },
 ];
 
 export default function Footer() {
@@ -68,6 +74,18 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               {SERVICES.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-white transition">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h4 className="font-semibold text-white mb-3 mt-6 text-sm uppercase tracking-wider">
+              Trades
+            </h4>
+            <ul className="space-y-2 text-sm">
+              {TRADES.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-white transition">
                     {item.label}

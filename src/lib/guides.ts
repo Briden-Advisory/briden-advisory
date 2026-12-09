@@ -29,4 +29,11 @@ export const QUOTE_FOLLOW_UP_GUIDE: Guide = {
     "Most quotes do not get a no. They get silence. A short checklist for small businesses to see whether quotes and follow-up are slipping.",
 };
 
-export const GUIDES: Guide[] = [MISSED_CALL_GUIDE, FRONT_OFFICE_GUIDE, QUOTE_FOLLOW_UP_GUIDE];
+export const CASL_GUIDE: Guide = {
+  href: "/guides/texting-customers-casl",
+  title: "Texting customers in Canada: CASL basics",
+  description:
+    "A plain-language checklist for small businesses that text or email customers in Canada: consent, identification and unsubscribe, from official sources.",
+};
+
+export const GUIDES: Guide[] = [MISSED_CALL_GUIDE, FRONT_OFFICE_GUIDE, QUOTE_FOLLOW_UP_GUIDE, CASL_GUIDE];
