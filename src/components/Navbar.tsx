@@ -43,7 +43,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               data-cta="book-free-assessment"
-              className="ml-3 inline-flex items-center px-4 py-2 rounded-md bg-navy-deep text-white text-sm font-semibold hover:bg-navy transition"
+              className="ml-3 inline-flex items-center px-4 py-2 rounded-md bg-rust text-white text-sm font-semibold hover:bg-rust-deep transition"
             >
               <span className="lg:hidden">Free assessment</span>
               <span className="hidden lg:inline">Book your free assessment</span>
@@ -78,7 +78,7 @@ export default function Navbar() {
             href="/contact"
             onClick={() => setMobileOpen(false)}
             data-cta="book-free-assessment"
-            className="mt-2 flex items-center justify-center px-4 py-3 rounded-md bg-navy-deep text-white text-sm font-semibold"
+            className="mt-2 flex items-center justify-center px-4 py-3 rounded-md bg-rust text-white text-sm font-semibold hover:bg-rust-deep transition"
           >
             Book your free assessment
           </Link>

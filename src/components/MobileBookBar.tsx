@@ -28,7 +28,7 @@ export default function MobileBookBar() {
         <Link
           href={href}
           data-cta="book-free-assessment"
-          className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-md bg-navy-deep text-white text-sm font-semibold hover:bg-navy transition"
+          className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-md bg-rust text-white text-sm font-semibold hover:bg-rust-deep transition"
         >
           Book your free assessment
           <ArrowRight className="w-4 h-4" />

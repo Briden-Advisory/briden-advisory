@@ -28,9 +28,9 @@ function Heading({
 }
 
 /**
- * "Book your free assessment: start with <tier>" link (white on the dark
- * tier cards, navy on light backgrounds); counted by the analytics click
- * listener as a free assessment click.
+ * "Book your free assessment: start with <tier>" link (filled rust/orange,
+ * white text); counted by the analytics click listener as a free
+ * assessment click.
  */
 export function TierBookLink({
   tier,
