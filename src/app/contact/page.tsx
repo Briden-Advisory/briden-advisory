@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import BookingEmbed from "@/components/BookingEmbed";
-import { MapPin } from "lucide-react";
-import { TIERS } from "@/lib/tiers";
 
 export const metadata: Metadata = pageMetadata({
   title: "Book a conversation",
   description:
-    "Book a conversation with Briden Advisory. Tell me what is not working; every enquiry gets a personal reply. Serving small businesses across the GTA from Vaughan.",
+    "Book a conversation with Briden Advisory. Pick a time on the calendar or send a message; every enquiry gets a personal reply. Serving small businesses across the GTA from Vaughan.",
   path: "/contact",
 });
 
@@ -28,93 +25,91 @@ function getBookingUrl(): string | null {
   return value;
 }
 
+// Both panels share this look so neither reads as secondary: a white card
+// with a navy header bar and the rust accent line used on the site's buttons.
+const PANEL_CLASS =
+  "flex flex-col overflow-hidden rounded-lg border border-line bg-paper shadow-sm";
+const PANEL_HEADER_CLASS =
+  "bg-navy-deep text-white border-b-4 border-rust px-5 py-4 sm:px-6";
+
+// What happens next, in three short steps. Wording reuses facts already on
+// the site: the free assessment, the written recommendation, no obligation,
+// and builds finished within one month of kickoff.
+const NEXT_STEPS = [
+  {
+    title: "Free conversation",
+    text: "A free 30-minute conversation by phone about how your business runs.",
+  },
+  {
+    title: "Written recommendation",
+    text: "The right starting tier, or an honest “not yet.” No obligation.",
+  },
+  {
+    title: "Build",
+    text: "If you go ahead, your build is finished within one month of kickoff.",
+  },
+];
+
 export default function ContactPage() {
   const bookingUrl = getBookingUrl();
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
       <main>
-
-      <section className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
-            Contact
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy-ink mt-4 max-w-3xl">
-            Book a conversation. Tell me what is not working.
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-12 sm:pb-16">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
+            Book a conversation
           </h1>
-          <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
-            Leads dried up, follow-up slipping, every sale running through
-            you, staff buried in manual work: whatever it is, start with a
-            few lines. There is no pitch on the other side of this form.
-          </p>
-          <a
-            href="#contact-form"
-            className="inline-flex items-center mt-6 text-sm font-semibold text-navy border-b border-navy/40 pb-0.5 hover:border-navy transition"
+
+          <div
+            className={`mt-6 grid gap-6 lg:gap-8 items-stretch ${
+              bookingUrl ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1 max-w-3xl"
+            }`}
           >
-            Go to the form
-          </a>
-        </div>
-      </section>
+            {bookingUrl && (
+              <div id="booking" className={`${PANEL_CLASS} scroll-mt-24`}>
+                <div className={PANEL_HEADER_CLASS}>
+                  <h2 className="font-display text-xl sm:text-2xl font-bold">Pick a time</h2>
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <BookingEmbed bookingUrl={bookingUrl} />
+                </div>
+              </div>
+            )}
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink">What happens next</h2>
-        <div className="grid md:grid-cols-3 gap-6 mt-8">
-          <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">1. I read every enquiry myself and reply within 24 hours. No assistant, no auto-responder sequence.</p>
+            <div id="contact-form" className={`${PANEL_CLASS} scroll-mt-24`}>
+              <div className={PANEL_HEADER_CLASS}>
+                <h2 className="font-display text-xl sm:text-2xl font-bold">
+                  {bookingUrl ? "Or send a message" : "Send a message"}
+                </h2>
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <p className="text-sm text-ink-soft leading-relaxed mb-5">
+                  I read every enquiry myself and reply within 24 hours.
+                </p>
+                <ContactForm />
+              </div>
+            </div>
           </div>
-          <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">2. If it sounds like a fit, we book your free assessment: a 30 to 45 minute conversation about how your business actually runs.</p>
-          </div>
-          <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">3. You get a written recommendation naming the right starting tier, or an honest &quot;not yet.&quot; Prices are fixed and published. Read it, sit with it, decide. No pitch deck and no pressure.</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-[1.5fr_1fr] gap-12">
-        <div id="contact-form" className="scroll-mt-24">
-          {bookingUrl && <BookingEmbed bookingUrl={bookingUrl} />}
-          {bookingUrl && (
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mb-6">
-              Prefer to write instead? Send a few lines
+        <section className="border-t border-line bg-mist">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink">
+              What happens next
             </h2>
-          )}
-          <ContactForm />
-        </div>
-
-        <aside className="space-y-8">
-          <div>
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-navy-ink">
-              <MapPin className="w-5 h-5 text-navy" />
-              Where I work
-            </h2>
-            <p className="text-ink-soft leading-relaxed mt-3">
-              Serving small businesses across the Greater Toronto Area,
-              from my base in Vaughan, Ontario. Most of the work
-              runs fine over video calls; for ongoing support I
-              am on site where it helps.
-            </p>
-          </div>
-          <div className="bg-mist border border-line rounded-lg p-5">
-            <h2 className="font-display text-lg font-bold text-navy-ink">Ways to work together</h2>
-            <ul className="text-sm text-ink-soft leading-relaxed mt-2.5 space-y-1.5 list-disc list-inside">
-              {TIERS.map((tier) => (
-                <li key={tier.key}>
-                  <Link href={tier.href} className="font-semibold text-navy-deep hover:underline">
-                    {tier.name}
-                  </Link>
-                  : {tier.price}. {tier.descriptor}
+            <ol className="grid gap-6 md:grid-cols-3 mt-8">
+              {NEXT_STEPS.map((step, index) => (
+                <li key={step.title} className="border-t-2 border-rust pt-4">
+                  <p className="font-display text-lg font-bold text-navy-ink">
+                    {index + 1}. {step.title}
+                  </p>
+                  <p className="text-ink-soft leading-relaxed mt-2">{step.text}</p>
                 </li>
               ))}
-            </ul>
-            <p className="text-sm text-ink-soft leading-relaxed mt-2.5">
-              Fixed prices, in writing before work starts. The assessment is free.
-            </p>
+            </ol>
           </div>
-        </aside>
-      </section>
-
+        </section>
       </main>
       <Footer />
     </div>

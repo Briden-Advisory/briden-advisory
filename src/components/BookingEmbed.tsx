@@ -20,18 +20,16 @@ function embedSrc(url: string): string {
   }
 }
 
+// The embedded Google Calendar booking page, sized to fill its panel.
 export default function BookingEmbed({ bookingUrl }: { bookingUrl: string }) {
   return (
-    <div className="mb-12">
-      <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink">
-        Pick a time that suits you
-      </h2>
-      <div className="mt-6 overflow-hidden rounded-lg border border-line bg-paper">
+    <div className="flex flex-1 flex-col">
+      <div className="flex-1 overflow-hidden rounded-md border border-line bg-paper">
         <iframe
           src={embedSrc(bookingUrl)}
           title="Book a conversation: pick a time on my calendar"
           loading="lazy"
-          className="block w-full h-[720px] sm:h-[660px] lg:h-[600px] border-0"
+          className="block w-full h-[680px] lg:h-full lg:min-h-[680px] border-0"
         />
       </div>
       <a
@@ -39,7 +37,7 @@ export default function BookingEmbed({ bookingUrl }: { bookingUrl: string }) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent(EVENT_BOOKING_PAGE_CLICK)}
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy border-b border-navy/40 pb-0.5 hover:border-navy transition"
+        className="mt-3 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy border-b border-navy/40 pb-0.5 hover:border-navy transition"
       >
         Open the booking page
         <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
