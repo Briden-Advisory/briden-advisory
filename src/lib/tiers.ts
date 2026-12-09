@@ -1,63 +1,153 @@
-// Approved tier copy and pricing. Keep this text exactly as approved;
-// it is shared by the home page, the services page and the tier pages.
-// Each paragraph is split at its first sentence so the price can be
-// emphasized; render `lead`, a space, then `rest`.
+// Approved offer copy: platform-agnostic AI assistant setup, from
+// Bertram's Dec 9, 2026 brief. Keep this text exactly as approved; it is
+// shared by the home page, the services page, the tier pages, the contact
+// page and the site's structured data. House rule: no em dashes in site
+// copy, so each tier's name and price are separate fields.
 
-export type TierCopy = {
-  lead: string;
-  rest: string;
+export type TierKey = "fix-a-leak" | "digital-arm" | "one-front-door";
+
+export type Tier = {
+  key: TierKey;
+  name: string;
+  // Price as shown on the site, and as a number for structured data.
+  price: string;
+  priceValue: number;
+  descriptor: string;
+  // Tier 1 opens with an intro paragraph; tiers 2 and 3 open with
+  // "Everything in ..., plus:".
+  intro?: string;
+  includesLabel?: string;
+  bullets: string[];
+  href: string;
+  icon: string;
 };
 
-export const FIX_A_LEAK_COPY: TierCopy = {
-  lead: "Start with a C$500 diagnostic.",
-  rest: "We audit your phones, inbox, and follow-up, and hand you a written fix list. The full $500 is credited toward your build if you go ahead within 30 days. Prefer to skip straight to one fix? Single-system sprints start at C$750.",
+export const FIX_A_LEAK: Tier = {
+  key: "fix-a-leak",
+  name: "Fix a Leak",
+  price: "C$1,000",
+  priceValue: 1000,
+  descriptor: "Your inbox and calendar, handled.",
+  intro:
+    "Your AI assistant, set up on your platform of choice and trained on your business: what you do, who you serve, how you write, what its job is and is not. Connected to your email and calendar and the systems you already use.",
+  bullets: [
+    "Inbox triage and filing, so you open a clean inbox",
+    "Draft replies in your voice, ready for your one-tap approval",
+    "Fast, consistent answers to everyday enquiries",
+    "Appointments booked straight into your calendar",
+    "Guardrails set with you: what it may send, what it must ask about first",
+    "One training session for you, and tuning through the first month",
+  ],
+  href: "/services/fix-a-leak",
+  icon: "/fix-a-leak-icon.webp",
 };
 
-export const DIGITAL_ARM_COPY: TierCopy = {
-  lead: "C$1,500 to build, then C$650 a month.",
-  rest: "Your CRM, booking, follow-up automations, and review engine, built with you and managed by us; a C$50 monthly usage credit is included and overages are billed at cost.",
+export const DIGITAL_ARM: Tier = {
+  key: "digital-arm",
+  name: "The Digital Arm",
+  price: "C$2,000",
+  priceValue: 2000,
+  descriptor: "Quotes, bookings and follow-ups, done.",
+  includesLabel: "Everything in Fix a Leak, plus:",
+  bullets: [
+    "Quotes drafted from your own price book, margins and markup rules",
+    "Appointment scheduling end to end, including confirmations and reminders",
+    "Customer conversations on WhatsApp handled within your guardrails",
+    "Automatic follow-up on quotes that have gone quiet",
+    "Review requests sent after completed jobs",
+    "A short morning briefing: what came in, what needs you, what is booked",
+  ],
+  href: "/services/digital-arm",
+  icon: "/digital-arm-icon.webp",
 };
 
-// Digital Arm contract term, approved Dec 8, 2026. Shown as its own line
-// beside the approved Digital Arm paragraph; the paragraph is unchanged.
-export const DIGITAL_ARM_TERM = "Month to month. Commit for 12 months and the monthly fee is C$585.";
+export const ONE_FRONT_DOOR: Tier = {
+  key: "one-front-door",
+  name: "One Front Door",
+  price: "C$3,300",
+  priceValue: 3300,
+  descriptor: "Your whole front office, run to your spec.",
+  includesLabel: "Everything in The Digital Arm, plus:",
+  bullets: [
+    "A front-end website built and maintained by your AI platform",
+    "Every front-office task handled to your specifications: inbox, quotes, bookings, follow-ups",
+    "Overdue invoice follow-up, polite and persistent",
+    "Supplier and vendor email handled",
+    "A simple view of every live enquiry, quote and job",
+  ],
+  href: "/services/one-front-door",
+  icon: "/one-front-door-icon.webp",
+};
+
+export const TIERS: Tier[] = [FIX_A_LEAK, DIGITAL_ARM, ONE_FRONT_DOOR];
+
+// Offer paragraph (services page and home page). `lead` is the opening
+// line, shown as a heading; `rest` is the remainder of the paragraph.
+export const OFFER = {
+  lead: "Your own AI assistant, set up and trained for your business.",
+  rest: "Briden Advisory builds you a working AI assistant on the platform that fits your business: Muse, ChatGPT, Claude, Gemini or Grok. We recommend Muse today; the choice is yours, and the assistant is built in your accounts, on tools you own. It handles the work that eats an owner's week: the inbox, the calendar, the quotes, the follow-ups. You approve what matters, it does the rest. No lock-in, no rented software seat, no agency holding your front office hostage. When we are done, it is yours.",
+};
+
+export const HOW_IT_WORKS = [
+  {
+    title: "Free assessment.",
+    desc: "A 30 to 45 minute conversation about how your business actually runs. You get a written recommendation naming the right starting tier, or an honest \"not yet.\"",
+  },
+  {
+    title: "The build.",
+    desc: "Your assistant is connected, trained on your business and your voice, and tested against your real work. Every build is finished within one month of kickoff.",
+  },
+  {
+    title: "Handover and training.",
+    desc: "You learn to run it in one session, with the guardrails set where you want them: it drafts, you approve anything above the limits you set.",
+  },
+  {
+    title: "After month one.",
+    desc: "Run it yourself, or take the optional care plan and we keep it tuned as your business and the platforms change.",
+  },
+];
+
+// Pricing transparency note (services page, above the tiers).
+export const PRICING_NOTE =
+  "Every price below is fixed and in writing before work starts. Prices are built from the hours a build takes at our current rate, and early clients lock the founding rate. No published-price games, no quote that doubles at the proposal stage.";
+
+// Upgrade path (services page and all tier pages).
+export const UPGRADE_PATH = {
+  lead: "Start where you are. Upgrade when you are ready.",
+  rest: "Every dollar you have paid applies to the next tier if you upgrade within six months. Fix a Leak to The Digital Arm costs C$1,000 more. The Digital Arm to One Front Door costs C$1,300 more. Starting small is never money wasted.",
+};
+
+// Optional care plan (services page and all tier pages).
+export const CARE_PLAN = {
+  lead: "Optional care plan: C$195 a month.",
+  rest: "After your first month, run your assistant yourself or let us keep a hand in: a monthly tune-up, small workflow changes, and fixes when the AI platforms shift underneath your assistant, which they do. Cancel any time. Your assistant, your accounts and your data stay yours either way.",
+  priceValue: 195,
+};
 
 // CASL line for The Digital Arm and One Front Door pages, approved
-// Dec 8, 2026. A separate line, not part of the approved tier paragraphs.
+// Dec 8, 2026. A separate line, not part of the tier copy.
 export const CASL_LINE =
   "Built for Canadian rules: consent records, sender identification and unsubscribe handling are set up as part of the build, in line with CASL.";
 
-export const ONE_FRONT_DOOR = {
-  heading: "One Front Door",
-  intro:
-    "Your whole front door, handled. Everything in The Digital Arm, plus an AI voice assistant that answers your phone around the clock, and a managed service that keeps your marketing moving every month.",
-  includedLabel: "What's included (everything in The Digital Arm, plus):",
-  included: [
-    "AI voice assistant build-out; answers calls 24/7, qualifies the caller, books the job into your calendar, and transfers urgent calls to you",
-    "Missed-call text-back and after-hours coverage, so no call ends in a voicemail",
-    "One managed campaign a month, written and sent for you; a seasonal promotion, a past-customer reactivation, or a review push, your pick",
-    "Monthly voice tuning; we listen, adjust the script and answers, and keep it sharp as your services change",
-    "A monthly report that shows calls answered, jobs booked, and campaign results in plain language",
-  ],
-  price: {
-    lead: "C$3,500 to build, then C$1,200 a month.",
-    rest: "Month to month after the build; usage beyond your included credit is billed at cost, no markup surprises.",
-  } as TierCopy,
-};
+// Add-ons (services page). Short list, no fixed prices: every add-on is
+// scoped and priced in the client's proposal from the build rate.
+// Lines from Bertram's Dec 9 decisions, cleared for merge Dec 9; the AI
+// voice assistant line is Bertram's wording, verbatim, and is scoped and
+// priced in the conversation. Each item renders as `label`, a colon,
+// then `detail` (no em dashes in site copy).
+export const BUILD_RATE = "C$100 an hour";
 
-export const A_LA_CARTE = {
-  heading: "Add only what you need",
-  // Each item is rendered as `label`, a space, then `detail`.
+export const ADD_ONS = {
+  heading: "Add-ons",
   items: [
-    { label: "Extra campaign in a month:", detail: "C$250 each" },
-    { label: "Additional location:", detail: "C$750 to set up, then C$350 a month" },
+    { label: "Additional workflow build", detail: "priced in your proposal" },
+    { label: "Connecting an additional system or tool", detail: "priced in your proposal" },
+    { label: "Extra training session", detail: "priced in your proposal" },
     {
-      label: "Second voice agent (a separate line or department):",
-      detail: "C$500 to build, then C$150 a month",
-    },
-    {
-      label: "Something custom:",
-      detail: "tell us in the conversation and we will price it in writing before any work starts",
+      label: "AI voice assistant (add-on)",
+      detail:
+        "a voice agent that answers your calls, takes the details and books the job into your calendar. Every voice build is different, so this one is scoped and priced with you in the conversation, in writing, before any work starts.",
     },
   ],
+  note: `Add-ons are scoped and priced in your proposal from our current build rate of ${BUILD_RATE}.`,
 };

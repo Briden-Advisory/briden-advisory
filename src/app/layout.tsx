@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";
 import PlausibleAnalytics from "@/components/PlausibleAnalytics";
+import { CARE_PLAN, TIERS } from "@/lib/tiers";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bridenadvisory.com"),
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
     template: "%s | Briden Advisory",
   },
   description:
-    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: missed calls, booking, follow-up and reviews, handled. Published prices from C$500.",
+    "Your own AI assistant, set up and trained for your business: built in your accounts, on tools you own, by Chris Briden in Vaughan. Fixed published prices from C$1,000.",
   keywords: [
     "AI for small business GTA",
-    "AI voice assistant for trades",
-    "missed call text back Toronto",
+    "AI assistant setup for small business",
+    "AI voice assistant Toronto",
     "small business automation Vaughan",
     "CRM and booking setup for trades",
     "Toronto small business growth",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Briden Advisory | AI Consulting for Small Businesses",
     description:
-      "Missed calls, booking, follow-up and reviews for small businesses across the Greater Toronto Area, built with you and managed by us. Published prices from C$500.",
+      "Your own AI assistant, set up and trained for your business, built in your accounts on the platform that fits. No lock-in. Fixed published prices from C$1,000.",
     url: "https://bridenadvisory.com",
     siteName: "Briden Advisory",
     type: "website",
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Briden Advisory | AI Consulting for Small Businesses",
     description:
-      "Missed calls, booking, follow-up and reviews for GTA small businesses, built with you and managed by us.",
+      "Your own AI assistant, set up and trained for your business, built in your accounts on the platform that fits. No lock-in.",
     images: ["https://bridenadvisory.com/og-image.png"],
   },
 };
@@ -63,7 +64,7 @@ const jsonLd = {
   logo: "https://bridenadvisory.com/apple-touch-icon.png",
   image: "https://bridenadvisory.com/og-image.png",
   description:
-    "AI consulting for trades, home services and other appointment-based small businesses in the Greater Toronto Area: CRM, booking, follow-up automations, review engines and AI voice assistants, built with you and managed by us. Founded by Chris Briden, whose background is twenty years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
+    "AI assistant setup for small businesses in the Greater Toronto Area: a working AI assistant, set up and trained for each business on the platform that fits (Muse, ChatGPT, Claude, Gemini or Grok), built in the client's own accounts, on tools they own. Founded by Chris Briden, whose background is twenty years of enterprise B2B sales and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
   founder: {
     "@type": "Person",
     "@id": "https://bridenadvisory.com/about#chris-briden",
@@ -86,9 +87,9 @@ const jsonLd = {
   sameAs: ["https://www.linkedin.com/in/chrisbriden/"],
   knowsAbout: [
     "AI implementation for small business",
-    "AI voice assistants",
-    "CRM and booking systems",
-    "Follow-up automation",
+    "AI assistant setup",
+    "Email and calendar automation",
+    "Quote follow-up",
     "Online reviews",
     "Small business growth",
   ],
@@ -96,33 +97,24 @@ const jsonLd = {
     "@type": "OfferCatalog",
     name: "Ways to work together",
     itemListElement: [
+      ...TIERS.map((tier) => ({
+        "@type": "Offer",
+        name: tier.name,
+        url: `https://bridenadvisory.com${tier.href}`,
+        description: `${tier.price}, fixed. ${tier.descriptor}`,
+        priceSpecification: { "@type": "PriceSpecification", price: tier.priceValue, priceCurrency: "CAD" },
+      })),
       {
         "@type": "Offer",
-        name: "Fix a Leak",
-        url: "https://bridenadvisory.com/services/fix-a-leak",
-        description: "C$500 diagnostic with a written fix list; single-system sprints start at C$750.",
-        priceSpecification: { "@type": "PriceSpecification", price: 500, priceCurrency: "CAD" },
-      },
-      {
-        "@type": "Offer",
-        name: "The Digital Arm",
-        url: "https://bridenadvisory.com/services/digital-arm",
-        description:
-          "C$1,500 to build, then C$650 a month, month to month; C$585 a month with a 12-month commitment.",
-        priceSpecification: [
-          { "@type": "PriceSpecification", price: 1500, priceCurrency: "CAD" },
-          { "@type": "UnitPriceSpecification", price: 650, priceCurrency: "CAD", unitText: "MONTH" },
-        ],
-      },
-      {
-        "@type": "Offer",
-        name: "One Front Door",
-        url: "https://bridenadvisory.com/services/one-front-door",
-        description: "C$3,500 to build, then C$1,200 a month.",
-        priceSpecification: [
-          { "@type": "PriceSpecification", price: 3500, priceCurrency: "CAD" },
-          { "@type": "UnitPriceSpecification", price: 1200, priceCurrency: "CAD", unitText: "MONTH" },
-        ],
+        name: "Optional care plan",
+        url: "https://bridenadvisory.com/services#upgrades",
+        description: CARE_PLAN.lead,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: CARE_PLAN.priceValue,
+          priceCurrency: "CAD",
+          unitText: "MONTH",
+        },
       },
     ],
   },
