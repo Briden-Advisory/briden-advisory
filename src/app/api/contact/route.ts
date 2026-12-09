@@ -16,12 +16,23 @@ function getResend(): Resend {
   return _resend;
 }
 
-// Where enquiries are delivered. Set CONTACT_TO_EMAIL in the Vercel
-// project settings to change the destination; the default matches the
-// production CONTACT_TO_EMAIL variable. This address is never published
+// Where enquiries are delivered. CONTACT_TO_EMAIL is set in the Vercel
+// project settings (Production and Preview) to the Workspace inbox that
+// receives Book a conversation enquiries. This address is never published
 // on the site.
 const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "cbriden@gmail.com";
 const FROM_EMAIL = "Briden Advisory <noreply@bridenadvisory.com>";
+
+// Subject line, for example "Book a conversation: Fix a Leak from Jane Smith
+// (Acme Plumbing)". The tier is the part of the form option before the colon.
+const TIER_NAMES = ["Fix a Leak", "The Digital Arm", "One Front Door"];
+
+function buildSubject(name: string, business: string, helpWith: string): string {
+  const tier = TIER_NAMES.find((t) => helpWith.startsWith(t));
+  return `Book a conversation${tier ? `: ${tier}` : ""} from ${name}${
+    business ? ` (${business})` : ""
+  }`;
+}
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -55,7 +66,7 @@ export async function POST(request: NextRequest) {
       from: FROM_EMAIL,
       to: CONTACT_TO_EMAIL,
       replyTo: email,
-      subject: `New enquiry from ${name}${business ? ` (${business})` : ""}: ${helpWith || "General"}`,
+      subject: buildSubject(name, business, helpWith),
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
