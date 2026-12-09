@@ -60,7 +60,6 @@ export default function TierPage({
               {CASL_LINE}
             </p>
           )}
-          <TierBookLink tier={tier} className="mt-8 px-6" />
         </div>
       </section>
 

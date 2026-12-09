@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
-import { AssessmentLink, ConversationButton } from "@/components/AssessmentCta";
+import { ConversationButton } from "@/components/AssessmentCta";
 import { CHRIS_BRIDEN_ID, ORGANIZATION_ID } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
 
@@ -103,7 +103,6 @@ export default function AboutPage() {
                 the finance department.
               </p>
             </div>
-            <AssessmentLink className="px-6 mt-8" />
           </div>
         </div>
       </section>

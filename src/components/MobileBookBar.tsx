@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 
 // On phones the header's free assessment button sits behind the menu
 // toggle, so this keeps one visible at the bottom of the screen. Hidden
@@ -27,11 +28,11 @@ export default function MobileBookBar() {
       <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <Link
           href={href}
-          data-cta="book-free-assessment"
-          className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-md bg-rust text-white text-sm font-semibold hover:bg-rust-deep transition"
+          data-cta="book-a-conversation"
+          className={`${CTA_BUTTON_CLASS} w-full px-4 py-3 text-sm`}
         >
-          Book your free assessment
-          <ArrowRight className="w-4 h-4" />
+          Book a conversation
+          <ArrowRight className="w-4 h-4 shrink-0 text-rust" />
         </Link>
       </div>
     </>

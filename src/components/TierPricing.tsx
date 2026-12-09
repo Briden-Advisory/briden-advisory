@@ -119,7 +119,6 @@ export default function TierPricing({
               className="border-t border-white/15 mt-5 pt-5"
             />
             <div className="mt-auto pt-7 flex flex-col items-start gap-4">
-              <TierBookLink tier={tier} />
               <Link
                 href={tier.href}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition"

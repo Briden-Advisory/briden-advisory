@@ -1,18 +1,13 @@
-// Free assessment calls to action, the site's conversion goal, and the
-// single "Book a conversation" button.
-//
-// Rules (Bertram, Dec 2026):
-// - "Book your free assessment" is the filled rust/orange button (white
-//   text) wherever it appears, including the navbar and mobile book bar.
-//   Tier blocks and tier pages name the tier as the starting point.
-// - "Book a conversation" appears once per page, at the page close, as a
-//   standard navy button (ConversationButton), plus the Contact form submit.
-//   Do not use the rust colour for anything other than the assessment CTA.
+// Calls to action. The free assessment sections stay as content; their
+// button is the site's one call-to-action button, "Book a conversation"
+// (Chris, Dec 9 2026). Every "Book a conversation" button uses the shared
+// style in @/lib/ctaButton: navy fill, white text, rust accent.
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Tier } from "@/lib/tiers";
+import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 
-export const ASSESSMENT_LABEL = "Book your free assessment";
+export { CTA_BUTTON_CLASS };
 
 // Facts about the assessment, worded as in Bertram's note and the
 // "How it works" step.
@@ -23,54 +18,34 @@ const ASSESSMENT_POINTS = [
   "An honest \u201cnot yet\u201d if that is the answer",
 ];
 
-type Tone = "navy" | "white";
-
-const TONES: Record<Tone, string> = {
-  // Both tones use the rust fill (Chris, Dec 9 2026); the prop is kept so
-  // existing call sites on light and dark panels do not change.
-  navy: "bg-rust text-white hover:bg-rust-deep",
-  white: "bg-rust text-white hover:bg-rust-deep",
-};
-
 /**
- * "Book your free assessment" button: filled rust/orange, white text.
- * With a tier: "Book your free assessment: start with <tier>", and the
- * contact form preselects that tier. Counted by the analytics click
- * listener as a free assessment click.
+ * Button inside the free assessment sections. Renders the shared
+ * "Book a conversation" button; a tier is still noted on the contact
+ * form through ?offer=.
  */
 export function AssessmentLink({
   tier,
   href,
-  tone = "navy",
   className = "",
 }: {
   tier?: Tier;
-  // Optional destination override (for example a trade page's
-  // `/contact?offer=<tier>`), so the form still notes the tier without
-  // the tier name in the label. Defaults to the contact form.
   href?: string;
-  tone?: Tone;
+  tone?: "navy" | "white";
   className?: string;
 }) {
+  // Now renders the shared "Book a conversation" button; the tier is still
+  // noted on the contact form through ?offer=.
   return (
-    <Link
+    <ConversationButton
       href={href ?? (tier ? `/contact?offer=${tier.key}` : "/contact")}
-      data-cta="book-free-assessment"
-      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-semibold transition ${TONES[tone]} ${className}`}
-    >
-      <span>
-        {ASSESSMENT_LABEL}
-        {tier && <>: start with {tier.name}</>}
-      </span>
-      <ArrowRight className="w-4 h-4 shrink-0" />
-    </Link>
+      className={className}
+    />
   );
 }
 
 /**
- * The once-per-page "Book a conversation" button: standard navy button,
- * same size as the other standard buttons. Use exactly once per page, at
- * the page close.
+ * The "Book a conversation" button in the shared style (navy fill, white
+ * text, rust bottom bar and rust arrow, rust hover/focus ring).
  */
 export function ConversationButton({
   href = "/contact",
@@ -83,10 +58,10 @@ export function ConversationButton({
     <Link
       href={href}
       data-cta="book-a-conversation"
-      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition ${className}`}
+      className={`${CTA_BUTTON_CLASS} px-6 py-3 ${className}`}
     >
       Book a conversation
-      <ArrowRight className="w-4 h-4 shrink-0" />
+      <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
     </Link>
   );
 }
@@ -156,7 +131,9 @@ export function AssessmentBanner({
             &ldquo;not yet.&rdquo; No obligation.
           </p>
         </div>
-        <AssessmentLink tier={tier} tone="white" className="px-6 shrink-0" />
+        {!conversation && (
+          <AssessmentLink tier={tier} className="shrink-0 ring-offset-navy-ink" />
+        )}
       </div>
       {conversation && (
         <div className="text-center mt-12 sm:mt-14">
@@ -167,7 +144,7 @@ export function AssessmentBanner({
             Tell me what is not working. Every enquiry gets a personal reply,
             and the conversation is about your business, not a pitch.
           </p>
-          <ConversationButton className="mt-6" />
+          <ConversationButton href={tier ? `/contact?offer=${tier.key}` : "/contact"} className="mt-6" />
         </div>
       )}
     </section>
