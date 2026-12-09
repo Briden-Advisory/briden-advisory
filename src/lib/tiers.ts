@@ -129,6 +129,30 @@ export const CARE_PLAN = {
 export const CASL_LINE =
   "Built for Canadian rules: consent records, sender identification and unsubscribe handling are set up as part of the build, in line with CASL.";
 
+// FAQ additions from the Dec 9, 2026 brief, shown on the home page FAQ.
+export const OFFER_FAQS = [
+  {
+    q: "Which AI platform should I choose?",
+    a: "We build on Muse, ChatGPT, Claude, Gemini and Grok. We recommend Muse today because it is the strongest fit for this work right now; if that changes, we will tell you, and because the assistant lives in your accounts, switching is your decision, not a hostage negotiation.",
+  },
+  {
+    q: "Do I pay for the AI itself?",
+    a: "Yes, directly to the provider, in your own account. That is deliberate: you own the subscription, the data and the assistant. We never mark it up and never hold it.",
+  },
+  {
+    q: "Can it answer my phone?",
+    a: "The core builds cover your written front office: email, messages, quotes, bookings and follow-ups. If you want calls answered too, an AI voice assistant is available as an add-on. It is scoped to your call volume and how you want calls handled, and priced in writing before any work starts.",
+  },
+  {
+    q: "What if it gets something wrong?",
+    a: "It works inside guardrails you set. It drafts; you approve anything above your limits. Nothing reaches a customer that you have not cleared, until you decide otherwise.",
+  },
+  {
+    q: "How long does it take?",
+    a: "Every build is complete within one month of kickoff, most of the value live in the first two weeks.",
+  },
+];
+
 // Add-ons (services page). Short list, no fixed prices: every add-on is
 // scoped and priced in the client's proposal from the build rate.
 // Lines from Bertram's Dec 9 decisions, cleared for merge Dec 9; the AI

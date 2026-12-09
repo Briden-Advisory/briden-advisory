@@ -49,10 +49,10 @@ export default function ContactPage() {
             <p className="text-ink-soft leading-relaxed">1. I read every enquiry myself and reply within 24 hours. No assistant, no auto-responder sequence.</p>
           </div>
           <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">2. If it sounds like a fit, we have a short call and I look at how the work flows in your business today.</p>
+            <p className="text-ink-soft leading-relaxed">2. If it sounds like a fit, we book your free assessment: a 30 to 45 minute conversation about how your business actually runs.</p>
           </div>
           <div className="border-t-2 border-navy pt-5">
-            <p className="text-ink-soft leading-relaxed">3. You get a plain-language plan: the tier that fits, the scope and price in writing, and a finish line. Read it, sit with it, decide. No pitch deck and no pressure.</p>
+            <p className="text-ink-soft leading-relaxed">3. You get a written recommendation naming the right starting tier, or an honest &quot;not yet.&quot; Prices are fixed and published. Read it, sit with it, decide. No pitch deck and no pressure.</p>
           </div>
         </div>
       </section>
