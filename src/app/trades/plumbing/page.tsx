@@ -40,7 +40,6 @@ export default function PlumbingPage() {
         text: `${tier.price}, fixed. ${tier.descriptor}`,
         href: tier.href,
       }))}
-      contactHref="/contact?offer=fix-a-leak"
     />
   );
 }

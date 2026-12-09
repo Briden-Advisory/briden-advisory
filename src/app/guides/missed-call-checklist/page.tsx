@@ -71,7 +71,6 @@ export default function MissedCallChecklistPage() {
       ]}
       offerHref="/services/fix-a-leak"
       offerLabel="See everything in Fix a Leak"
-      contactHref="/contact?offer=fix-a-leak"
     />
   );
 }

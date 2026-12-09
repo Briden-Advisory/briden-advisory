@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
+import { BOOKING_PAGE_URL } from "@/lib/booking";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -41,14 +42,16 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
+            <a
+              href={BOOKING_PAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               data-cta="book-a-conversation"
               className={`${CTA_BUTTON_CLASS} ml-3 px-4 py-2 text-sm`}
             >
               Book a conversation
               <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-            </Link>
+            </a>
           </nav>
 
           {/* Mobile toggle */}
@@ -75,15 +78,17 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
+          <a
+            href={BOOKING_PAGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
             data-cta="book-a-conversation"
             className={`${CTA_BUTTON_CLASS} mt-2 w-full px-4 py-3 text-sm`}
           >
             Book a conversation
             <ArrowRight className="w-4 h-4 shrink-0 text-rust" />
-          </Link>
+          </a>
         </nav>
       )}
     </header>

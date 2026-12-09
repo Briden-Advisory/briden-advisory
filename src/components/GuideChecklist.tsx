@@ -21,7 +21,6 @@ type GuideChecklistProps = {
   answers: string[];
   offerHref: string;
   offerLabel: string;
-  contactHref: string;
   // Optional official sources listed after the answers.
   sources?: { label: string; href: string }[];
 };
@@ -45,7 +44,6 @@ export default function GuideChecklist({
   answers,
   offerHref,
   offerLabel,
-  contactHref,
   sources,
 }: GuideChecklistProps) {
   const published = formatGuideDate(guide.published);
@@ -189,7 +187,7 @@ export default function GuideChecklist({
             </p>
           </div>
           {/* The page's single "Book a conversation" button */}
-          <ConversationButton href={contactHref} className="shrink-0" />
+          <ConversationButton className="shrink-0" />
         </div>
       </section>
 

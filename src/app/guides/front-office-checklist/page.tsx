@@ -61,7 +61,6 @@ export default function FrontOfficeChecklistPage() {
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See everything in The Digital Arm"
-      contactHref="/contact?offer=digital-arm"
     />
   );
 }

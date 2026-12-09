@@ -2,12 +2,14 @@
 
 import { ExternalLink } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { BOOKING_PAGE_URL } from "@/lib/booking";
 
 export const EVENT_BOOKING_PAGE_CLICK = "Booking Page Click";
 
-// Chris's short Google Calendar booking link. Opens the same booking page
-// in a new tab, for anyone whose browser does not show the embedded one.
-const BOOKING_PAGE_LINK = "https://calendar.app.google/jemLybnFZwh8kc3W9";
+// Chris's short Google Calendar booking link (shared with the Book a
+// conversation buttons). Opens the same booking page in a new tab, for
+// anyone whose browser does not show the embedded one.
+const BOOKING_PAGE_LINK = BOOKING_PAGE_URL;
 
 // Adds Google's ?gv=true flag, which asks for the embeddable view.
 function embedSrc(url: string): string {

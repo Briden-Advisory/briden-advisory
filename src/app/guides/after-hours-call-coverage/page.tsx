@@ -71,7 +71,6 @@ export default function AfterHoursCallCoveragePage() {
       ]}
       offerHref="/services"
       offerLabel="See the three tiers"
-      contactHref="/contact"
       sources={[
         {
           label: "Enbridge Gas, Safety (smell gas or hear a carbon monoxide alarm)",

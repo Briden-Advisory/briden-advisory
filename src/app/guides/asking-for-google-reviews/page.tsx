@@ -68,7 +68,6 @@ export default function AskingForGoogleReviewsPage() {
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See everything in The Digital Arm"
-      contactHref="/contact?offer=digital-arm"
       sources={[
         {
           label: "Google Maps user-generated content policy: Prohibited and restricted content (fake engagement and rating manipulation)",

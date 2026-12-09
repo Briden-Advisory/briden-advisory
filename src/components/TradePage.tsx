@@ -16,7 +16,6 @@ type TradePageProps = {
   problemsHeading: string;
   problems: TradeProblem[];
   tiers: TradeTier[];
-  contactHref: string;
 };
 
 export default function TradePage({
@@ -26,7 +25,6 @@ export default function TradePage({
   problemsHeading,
   problems,
   tiers,
-  contactHref,
 }: TradePageProps) {
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -106,7 +104,7 @@ export default function TradePage({
               and the first conversation is about your business, not a pitch.
             </p>
           </div>
-          <ConversationButton href={contactHref} className="shrink-0" />
+          <ConversationButton className="shrink-0" />
         </div>
       </section>
 

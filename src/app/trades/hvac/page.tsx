@@ -40,7 +40,6 @@ export default function HvacPage() {
         text: `${tier.price}, fixed. ${tier.descriptor}`,
         href: tier.href,
       }))}
-      contactHref="/contact?offer=one-front-door"
     />
   );
 }

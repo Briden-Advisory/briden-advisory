@@ -1,11 +1,12 @@
 // Calls to action. The free assessment sections stay as content; their
 // button is the site's one call-to-action button, "Book a conversation"
 // (Chris, Dec 9 2026). Every "Book a conversation" button uses the shared
-// style in @/lib/ctaButton: navy fill, white text, rust accent.
-import Link from "next/link";
+// style in @/lib/ctaButton: navy fill, white text, rust accent. It opens
+// Chris's booking page in a new tab (Bertram, Dec 9 2026).
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Tier } from "@/lib/tiers";
 import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
+import { BOOKING_PAGE_URL } from "@/lib/booking";
 
 export { CTA_BUTTON_CLASS };
 
@@ -20,49 +21,41 @@ const ASSESSMENT_POINTS = [
 
 /**
  * Button inside the free assessment sections. Renders the shared
- * "Book a conversation" button; a tier is still noted on the contact
- * form through ?offer=.
+ * "Book a conversation" button, which opens the booking page. The booking
+ * page cannot carry a tier, so `tier` no longer changes the link.
  */
 export function AssessmentLink({
-  tier,
-  href,
   className = "",
 }: {
   tier?: Tier;
-  href?: string;
   tone?: "navy" | "white";
   className?: string;
 }) {
-  // Now renders the shared "Book a conversation" button; the tier is still
-  // noted on the contact form through ?offer=.
-  return (
-    <ConversationButton
-      href={href ?? (tier ? `/contact?offer=${tier.key}` : "/contact")}
-      className={className}
-    />
-  );
+  return <ConversationButton className={className} />;
 }
 
 /**
  * The "Book a conversation" button in the shared style (navy fill, white
- * text, rust bottom bar and rust arrow, rust hover/focus ring).
+ * text, rust bottom bar and rust arrow, rust hover/focus ring). Opens
+ * Chris's booking page in a new tab; data-cta keeps the Plausible
+ * "Book a Conversation Click" event firing.
  */
 export function ConversationButton({
-  href = "/contact",
   className = "",
 }: {
-  href?: string;
   className?: string;
 }) {
   return (
-    <Link
-      href={href}
+    <a
+      href={BOOKING_PAGE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       data-cta="book-a-conversation"
       className={`${CTA_BUTTON_CLASS} px-6 py-3 ${className}`}
     >
       Book a conversation
       <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-    </Link>
+    </a>
   );
 }
 
@@ -144,7 +137,7 @@ export function AssessmentBanner({
             Tell me what is not working. Every enquiry gets a personal reply,
             and the conversation is about your business, not a pitch.
           </p>
-          <ConversationButton href={tier ? `/contact?offer=${tier.key}` : "/contact"} className="mt-6" />
+          <ConversationButton className="mt-6" />
         </div>
       )}
     </section>

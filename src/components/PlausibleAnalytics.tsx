@@ -20,8 +20,9 @@ const ANALYTICS_DOMAIN = "bridenadvisory.com";
 let initialized = false;
 
 // A link counts as a Book a conversation click when it is marked with
-// data-cta="book-a-conversation", or when it points to /contact and its
-// text says "Book a conversation". Free assessment links work the same way
+// data-cta="book-a-conversation" (every Book a conversation button, which
+// now opens the external booking page in a new tab), or when it points to
+// /contact and its text says "Book a conversation". Free assessment links work the same way
 // with data-cta="book-free-assessment" or the text "free assessment".
 type CtaKind = "conversation" | "assessment";
 

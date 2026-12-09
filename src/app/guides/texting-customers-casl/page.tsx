@@ -61,7 +61,6 @@ export default function TextingCustomersCaslPage() {
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See everything in The Digital Arm"
-      contactHref="/contact?offer=digital-arm"
       sources={[
         {
           label: "CRTC, Frequently Asked Questions about Canada's Anti-Spam Legislation",
