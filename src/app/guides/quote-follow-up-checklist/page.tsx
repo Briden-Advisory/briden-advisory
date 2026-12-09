@@ -39,17 +39,17 @@ export default function QuoteFollowUpChecklistPage() {
   return (
     <GuideChecklist
       guide={QUOTE_FOLLOW_UP_GUIDE}
-      eyebrow="Guide · Fix a Leak"
+      eyebrow="Guide · The Digital Arm"
       title="Quotes that went quiet: a follow-up checklist for small business owners"
       intro="Most quotes do not get a no. They get silence, and following up feels pushy, so they sit. Use this checklist to see whether quotes go out promptly and whether anyone follows up until there is an answer."
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "A Fix a Leak sprint can set up a short follow-up routine, in wording you approve first, that checks in politely until there is an answer, so the work you already quoted has a fair chance to close. It is one scoped fix with a finish line you can check; single-system sprints start at C$750.",
+        "The Digital Arm includes automatic follow-up on quotes that have gone quiet, inside guardrails you set: it drafts, you approve anything above your limits. The Digital Arm is C$2,000, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
       ]}
-      offerHref="/services/fix-a-leak"
-      offerLabel="See the Fix a Leak jobs"
-      contactHref="/contact?offer=fix-a-leak"
+      offerHref="/services/digital-arm"
+      offerLabel="See everything in The Digital Arm"
+      contactHref="/contact?offer=digital-arm"
     />
   );
 }

@@ -97,9 +97,8 @@ export default function TradePage({
         </div>
         <p className="font-semibold text-navy-deep leading-relaxed mt-8 max-w-3xl">{CASL_LINE}</p>
         <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
-          The assistant says up front that it is an assistant, never quotes a
-          price it was not given, and passes anything urgent straight to a
-          person.
+          It works inside guardrails you set. It drafts; you approve
+          anything above your limits.
         </p>
       </section>
 

@@ -17,12 +17,12 @@ const SERVICES = [
 
 const GUIDES = [
   { label: "All guides", href: "/guides" },
-  { label: "Missed-call checklist", href: "/guides/missed-call-checklist" },
+  { label: "The enquiry you answered too late", href: "/guides/missed-call-checklist" },
   { label: "Front office checklist", href: "/guides/front-office-checklist" },
   { label: "Quote follow-up checklist", href: "/guides/quote-follow-up-checklist" },
   { label: "Texting customers: CASL basics", href: "/guides/texting-customers-casl" },
   { label: "Asking for Google reviews", href: "/guides/asking-for-google-reviews" },
-  { label: "After-hours call coverage", href: "/guides/after-hours-call-coverage" },
+  { label: "Enquiries that arrive after hours", href: "/guides/after-hours-call-coverage" },
 ];
 
 const TRADES = [
@@ -44,9 +44,9 @@ export default function Footer() {
               AI Consulting for Small Businesses
             </p>
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
-              Missed calls, booking, follow-up and reviews for GTA trades and
-              appointment-based businesses, built with you and managed by
-              us, with published prices. Founded and run by Chris Briden.
+              Your own AI assistant, set up and trained for your business,
+              for GTA trades and appointment-based businesses, with fixed,
+              published prices. Founded and run by Chris Briden.
             </p>
             <p className="text-sm text-white/60 mt-4">
               Serving small businesses across the Greater Toronto Area, from a base in Vaughan, Ontario.

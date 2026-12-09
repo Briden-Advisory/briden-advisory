@@ -20,12 +20,12 @@ export type Guide = {
 
 export const MISSED_CALL_GUIDE: Guide = {
   href: "/guides/missed-call-checklist",
-  title: "Missed-call checklist for small business owners",
+  title: "The enquiry you answered too late",
   description:
-    "Where do the calls go? A short checklist for trades, home services and other appointment-based businesses to see where calls and follow-up are slipping.",
+    "A short checklist for trades, home services and other appointment-based businesses to see where written enquiries wait for an answer, and where quotes and follow-up slip.",
   // Added in d1771f7; wording last changed in 1ba1369.
   published: "2026-12-08T13:37:03-05:00",
-  updated: "2026-12-08T20:12:15-05:00",
+  updated: "2026-12-09",
 };
 
 export const FRONT_OFFICE_GUIDE: Guide = {
@@ -35,7 +35,7 @@ export const FRONT_OFFICE_GUIDE: Guide = {
     "Could a front office run while you work? A short checklist for owner-operators of appointment-based businesses: calls, bookings, enquiries, invoicing and ownership.",
   // Added in d1771f7; wording last changed in 0de091f.
   published: "2026-12-08T13:37:03-05:00",
-  updated: "2026-12-08T21:04:56-05:00",
+  updated: "2026-12-09",
 };
 
 export const QUOTE_FOLLOW_UP_GUIDE: Guide = {
@@ -45,7 +45,7 @@ export const QUOTE_FOLLOW_UP_GUIDE: Guide = {
     "Most quotes do not get a no. They get silence. A short checklist for small businesses to see whether quotes and follow-up are slipping.",
   // Added in 8bc59fc; wording last changed in 1ba1369.
   published: "2026-12-08T13:47:09-05:00",
-  updated: "2026-12-08T20:12:15-05:00",
+  updated: "2026-12-09",
 };
 
 export const CASL_GUIDE: Guide = {
@@ -55,7 +55,7 @@ export const CASL_GUIDE: Guide = {
     "A plain-language checklist for small businesses that text or email customers in Canada: consent, identification and unsubscribe, from official sources.",
   // Added in afc8d53; not changed since.
   published: "2026-12-08T21:12:18-05:00",
-  updated: "2026-12-08T21:12:18-05:00",
+  updated: "2026-12-09",
 };
 
 export const GOOGLE_REVIEWS_GUIDE: Guide = {
@@ -66,18 +66,18 @@ export const GOOGLE_REVIEWS_GUIDE: Guide = {
   // Written Dec 8, 2026. If this is first merged on a later day, set
   // both dates to the day it goes live.
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
 };
 
 export const AFTER_HOURS_GUIDE: Guide = {
   href: "/guides/after-hours-call-coverage",
-  title: "After-hours call coverage options for trades",
+  title: "Enquiries that arrive after hours",
   description:
-    "Who answers when you cannot? A checklist for trades comparing after-hours options: voicemail, call forwarding, on-call rotations, answering services and AI assistants.",
+    "Who replies when you cannot? A checklist for trades comparing ways to cover enquiries that arrive after hours: holding replies, on-call rotations, outside help and AI assistants.",
   // Written Dec 8, 2026. If this is first merged on a later day, set
   // both dates to the day it goes live.
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
 };
 
 export const GUIDES: Guide[] = [

@@ -14,7 +14,7 @@ const SECTIONS: ChecklistSection[] = [
     heading: "Calls",
     items: [
       "Are calls answered when you cannot get to them: after hours, overflow, and while you are on a job?",
-      "If an AI voice assistant answered, would it introduce itself honestly as an assistant, book real appointments, and pass emergencies straight to a human?",
+      "AI voice assistant (add-on): if one answered your calls, would it introduce itself honestly as an assistant, book real appointments, and pass emergencies straight to a human?",
     ],
   },
   {
@@ -56,11 +56,11 @@ export default function FrontOfficeChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "The Digital Arm is your CRM, booking, follow-up automations, and review engine, built with you and managed by us: C$1,500 to build, then C$650 a month. Month to month. Commit for 12 months and the monthly fee is C$585. You keep doing the work your customers pay for. Your digital arm handles the rest.",
-        "If calls are the box that hurts most, One Front Door is everything in The Digital Arm, plus an AI voice assistant that answers your phone around the clock.",
+        "The Digital Arm is C$2,000, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done. You keep doing the work your customers pay for. Your digital arm handles the rest.",
+        "The core builds cover your written front office: email, messages, quotes, bookings and follow-ups. If you want calls answered too, an AI voice assistant is available as an add-on. It is scoped to your call volume and how you want calls handled, and priced in writing before any work starts.",
       ]}
       offerHref="/services/digital-arm"
-      offerLabel="See how the Digital Arm works"
+      offerLabel="See everything in The Digital Arm"
       contactHref="/contact?offer=digital-arm"
     />
   );

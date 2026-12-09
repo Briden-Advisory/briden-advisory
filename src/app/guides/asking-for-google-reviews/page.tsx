@@ -63,11 +63,11 @@ export default function AskingForGoogleReviewsPage() {
       answersHeading="Why it matters, and where The Digital Arm fits"
       answers={[
         "If Google finds that a business has broken its fake engagement policy, it removes the reviews and may restrict the Business Profile: for a set period the profile may not be able to receive new reviews, its existing reviews may be unpublished, and it may show a warning that fake reviews were removed. (Google Business Profile Help)",
-        "The Digital Arm includes a review engine. It can send every customer the same polite ask with your review link after a finished job, in wording you approve first, with no rewards and no filtering.",
-        "The Digital Arm is your CRM, booking, follow-up automations, and review engine, built with you and managed by us: C$1,500 to build, then C$650 a month. Month to month. Commit for 12 months and the monthly fee is C$585.",
+        "The Digital Arm includes review requests sent after completed jobs. It can send every customer the same polite ask with your review link after a finished job, in wording you approve first, with no rewards and no filtering.",
+        "The Digital Arm is C$2,000, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
       ]}
       offerHref="/services/digital-arm"
-      offerLabel="See how the Digital Arm works"
+      offerLabel="See everything in The Digital Arm"
       contactHref="/contact?offer=digital-arm"
       sources={[
         {
