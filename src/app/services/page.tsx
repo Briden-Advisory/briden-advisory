@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TierPricing, { HowItWorksSteps, UpgradeAndCare } from "@/components/TierPricing";
+import TierPricing, { AddOns, HowItWorksSteps, UpgradeAndCare } from "@/components/TierPricing";
 import { OFFER, PRICING_NOTE } from "@/lib/tiers";
 import TierChooser from "@/components/TierChooser";
 import { AssessmentBanner, AssessmentBlock } from "@/components/AssessmentCta";
@@ -55,6 +55,11 @@ export default function ServicesPage() {
       {/* Upgrade path and care plan */}
       <section id="upgrades" className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 scroll-mt-20">
         <UpgradeAndCare />
+      </section>
+
+      {/* Add-ons: short list, priced in the proposal from the build rate */}
+      <section id="add-ons" className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 scroll-mt-20">
+        <AddOns className="max-w-3xl" />
       </section>
 
       {/* Closing free assessment banner, then the page's single
