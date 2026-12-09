@@ -51,9 +51,10 @@ const WHO_I_HELP = [
 // answers updated to the new offer and fixed prices.
 const FAQS = [
   ...OFFER_FAQS,
-  // TODO(Bertram copy): "Will my customers hate dealing with an AI?" returns
-  // here (its old answer was about after-hours phone calls), replacement copy
-  // pending Bertram draft + Chris approval. Nothing renders until then.
+  {
+    q: "Will my customers hate dealing with an AI?",
+    a: "Most customers never think about it, because what they experience is your business answering quickly, in your voice, with the right information. Your assistant is trained on how you write and what you would say. It works inside limits you set, and anything sensitive, unusual or above your approval limits waits for you personally. What customers actually hate is waiting two days for a reply, and that is the problem this fixes.",
+  },
   {
     q: "What will it cost?",
     a: "Prices are published and fixed: Fix a Leak is C$1,000, The Digital Arm is C$2,000 and One Front Door is C$3,300, in writing before work starts. The assessment is free. After your first month, the optional care plan is C$195 a month. You pay the AI provider directly for the platform itself, in your own account.",
