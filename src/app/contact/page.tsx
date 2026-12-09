@@ -92,7 +92,7 @@ export default function ContactPage() {
                 <Link href="/services/one-front-door" className="font-semibold text-navy-deep hover:underline">
                   One Front Door
                 </Link>
-                : a bigger project, scoped and managed end to end
+                : your whole front door, handled
               </li>
             </ul>
           </div>

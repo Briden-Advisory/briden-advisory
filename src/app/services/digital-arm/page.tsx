@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { TierPriceNote } from "@/components/TierPricing";
+import { DIGITAL_ARM_COPY } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -59,6 +61,7 @@ export default function DigitalArmPage() {
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">
             A front office that runs while you work.
           </p>
+          <TierPriceNote copy={DIGITAL_ARM_COPY} className="mt-8" />
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link
               href="/contact?offer=digital-arm"

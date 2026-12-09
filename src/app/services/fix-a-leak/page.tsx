@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { TierPriceNote } from "@/components/TierPricing";
+import { FIX_A_LEAK_COPY } from "@/lib/tiers";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -95,6 +97,7 @@ export default function FixALeakPage() {
             finish line you can check. These are the first jobs owners usually
             pick.
           </p>
+          <TierPriceNote copy={FIX_A_LEAK_COPY} className="mt-8" />
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link
               href="/contact?offer=fix-a-leak"

@@ -3,7 +3,7 @@
 export const HELP_OPTIONS = [
   "Fix a Leak: one scoped job",
   "The Digital Arm: a front office that runs while I work",
-  "One Front Door: a bigger project",
+  "One Front Door: your whole front door, handled",
   "Not sure yet",
 ];
 
