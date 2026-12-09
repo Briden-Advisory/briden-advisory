@@ -131,8 +131,9 @@ export const CASL_LINE =
 
 // Add-ons (services page). Short list, no fixed prices: every add-on is
 // scoped and priced in the client's proposal from the build rate.
-// PLACEHOLDER lines from Bertram's Dec 9 decisions; Bertram to finalize
-// the item wording before merge. Each item renders as `label`, a colon,
+// Lines from Bertram's Dec 9 decisions, cleared for merge Dec 9; the AI
+// voice assistant line is Bertram's wording, verbatim, and is scoped and
+// priced in the conversation. Each item renders as `label`, a colon,
 // then `detail` (no em dashes in site copy).
 export const BUILD_RATE = "C$100 an hour";
 
@@ -142,6 +143,11 @@ export const ADD_ONS = {
     { label: "Additional workflow build", detail: "priced in your proposal" },
     { label: "Connecting an additional system or tool", detail: "priced in your proposal" },
     { label: "Extra training session", detail: "priced in your proposal" },
+    {
+      label: "AI voice assistant (add-on)",
+      detail:
+        "a voice agent that answers your calls, takes the details and books the job into your calendar. Every voice build is different, so this one is scoped and priced with you in the conversation, in writing, before any work starts.",
+    },
   ],
   note: `Add-ons are scoped and priced in your proposal from our current build rate of ${BUILD_RATE}.`,
 };

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   keywords: [
     "AI for small business GTA",
     "AI assistant setup for small business",
-    "missed call text back Toronto",
+    "AI voice assistant Toronto",
     "small business automation Vaughan",
     "CRM and booking setup for trades",
     "Toronto small business growth",
