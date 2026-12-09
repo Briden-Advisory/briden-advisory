@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { EVENT_CONTACT_FORM_SUBMITTED, trackEvent } from "@/lib/analytics";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 import { GUIDES } from "@/lib/guides";
 import { DEFAULT_HELP_OPTION, HELP_OPTIONS, OFFER_OPTIONS, offerKeyForOption } from "@/lib/offers";
 
@@ -179,9 +181,10 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition disabled:opacity-60"
+        className={`${CTA_BUTTON_CLASS} px-6 py-3 disabled:opacity-60`}
       >
         {status === "sending" ? "Sending..." : "Book a conversation"}
+        <ArrowRight className="w-4 h-4 shrink-0 text-rust" />
       </button>
       <p className="text-xs text-ink-soft leading-relaxed">
         Your details go only to Chris Briden and are used only to reply to

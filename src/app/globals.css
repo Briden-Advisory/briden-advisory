@@ -15,8 +15,8 @@
   --color-navy: #2b5aa6;
   --color-navy-deep: #16294d;
   --color-navy-ink: #0d1b33;
-  /* Rust: reserved for the "Book your free assessment" buttons
-     (AssessmentLink, navbar, mobile book bar). Do not use it anywhere else. */
+  /* Rust: accent for the shared "Book a conversation" button style
+     (bottom bar, arrow, hover and focus ring). */
   --color-rust: #c0562b;
   --color-rust-deep: #a2441f;
 

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -42,11 +43,11 @@ export default function Navbar() {
             ))}
             <Link
               href="/contact"
-              data-cta="book-free-assessment"
-              className="ml-3 inline-flex items-center px-4 py-2 rounded-md bg-rust text-white text-sm font-semibold hover:bg-rust-deep transition"
+              data-cta="book-a-conversation"
+              className={`${CTA_BUTTON_CLASS} ml-3 px-4 py-2 text-sm`}
             >
-              <span className="lg:hidden">Free assessment</span>
-              <span className="hidden lg:inline">Book your free assessment</span>
+              Book a conversation
+              <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
             </Link>
           </nav>
 
@@ -77,10 +78,11 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            data-cta="book-free-assessment"
-            className="mt-2 flex items-center justify-center px-4 py-3 rounded-md bg-rust text-white text-sm font-semibold hover:bg-rust-deep transition"
+            data-cta="book-a-conversation"
+            className={`${CTA_BUTTON_CLASS} mt-2 w-full px-4 py-3 text-sm`}
           >
-            Book your free assessment
+            Book a conversation
+            <ArrowRight className="w-4 h-4 shrink-0 text-rust" />
           </Link>
         </nav>
       )}

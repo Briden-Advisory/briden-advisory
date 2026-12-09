@@ -6,7 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
-import { AssessmentBanner, AssessmentBlock, AssessmentLink, ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentBanner, AssessmentBlock } from "@/components/AssessmentCta";
 import { OFFER, OFFER_FAQS } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -115,7 +115,6 @@ export default function HomePage() {
               you set.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
-              <AssessmentLink className="px-6" />
               <Link
                 href="#pricing"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
@@ -288,10 +287,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Closing free assessment banner */}
+      {/* Closing free assessment banner, with the closing
+          "Book a conversation" button */}
       <AssessmentBanner conversation={false} padding="pt-16 sm:pt-20" />
 
-      {/* Page close: the page's single "Book a conversation" button */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
           Running a business in the GTA, and growth has stalled?
@@ -301,7 +300,6 @@ export default function HomePage() {
           enquiry gets a personal reply, and the first conversation is about
           your business, not a pitch.
         </p>
-        <ConversationButton className="mt-8" />
       </section>
 
       </main>

@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CASL_LINE } from "@/lib/tiers";
 import { ArrowRight } from "lucide-react";
-import { AssessmentLink, ConversationButton } from "@/components/AssessmentCta";
+import { ConversationButton } from "@/components/AssessmentCta";
 
 export type TradeProblem = { title: string; desc: string };
 export type TradeTier = { name: string; text: string; href: string };
@@ -44,7 +44,6 @@ export default function TradePage({
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">{intro}</p>
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <AssessmentLink href={contactHref} className="px-6" />
             <Link
               href="/services#pricing"
               className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
