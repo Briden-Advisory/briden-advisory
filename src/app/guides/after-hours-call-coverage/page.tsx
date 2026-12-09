@@ -41,6 +41,7 @@ const SECTIONS: ChecklistSection[] = [
     items: [
       "Does the person or service know your services, your service area, and your list of what counts as urgent?",
       "Can they book jobs into your calendar, or do they only take messages that wait until morning?",
+      "Are calls recorded? If so, callers must be told that the call is recorded and why, and recordings need appropriate safeguards and should be kept only as long as needed. (Office of the Privacy Commissioner of Canada)",
       "If you contract out any part of customer contact, have you confirmed the provider follows the same privacy rules? Businesses that contract out call centre and similar services must make sure those third parties follow the rules. (Office of the Privacy Commissioner of Canada)",
     ],
   },
@@ -66,8 +67,7 @@ export default function AfterHoursCallCoveragePage() {
       answersHeading="Which option fits"
       answers={[
         "There is no single right answer. The right mix depends on how many after-hours enquiries you get, how many of them are urgent, and whether you have a crew who can take turns on call.",
-        "The AI assistants we build cover the written front office: email, messages, quotes, bookings and follow-ups. They do not answer your phone yet.",
-        "If unanswered calls are your main leak, we will say so in the free assessment and point you at the right fix.",
+        "The core builds cover your written front office: email, messages, quotes, bookings and follow-ups. If you want calls answered too, an AI voice assistant is available as an add-on. It is scoped to your call volume and how you want calls handled, and priced in writing before any work starts.",
       ]}
       offerHref="/services"
       offerLabel="See the three tiers"
