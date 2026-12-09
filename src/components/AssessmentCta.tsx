@@ -37,16 +37,21 @@ const TONES: Record<Tone, string> = {
  */
 export function AssessmentLink({
   tier,
+  href,
   tone = "navy",
   className = "",
 }: {
   tier?: Tier;
+  // Optional destination override (for example a trade page's
+  // `/contact?offer=<tier>`), so the form still notes the tier without
+  // the tier name in the label. Defaults to the contact form.
+  href?: string;
   tone?: Tone;
   className?: string;
 }) {
   return (
     <Link
-      href={tier ? `/contact?offer=${tier.key}` : "/contact"}
+      href={href ?? (tier ? `/contact?offer=${tier.key}` : "/contact")}
       data-cta="book-free-assessment"
       className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-semibold transition ${TONES[tone]} ${className}`}
     >

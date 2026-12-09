@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CASL_LINE } from "@/lib/tiers";
 import { ArrowRight } from "lucide-react";
+import { AssessmentLink, ConversationButton } from "@/components/AssessmentCta";
 
 export type TradeProblem = { title: string; desc: string };
 export type TradeTier = { name: string; text: string; href: string };
@@ -43,13 +44,7 @@ export default function TradePage({
           </h1>
           <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-3xl">{intro}</p>
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <Link
-              href={contactHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
-            >
-              Book a conversation
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <AssessmentLink href={contactHref} className="px-6" />
             <Link
               href="/services#pricing"
               className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
@@ -102,7 +97,7 @@ export default function TradePage({
         </p>
       </section>
 
-      {/* Closing CTA */}
+      {/* Page close: the page's single "Book a conversation" button */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
         <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
@@ -112,13 +107,7 @@ export default function TradePage({
               and the first conversation is about your business, not a pitch.
             </p>
           </div>
-          <Link
-            href={contactHref}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
-          >
-            Book a conversation
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <ConversationButton href={contactHref} className="shrink-0" />
         </div>
       </section>
 
