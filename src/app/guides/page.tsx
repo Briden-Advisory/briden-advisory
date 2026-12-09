@@ -46,7 +46,6 @@ export default function GuidesPage() {
               <p className="text-ink-soft leading-relaxed mt-3 flex-1">{guide.description}</p>
               <Link
                 href={guide.href}
-                aria-label={`Open the ${guide.title.toLowerCase()}`}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-navy-deep mt-5 hover:underline"
               >
                 Open the checklist
