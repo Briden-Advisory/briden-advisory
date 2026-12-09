@@ -29,6 +29,9 @@ const PROOF_STATS = [
 ];
 
 const WHO_I_HELP = [
+  // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
+  // The "Sound familiar?" phone card below describes calls going to
+  // voicemail; the new offer does not answer the phone yet.
   {
     title: "The phone rings while you are on a job",
     desc: "You are under a sink, up a ladder or behind the wheel, and the call goes to voicemail. Most callers do not leave a message. They call the next company on the list. Evenings and weekends are the worst, because that is when homeowners finally have time to call.",
@@ -51,6 +54,9 @@ const WHO_I_HELP = [
 // answers updated to the new offer and fixed prices.
 const FAQS = [
   ...OFFER_FAQS,
+  // TODO(Bertram copy): "Will my customers hate dealing with an AI?" returns
+  // here (its old answer was about after-hours phone calls), replacement copy
+  // pending Bertram draft + Chris approval. Nothing renders until then.
   {
     q: "What will it cost?",
     a: "Prices are published and fixed: Fix a Leak is C$1,000, The Digital Arm is C$2,000 and One Front Door is C$3,300, in writing before work starts. The assessment is free. After your first month, the optional care plan is C$195 a month. You pay the AI provider directly for the platform itself, in your own account.",
@@ -101,6 +107,7 @@ export default function HomePage() {
                 className="rounded-full border border-line shadow-sm mx-auto object-cover"
               />
             </div>
+            {/* TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval. Hero paragraph: "the systems that answer calls". */}
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
               I work with trades, home services and other appointment-based
               businesses across the GTA, setting up the systems that answer
