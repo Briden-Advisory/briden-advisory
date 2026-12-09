@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
+import { AssessmentLink, ConversationButton } from "@/components/AssessmentCta";
 import { CHRIS_BRIDEN_ID, ORGANIZATION_ID } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
 
@@ -102,13 +103,7 @@ export default function AboutPage() {
                 the finance department.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-8"
-            >
-              Book a conversation
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <AssessmentLink className="px-6 mt-8" />
           </div>
         </div>
       </section>
@@ -199,7 +194,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Page close: the page's single "Book a conversation" button */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 text-center">
         <h2 className="font-display text-3xl font-bold text-navy-ink">
           Want this experience working on your business?
@@ -208,13 +203,7 @@ export default function AboutPage() {
           Every enquiry gets a personal reply, and the first conversation is
           about your business, not a pitch.
         </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-7"
-        >
-          Book a conversation
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <ConversationButton className="mt-7" />
       </section>
 
       </main>

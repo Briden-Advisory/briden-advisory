@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { init } from "@plausible-analytics/tracker";
 import {
+  EVENT_BOOK_ASSESSMENT_CLICK,
   EVENT_BOOK_CONVERSATION_CLICK,
   LIVE_HOSTNAMES,
   markAnalyticsReady,
@@ -20,16 +21,23 @@ let initialized = false;
 
 // A link counts as a Book a conversation click when it is marked with
 // data-cta="book-a-conversation", or when it points to /contact and its
-// text says "Book a conversation".
-function isBookConversationLink(anchor: HTMLAnchorElement): boolean {
-  if (anchor.dataset.cta === "book-a-conversation") return true;
+// text says "Book a conversation". Free assessment links work the same way
+// with data-cta="book-free-assessment" or the text "free assessment".
+type CtaKind = "conversation" | "assessment";
+
+function ctaKind(anchor: HTMLAnchorElement): CtaKind | null {
+  if (anchor.dataset.cta === "book-a-conversation") return "conversation";
+  if (anchor.dataset.cta === "book-free-assessment") return "assessment";
   try {
     const url = new URL(anchor.href, window.location.href);
-    if (url.origin !== window.location.origin || url.pathname !== "/contact") return false;
+    if (url.origin !== window.location.origin || url.pathname !== "/contact") return null;
   } catch {
-    return false;
+    return null;
   }
-  return (anchor.textContent || "").toLowerCase().includes("book a conversation");
+  const text = (anchor.textContent || "").toLowerCase();
+  if (text.includes("book a conversation")) return "conversation";
+  if (text.includes("free assessment")) return "assessment";
+  return null;
 }
 
 export default function PlausibleAnalytics() {
@@ -43,8 +51,12 @@ export default function PlausibleAnalytics() {
     function handleClick(event: MouseEvent) {
       const target = event.target as Element | null;
       const anchor = target?.closest?.("a");
-      if (!anchor || !isBookConversationLink(anchor)) return;
-      trackEvent(EVENT_BOOK_CONVERSATION_CLICK, { path: window.location.pathname });
+      const kind = anchor ? ctaKind(anchor) : null;
+      if (!kind) return;
+      trackEvent(
+        kind === "conversation" ? EVENT_BOOK_CONVERSATION_CLICK : EVENT_BOOK_ASSESSMENT_CLICK,
+        { path: window.location.pathname },
+      );
     }
 
     // Capture phase, so the click is recorded before client-side

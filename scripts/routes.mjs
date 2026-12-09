@@ -5,26 +5,27 @@
 const TIERS = "src/lib/tiers.ts";
 const TIER_CARDS = "src/components/TierPricing.tsx";
 const TIER_PAGE = "src/components/TierPage.tsx";
+const CTA = "src/components/AssessmentCta.tsx";
 const GUIDES = "src/lib/guides.ts";
 const GUIDE_PAGE = "src/components/GuideChecklist.tsx";
-const guide = (slug) => [`src/app/guides/${slug}/page.tsx`, GUIDES, GUIDE_PAGE];
+const guide = (slug) => [`src/app/guides/${slug}/page.tsx`, GUIDES, GUIDE_PAGE, CTA];
 
 export const ROUTES = {
-  "/": ["src/app/page.tsx", TIERS, TIER_CARDS],
-  "/services": ["src/app/services/page.tsx", TIERS, TIER_CARDS, "src/components/TierChooser.tsx"],
-  "/services/fix-a-leak": ["src/app/services/fix-a-leak/page.tsx", TIERS, TIER_CARDS, TIER_PAGE],
-  "/services/digital-arm": ["src/app/services/digital-arm/page.tsx", TIERS, TIER_CARDS, TIER_PAGE],
-  "/services/one-front-door": ["src/app/services/one-front-door/page.tsx", TIERS, TIER_CARDS, TIER_PAGE],
-  "/about": ["src/app/about/page.tsx"],
-  "/guides": ["src/app/guides/page.tsx", GUIDES],
+  "/": ["src/app/page.tsx", TIERS, TIER_CARDS, CTA],
+  "/services": ["src/app/services/page.tsx", TIERS, TIER_CARDS, "src/components/TierChooser.tsx", CTA],
+  "/services/fix-a-leak": ["src/app/services/fix-a-leak/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA],
+  "/services/digital-arm": ["src/app/services/digital-arm/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA],
+  "/services/one-front-door": ["src/app/services/one-front-door/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA],
+  "/about": ["src/app/about/page.tsx", CTA],
+  "/guides": ["src/app/guides/page.tsx", GUIDES, CTA],
   "/guides/missed-call-checklist": guide("missed-call-checklist"),
   "/guides/front-office-checklist": guide("front-office-checklist"),
   "/guides/quote-follow-up-checklist": guide("quote-follow-up-checklist"),
   "/guides/texting-customers-casl": guide("texting-customers-casl"),
   "/guides/asking-for-google-reviews": guide("asking-for-google-reviews"),
   "/guides/after-hours-call-coverage": guide("after-hours-call-coverage"),
-  "/trades/hvac": ["src/app/trades/hvac/page.tsx", "src/components/TradePage.tsx"],
-  "/trades/plumbing": ["src/app/trades/plumbing/page.tsx", "src/components/TradePage.tsx"],
+  "/trades/hvac": ["src/app/trades/hvac/page.tsx", "src/components/TradePage.tsx", CTA],
+  "/trades/plumbing": ["src/app/trades/plumbing/page.tsx", "src/components/TradePage.tsx", CTA],
   "/contact": ["src/app/contact/page.tsx", "src/components/ContactForm.tsx", "src/lib/offers.ts", TIERS],
   "/privacy": ["src/app/privacy/page.tsx"],
   "/terms": ["src/app/terms/page.tsx"],

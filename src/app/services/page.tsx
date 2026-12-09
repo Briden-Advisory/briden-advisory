@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing, { AddOns, HowItWorksSteps, UpgradeAndCare } from "@/components/TierPricing";
 import { OFFER, PRICING_NOTE } from "@/lib/tiers";
 import TierChooser from "@/components/TierChooser";
-import { ArrowRight } from "lucide-react";
+import { AssessmentBanner, AssessmentBlock } from "@/components/AssessmentCta";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Assistant Setup and Prices for GTA Small Businesses",
@@ -34,16 +33,7 @@ export default function ServicesPage() {
             {OFFER.rest}
           </p>
           <TierChooser className="mt-8" />
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-8">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
-            >
-              Book a conversation
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <p className="text-sm text-ink-soft">Not sure which fits? Describe the situation in a few lines.</p>
-          </div>
+          <AssessmentBlock className="mt-10" />
         </div>
       </section>
 
@@ -72,27 +62,9 @@ export default function ServicesPage() {
         <AddOns className="max-w-3xl" />
       </section>
 
-      {/* Closing CTA */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
-        <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div>
-            <h3 className="font-display text-2xl font-bold text-navy-ink">
-              Not sure which shape fits?
-            </h3>
-            <p className="text-ink-soft leading-relaxed mt-2 max-w-xl">
-              Describe the situation in a few lines. I will reply with an
-              honest read on whether I can help, and how.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
-          >
-            Book a conversation
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      {/* Closing free assessment banner, then the page's single
+          "Book a conversation" button */}
+      <AssessmentBanner title="Not sure which shape fits?" />
 
       </main>
       <Footer />

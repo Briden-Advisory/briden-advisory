@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
+import { ConversationButton } from "@/components/AssessmentCta";
 import { GUIDES, formatGuideDate, guideArticleJsonLd, type Guide } from "@/lib/guides";
 
 export type ChecklistSection = {
@@ -187,13 +188,8 @@ export default function GuideChecklist({
               a pitch.
             </p>
           </div>
-          <Link
-            href={contactHref}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
-          >
-            Book a conversation
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          {/* The page's single "Book a conversation" button */}
+          <ConversationButton href={contactHref} className="shrink-0" />
         </div>
       </section>
 

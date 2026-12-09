@@ -1,10 +1,11 @@
 // Shared layout for the three tier pages (/services/fix-a-leak,
 // /services/digital-arm, /services/one-front-door): hero with fixed price,
-// the full tier copy, upgrade path, care plan and a closing CTA.
+// the full tier copy, upgrade path, care plan, a closing free assessment
+// banner and the page's single "Book a conversation" button.
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { AssessmentBanner } from "@/components/AssessmentCta";
 import { TierBookLink, TierBullets, TierPriceNote, UpgradeAndCare } from "@/components/TierPricing";
 import { CASL_LINE, TIERS, type Tier } from "@/lib/tiers";
 
@@ -68,27 +69,9 @@ export default function TierPage({
         <UpgradeAndCare />
       </section>
 
-      {/* Closing CTA */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
-        <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy-ink">
-              Not sure {tier.name} is the right start?
-            </h2>
-            <p className="text-ink-soft leading-relaxed mt-2 max-w-xl">
-              The assessment is free. Describe the situation in a few lines,
-              and I will reply with an honest read on whether I can help, and how.
-            </p>
-            <Link
-              href="/services#pricing"
-              className="inline-flex items-center text-sm font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition mt-3"
-            >
-              Compare all three tiers
-            </Link>
-          </div>
-          <TierBookLink tier={tier} tone="dark" className="px-6 shrink-0" />
-        </div>
-      </section>
+      {/* Closing free assessment banner, then the page's single
+          "Book a conversation" button */}
+      <AssessmentBanner tier={tier} />
 
       </main>
       <Footer />

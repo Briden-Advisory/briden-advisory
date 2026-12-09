@@ -6,6 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
+import { AssessmentBanner, AssessmentBlock, AssessmentLink, ConversationButton } from "@/components/AssessmentCta";
 import { OFFER, OFFER_FAQS } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -114,13 +115,7 @@ export default function HomePage() {
               you set.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition"
-              >
-                Book a conversation
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <AssessmentLink className="px-6" />
               <Link
                 href="#pricing"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
@@ -129,7 +124,7 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="text-sm text-ink-soft mt-4">
-              The first conversation is free, and every enquiry gets a personal reply.
+              The assessment is free, and every enquiry gets a personal reply.
             </p>
           </div>
           <div className="hidden md:block text-center">
@@ -185,6 +180,13 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Free assessment */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <AssessmentBlock />
         </div>
       </section>
 
@@ -286,7 +288,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Closing free assessment banner */}
+      <AssessmentBanner conversation={false} padding="pt-16 sm:pt-20" />
+
+      {/* Page close: the page's single "Book a conversation" button */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
           Running a business in the GTA, and growth has stalled?
@@ -296,13 +301,7 @@ export default function HomePage() {
           enquiry gets a personal reply, and the first conversation is about
           your business, not a pitch.
         </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition mt-8"
-        >
-          Book a conversation
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <ConversationButton className="mt-8" />
       </section>
 
       </main>

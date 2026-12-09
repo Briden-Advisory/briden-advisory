@@ -49,7 +49,8 @@ export default function PrivacyPage() {
           <p className="mt-3">
             This site uses Plausible Analytics, a privacy-friendly service,
             to count visits and see which pages are read. It also counts
-            when a Book a conversation button is clicked and when the
+            when a Book a conversation or Book your free assessment
+            button is clicked and when the
             contact form is sent, without recording what you wrote or
             who you are. It does not use
             cookies, so there is no cookie banner. This site does not run
