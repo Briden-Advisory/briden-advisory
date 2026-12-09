@@ -6,7 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { CARE_PLAN, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
+import { ADD_ONS, CARE_PLAN, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
 
 type Level = 2 | 3;
 
@@ -173,6 +173,35 @@ export function UpgradeAndCare({ level = 2, className = "" }: { level?: Level; c
     <div className={`grid md:grid-cols-2 gap-6 ${className}`}>
       <UpgradePath level={level} />
       <CarePlan level={level} />
+    </div>
+  );
+}
+
+/** Short add-ons list (services page). No fixed prices: each add-on is priced in the proposal. */
+export function AddOns({ level = 2, className = "" }: { level?: Level; className?: string }) {
+  return (
+    <div className={`border border-line rounded-lg overflow-hidden ${className}`}>
+      <div className="bg-mist border-b border-line px-5 sm:px-6 py-4">
+        <Heading level={level} className="font-display text-xl sm:text-2xl font-bold text-navy-ink">
+          {ADD_ONS.heading}
+        </Heading>
+      </div>
+      <ul className="divide-y divide-line">
+        {ADD_ONS.items.map((item) => (
+          <li
+            key={item.label}
+            className="px-5 sm:px-6 py-4 sm:flex sm:items-baseline sm:justify-between sm:gap-8"
+          >
+            <span className="font-semibold text-navy-ink">{item.label}:</span>{" "}
+            <span className="block sm:inline text-ink-soft mt-1 sm:mt-0 sm:text-right sm:max-w-md">
+              {item.detail}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="border-t border-line px-5 sm:px-6 py-4 text-sm text-ink-soft leading-relaxed">
+        {ADD_ONS.note}
+      </p>
     </div>
   );
 }
