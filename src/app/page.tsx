@@ -29,12 +29,9 @@ const PROOF_STATS = [
 ];
 
 const WHO_I_HELP = [
-  // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
-  // The "Sound familiar?" phone card below describes calls going to
-  // voicemail; the new offer does not answer the phone yet.
   {
-    title: "The phone rings while you are on a job",
-    desc: "You are under a sink, up a ladder or behind the wheel, and the call goes to voicemail. Most callers do not leave a message. They call the next company on the list. Evenings and weekends are the worst, because that is when homeowners finally have time to call.",
+    title: "The enquiry that sat unanswered",
+    desc: "A customer emails or messages you for a quote while you are on a job. By the time you see it that evening, they have booked someone else. It was never your work that lost the job; it was the reply that came too late.",
   },
   {
     title: "Quotes go out. Then radio silence.",
@@ -54,9 +51,10 @@ const WHO_I_HELP = [
 // answers updated to the new offer and fixed prices.
 const FAQS = [
   ...OFFER_FAQS,
-  // TODO(Bertram copy): "Will my customers hate dealing with an AI?" returns
-  // here (its old answer was about after-hours phone calls), replacement copy
-  // pending Bertram draft + Chris approval. Nothing renders until then.
+  {
+    q: "Will my customers hate dealing with an AI?",
+    a: "Most customers never think about it, because what they experience is your business answering quickly, in your voice, with the right information. Your assistant is trained on how you write and what you would say. It works inside limits you set, and anything sensitive, unusual or above your approval limits waits for you personally. What customers actually hate is waiting two days for a reply, and that is the problem this fixes.",
+  },
   {
     q: "What will it cost?",
     a: "Prices are published and fixed: Fix a Leak is C$1,000, The Digital Arm is C$2,000 and One Front Door is C$3,300, in writing before work starts. The assessment is free. After your first month, the optional care plan is C$195 a month. You pay the AI provider directly for the platform itself, in your own account.",
@@ -107,12 +105,13 @@ export default function HomePage() {
                 className="rounded-full border border-line shadow-sm mx-auto object-cover"
               />
             </div>
-            {/* TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval. Hero paragraph: "the systems that answer calls". */}
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I work with trades, home services and other appointment-based
-              businesses across the GTA, setting up the systems that answer
-              calls, chase quotes and send invoices, so you are not doing it
-              on Sunday night.
+              Most small businesses do not lose work on the tools. They lose it
+              in the inbox: the enquiry answered two days late, the quote that
+              never went out, the follow-up nobody sent. Briden Advisory builds
+              you an AI assistant, on the platform that fits your business, that
+              handles that work in your accounts, in your voice, inside rules
+              you set.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
