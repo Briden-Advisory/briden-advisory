@@ -13,7 +13,7 @@ const CHOICES = [
   {
     name: "The Digital Arm",
     fit: "You want your CRM, booking, follow-up and reviews built with you and managed by us.",
-    price: "C$1,500, then C$650 a month",
+    price: "C$1,500, then C$650 a month, month to month; C$585 a month on a 12-month commitment",
     href: "#digital-arm",
   },
   {

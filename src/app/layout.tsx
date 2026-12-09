@@ -22,7 +22,11 @@ export const metadata: Metadata = {
     "Chris Briden",
   ],
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     title: "Briden Advisory | AI Consulting for Small Businesses",
@@ -98,7 +102,8 @@ const jsonLd = {
         "@type": "Offer",
         name: "The Digital Arm",
         url: "https://bridenadvisory.com/services/digital-arm",
-        description: "C$1,500 to build, then C$650 a month.",
+        description:
+          "C$1,500 to build, then C$650 a month, month to month; C$585 a month with a 12-month commitment.",
         priceSpecification: [
           { "@type": "PriceSpecification", price: 1500, priceCurrency: "CAD" },
           { "@type": "UnitPriceSpecification", price: 650, priceCurrency: "CAD", unitText: "MONTH" },

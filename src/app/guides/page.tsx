@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { GUIDES } from "@/lib/guides";
+import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Guides: free checklists for trades",
+  description:
+    "Free checklists for trades, home services and other appointment-based businesses: missed calls, the front office, and quote follow-up.",
+  path: "/guides",
+});
+
+export default function GuidesPage() {
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      <Navbar />
+
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
+            Guides
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy-ink mt-4 max-w-3xl">
+            Free checklists
+          </h1>
+          <p className="text-lg text-ink-soft leading-relaxed mt-6 max-w-2xl">
+            For trades, home services and other appointment-based businesses.
+            Tick the boxes as you go; nothing is saved or sent.
+          </p>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <ul className="grid md:grid-cols-3 gap-6">
+          {GUIDES.map((guide) => (
+            <li key={guide.href} className="border border-line rounded-lg p-6 flex flex-col">
+              <h2 className="font-display text-xl font-bold text-navy-ink">
+                <Link href={guide.href} className="hover:underline">
+                  {guide.title}
+                </Link>
+              </h2>
+              <p className="text-ink-soft leading-relaxed mt-3 flex-1">{guide.description}</p>
+              <Link
+                href={guide.href}
+                aria-label={`Open the ${guide.title.toLowerCase()}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-navy-deep mt-5 hover:underline"
+              >
+                Open the checklist
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+        <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <h2 className="font-display text-2xl font-bold text-navy-ink">
+              Rather talk it through?
+            </h2>
+            <p className="text-ink-soft leading-relaxed mt-2 max-w-xl">
+              Tell me what is not working. Every enquiry gets a personal reply.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-navy-deep text-white font-semibold hover:bg-navy transition shrink-0"
+          >
+            Book a conversation
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

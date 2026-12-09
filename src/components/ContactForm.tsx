@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { EVENT_CONTACT_FORM_SUBMITTED, trackEvent } from "@/lib/analytics";
+import Link from "next/link";
+import { GUIDES } from "@/lib/guides";
 import { DEFAULT_HELP_OPTION, HELP_OPTIONS, OFFER_OPTIONS, offerKeyForOption } from "@/lib/offers";
 
 const inputClass =
@@ -71,6 +73,21 @@ export default function ContactForm() {
           Thanks for getting in touch. I read every enquiry personally and
           will reply to the email address you provided.
         </p>
+        <p className="text-ink-soft leading-relaxed mt-5">
+          While you wait, one of these free checklists may help:
+        </p>
+        <ul className="mt-3 space-y-2">
+          {GUIDES.map((guide) => (
+            <li key={guide.href}>
+              <Link
+                href={guide.href}
+                className="font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition"
+              >
+                {guide.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <button
           onClick={() => setStatus("idle")}
           className="mt-5 text-sm font-semibold text-navy border-b border-navy/40 pb-0.5 hover:border-navy transition"

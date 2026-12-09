@@ -18,6 +18,15 @@ export const DIGITAL_ARM_COPY: TierCopy = {
   rest: "Your CRM, booking, follow-up automations, and review engine, built with you and managed by us; a C$50 monthly usage credit is included and overages are billed at cost.",
 };
 
+// Digital Arm contract term, approved Dec 8, 2026. Shown as its own line
+// beside the approved Digital Arm paragraph; the paragraph is unchanged.
+export const DIGITAL_ARM_TERM = "Month to month. Commit for 12 months and the monthly fee is C$585.";
+
+// CASL line for The Digital Arm and One Front Door pages, approved
+// Dec 8, 2026. A separate line, not part of the approved tier paragraphs.
+export const CASL_LINE =
+  "Built for Canadian rules: consent records, sender identification and unsubscribe handling are set up as part of the build, in line with CASL.";
+
 export const ONE_FRONT_DOOR = {
   heading: "One Front Door",
   intro:

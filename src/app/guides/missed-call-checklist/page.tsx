@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { MISSED_CALL_GUIDE } from "@/lib/guides";
 import GuideChecklist, { type ChecklistSection } from "@/components/GuideChecklist";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Missed-call checklist for small business owners",
-  description:
-    "Where do the calls go? A short checklist for trades, home services and other appointment-based businesses to see where calls and follow-up are slipping.",
-  path: "/guides/missed-call-checklist",
+  title: MISSED_CALL_GUIDE.title,
+  description: MISSED_CALL_GUIDE.description,
+  path: MISSED_CALL_GUIDE.href,
 });
 
 const SECTIONS: ChecklistSection[] = [

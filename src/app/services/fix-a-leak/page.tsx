@@ -65,6 +65,14 @@ const FIXES = [
   },
 ];
 
+// Layout of the diagnostic's written fix list. A sample only: the
+// bracketed lines are placeholders, not findings from a real business.
+const SAMPLE_FIX_LIST = [
+  { area: "Phones", found: "[What we found when we audited your phones]", fix: "[The fix, in writing]" },
+  { area: "Inbox", found: "[What we found when we audited your inbox]", fix: "[The fix, in writing]" },
+  { area: "Follow-up", found: "[What we found when we audited your follow-up]", fix: "[The fix, in writing]" },
+];
+
 export default function FixALeakPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -145,6 +153,43 @@ export default function FixALeakPage() {
           </Link>{" "}
           and pick the box that hurts most.
         </p>
+      </section>
+
+      {/* Sample of the diagnostic deliverable */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+          Sample
+        </p>
+        <h2 className="font-display text-3xl font-bold text-navy-ink mt-3">
+          What the C$500 diagnostic hands you
+        </h2>
+        <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
+          We audit your phones, inbox, and follow-up, and hand you a written
+          fix list. This sample shows the layout only; it is not a real
+          business, and your fix list is written for your business.
+        </p>
+        <div className="border border-dashed border-navy/40 rounded-lg mt-8 overflow-hidden">
+          <p className="bg-mist px-6 py-3 text-sm font-semibold text-navy-deep border-b border-line">
+            Sample fix list (layout only)
+          </p>
+          <ol className="divide-y divide-line">
+            {SAMPLE_FIX_LIST.map((row, index) => (
+              <li key={row.area} className="px-6 py-5 grid sm:grid-cols-[10rem_1fr] gap-2 sm:gap-6">
+                <p className="font-semibold text-navy-ink">
+                  {index + 1}. {row.area}
+                </p>
+                <div className="text-ink-soft leading-relaxed">
+                  <p>
+                    <span className="font-semibold text-navy-deep">Found:</span> {row.found}
+                  </p>
+                  <p className="mt-1">
+                    <span className="font-semibold text-navy-deep">Fix:</span> {row.fix}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* Closing CTA */}
