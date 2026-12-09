@@ -20,7 +20,7 @@ function getResend(): Resend {
 // project settings (Production and Preview) to the Workspace inbox that
 // receives Book a conversation enquiries. This address is never published
 // on the site.
-const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "cbriden@gmail.com";
+const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL?.trim();
 const FROM_EMAIL = "Briden Advisory <noreply@bridenadvisory.com>";
 
 // Subject line, for example "Book a conversation: Fix a Leak from Jane Smith
@@ -57,6 +57,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: "Please include your name and a valid email address." },
         { status: 400 }
+      );
+    }
+
+    if (!CONTACT_TO_EMAIL) {
+      console.error("Contact email not sent: CONTACT_TO_EMAIL is not configured");
+      return NextResponse.json(
+        { error: "Something went wrong sending your message." },
+        { status: 500 }
       );
     }
 

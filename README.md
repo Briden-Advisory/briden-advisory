@@ -33,7 +33,7 @@ Set these in `.env.local` for local use, or in the Vercel project settings for p
 | Variable | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | Required to send contact-form email through Resend. |
-| `CONTACT_TO_EMAIL` | Optional. Overrides the address that receives enquiries. |
+| `CONTACT_TO_EMAIL` | Required. The address that receives enquiries. If it is missing, the contact form returns an error and nothing is sent. |
 
 ## Deployment
 
