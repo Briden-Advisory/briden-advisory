@@ -1,11 +1,12 @@
 // Tier layout used wherever the three tiers appear together (home page
 // "Ways to get started" and the services page): three tier cards with
-// name, price, descriptor, bullets and a Book a conversation link naming
-// the tier. The upgrade path, care plan, how-it-works and price panel
+// name, price, descriptor, bullets and a "Book your free assessment: start
+// with <tier>" link. The upgrade path, care plan, how-it-works and price panel
 // pieces are also exported for the services and tier pages.
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { AssessmentLink } from "@/components/AssessmentCta";
 import { CARE_PLAN, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
 
 type Level = 2 | 3;
@@ -26,7 +27,11 @@ function Heading({
   );
 }
 
-/** "Book a conversation about <tier>" link; counted by the analytics click listener. */
+/**
+ * "Book your free assessment: start with <tier>" link (white on the dark
+ * tier cards, navy on light backgrounds); counted by the analytics click
+ * listener as a free assessment click.
+ */
 export function TierBookLink({
   tier,
   tone = "light",
@@ -36,20 +41,7 @@ export function TierBookLink({
   tone?: "light" | "dark";
   className?: string;
 }) {
-  const colours =
-    tone === "light"
-      ? "bg-white text-navy-deep hover:bg-mist"
-      : "bg-navy-deep text-white hover:bg-navy";
-  return (
-    <Link
-      href={`/contact?offer=${tier.key}`}
-      data-cta="book-a-conversation"
-      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-semibold transition ${colours} ${className}`}
-    >
-      Book a conversation about {tier.name}
-      <ArrowRight className="w-4 h-4 shrink-0" />
-    </Link>
-  );
+  return <AssessmentLink tier={tier} tone={tone === "light" ? "white" : "navy"} className={className} />;
 }
 
 /** Bullet list for a tier, with its "Everything in ..., plus:" label. */
