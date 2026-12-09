@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
+import { GUIDES, formatGuideDate, guideArticleJsonLd, type Guide } from "@/lib/guides";
 
 export type ChecklistSection = {
   heading: string;
@@ -9,6 +10,8 @@ export type ChecklistSection = {
 };
 
 type GuideChecklistProps = {
+  // The guide's entry in src/lib/guides.ts: its URL and real dates.
+  guide: Guide;
   eyebrow: string;
   title: string;
   intro: string;
@@ -32,6 +35,7 @@ function slug(text: string) {
 // A printable, tick-as-you-go checklist page. The boxes are plain
 // checkboxes for the reader's own use; nothing is saved or sent.
 export default function GuideChecklist({
+  guide,
   eyebrow,
   title,
   intro,
@@ -43,8 +47,16 @@ export default function GuideChecklist({
   contactHref,
   sources,
 }: GuideChecklistProps) {
+  const published = formatGuideDate(guide.published);
+  const updated = formatGuideDate(guide.updated);
+  const otherGuides = GUIDES.filter((item) => item.href !== guide.href);
+
   return (
     <div className="min-h-screen bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideArticleJsonLd(guide, title)) }}
+      />
       <Navbar />
 
       <section className="border-b border-line">
@@ -55,6 +67,23 @@ export default function GuideChecklist({
           <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy-ink mt-4">
             {title}
           </h1>
+          <p className="text-sm text-ink-soft mt-5">
+            By{" "}
+            <Link
+              href="/about"
+              className="font-semibold text-navy-deep underline underline-offset-4 decoration-navy/40 hover:decoration-navy"
+            >
+              Chris Briden
+            </Link>
+            {" · "}
+            Published <time dateTime={guide.published}>{published}</time>
+            {updated !== published && (
+              <>
+                {" · "}
+                Updated <time dateTime={guide.updated}>{updated}</time>
+              </>
+            )}
+          </p>
           <p className="text-lg text-ink-soft leading-relaxed mt-6">{intro}</p>
         </div>
       </section>
@@ -120,6 +149,31 @@ export default function GuideChecklist({
             </ul>
           </div>
         )}
+
+        <div className="border-t border-line pt-10">
+          <h2 className="font-display text-2xl font-bold text-navy-ink">More free checklists</h2>
+          <ul className="mt-4 space-y-2 leading-relaxed">
+            {otherGuides.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition"
+                >
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/guides"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-deep hover:underline mt-2"
+              >
+                All guides
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">

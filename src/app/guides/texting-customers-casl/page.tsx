@@ -48,6 +48,7 @@ const SECTIONS: ChecklistSection[] = [
 export default function TextingCustomersCaslPage() {
   return (
     <GuideChecklist
+      guide={CASL_GUIDE}
       eyebrow="Guide · The Digital Arm"
       title="Texting customers in Canada: a CASL checklist for small businesses"
       intro="Canada's Anti-Spam Legislation (CASL) covers commercial texts as well as email. If you send a promotion, a seasonal offer or a “we miss you” message by text or email, three rules apply. This checklist walks through them in plain language. It is general information, not legal advice; for your own situation, read the official guidance linked below or ask a lawyer."

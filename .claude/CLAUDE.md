@@ -27,4 +27,7 @@ Marketing website for Briden Advisory (https://bridenadvisory.com), an AI consul
 - Work on a branch and open a pull request; do not push straight to `main`, because it deploys the live site.
 - Run `npm run build` before opening a pull request.
 - Sitemap dates come from `src/lib/page-dates.json`. After committing page changes, run `node scripts/page-dates.mjs` and commit the updated file (Vercel builds have no git history).
+- New pages go in `scripts/routes.mjs` (the files that make up each route) and in `src/app/sitemap.ts`.
+- Guides: add each to `src/lib/guides.ts` with real `published` and `updated` dates (not build dates); change `updated` only when the guide's wording changes. Guide pages show the byline and Article schema from those dates.
+- IndexNow: `scripts/indexnow.mjs <from> <to>` submits only the changed, live URLs. The post-deploy workflow is in `docs/indexnow-workflow.yml` until it is copied to `.github/workflows/`.
 - Put unpublished copy for review in a `drafts/` folder (Next.js does not serve it) and do not link it until approved.

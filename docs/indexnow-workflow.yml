@@ -1,0 +1,48 @@
+# GitHub Actions workflow: ping IndexNow after each successful production
+# deploy, with only the pages that changed since the previous production
+# deploy. To turn it on, copy this file to .github/workflows/indexnow.yml
+# (pushing workflow files needs a GitHub token with the `workflow` scope).
+#
+# Vercel's GitHub integration already posts a deployment status to this
+# repository for every deploy; this runs on the "success" status of the
+# Production environment only. GitHub Actions is free for public repos,
+# and IndexNow is free; no secrets are needed.
+name: IndexNow ping
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Find the previous successful production deploy
+        id: prev
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_ID: ${{ github.event.deployment.id }}
+          CURRENT_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          prev=""
+          for row in $(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=Production&per_page=20" --jq '.[] | "\(.id),\(.sha)"'); do
+            id="${row%%,*}"; sha="${row##*,}"
+            [ "$id" = "$CURRENT_ID" ] && continue
+            [ "$sha" = "$CURRENT_SHA" ] && continue
+            state=$(gh api "repos/${GITHUB_REPOSITORY}/deployments/${id}/statuses?per_page=1" --jq '.[0].state')
+            if [ "$state" = "success" ]; then prev="$sha"; break; fi
+          done
+          if [ -z "$prev" ]; then prev=$(git rev-parse "${CURRENT_SHA}^1"); fi
+          echo "sha=$prev" >> "$GITHUB_OUTPUT"
+      - name: Submit changed URLs
+        run: node scripts/indexnow.mjs "${{ steps.prev.outputs.sha }}" "${{ github.event.deployment.sha }}"

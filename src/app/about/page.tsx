@@ -5,6 +5,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
+import { CHRIS_BRIDEN_ID, ORGANIZATION_ID } from "@/lib/guides";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -32,9 +34,29 @@ const PRINCIPLES = [
   },
 ];
 
+// Person structured data for Chris Briden, using only facts stated on
+// this page. The @id matches the founder in the site-wide JSON-LD and the
+// author on each guide.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": CHRIS_BRIDEN_ID,
+  name: "Chris Briden",
+  url: `${SITE_URL}/about`,
+  image: `${SITE_URL}/chris-briden.jpg`,
+  jobTitle: "Business Consultant",
+  worksFor: { "@type": "ProfessionalService", "@id": ORGANIZATION_ID, name: "Briden Advisory" },
+  sameAs: ["https://www.linkedin.com/in/chrisbriden/"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Wilfrid Laurier University" },
+};
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <Navbar />
 
       <section className="border-b border-line">

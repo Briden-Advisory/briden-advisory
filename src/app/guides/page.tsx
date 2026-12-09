@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = pageMetadata({
   title: "Guides: free checklists for trades",
   description:
-    "Free checklists for trades, home services and other appointment-based businesses: missed calls, the front office, quote follow-up and CASL basics.",
+    "Free checklists for trades, home services and other appointment-based businesses: missed calls, the front office, quote follow-up, CASL basics, Google reviews and after-hours calls.",
   path: "/guides",
 });
 

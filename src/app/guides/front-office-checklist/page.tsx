@@ -49,6 +49,7 @@ const SECTIONS: ChecklistSection[] = [
 export default function FrontOfficeChecklistPage() {
   return (
     <GuideChecklist
+      guide={FRONT_OFFICE_GUIDE}
       eyebrow="Guide · The Digital Arm"
       title="Could a front office run while you work? A checklist for owner-operators"
       intro="If you run an appointment-based business on your own or with a small crew, your day is the work itself: on site, on the tools, with customers. Admin left for later tends to pile up for evenings and weekends. Use this checklist to see what a front office could take off your plate."
