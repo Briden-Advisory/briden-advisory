@@ -59,19 +59,19 @@ export default function AfterHoursCallCoveragePage() {
   return (
     <GuideChecklist
       guide={AFTER_HOURS_GUIDE}
-      eyebrow="Guide · One Front Door"
+      eyebrow="Guide · Call coverage"
       title="Who answers after hours? Call coverage options for trades"
       intro="Calls do not stop at the end of the workday, and for a trade, an evening call can be a burst pipe or a furnace that quit. There are a few common ways to cover the phone after hours; each one trades off cost, effort and how the caller is treated. This checklist walks through the options and the questions to ask of each, with official sources linked below where rules apply. It is general information, not legal or employment advice."
       sections={SECTIONS}
-      answersHeading="Which option fits, and where One Front Door fits"
+      answersHeading="Which option fits"
       answers={[
         "There is no single right answer. The right mix depends on how many after-hours calls you get, how many of them are urgent, and whether you have a crew who can take turns on call.",
-        "If you want every call answered, One Front Door includes an AI voice assistant that answers calls 24/7, qualifies the caller, books the job into your calendar, and transfers urgent calls to you, plus missed-call text-back and after-hours coverage. One Front Door is C$3,500 to build, then C$1,200 a month.",
-        "Not sure which option comes first? Start with the C$500 diagnostic and a written fix list.",
+        "The AI assistants we build cover the written front office: email, messages, quotes, bookings and follow-ups. They do not answer your phone yet.",
+        "If unanswered calls are your main leak, we will say so in the free assessment and point you at the right fix.",
       ]}
-      offerHref="/services/one-front-door"
-      offerLabel="See how One Front Door works"
-      contactHref="/contact?offer=one-front-door"
+      offerHref="/services"
+      offerLabel="See the three tiers"
+      contactHref="/contact"
       sources={[
         {
           label: "Enbridge Gas, Safety (smell gas or hear a carbon monoxide alarm)",

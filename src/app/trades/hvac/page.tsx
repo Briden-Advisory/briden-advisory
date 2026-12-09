@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import TradePage from "@/components/TradePage";
+import { TIERS } from "@/lib/tiers";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Front Office for GTA HVAC Companies",
   description:
-    "For HVAC contractors across the GTA: missed calls answered, quotes followed up and maintenance reminders sent, with published prices from C$500.",
+    "For HVAC contractors across the GTA: your own AI assistant for the inbox, quotes, bookings and follow-ups, set up in your accounts. Fixed prices from C$1,000.",
   path: "/trades/hvac",
 });
 
@@ -34,23 +35,11 @@ export default function HvacPage() {
           desc: "The tech finishes the job, drives to the next one, and the review request never happens.",
         },
       ]}
-      tiers={[
-        {
-          name: "Fix a Leak",
-          text: "Start with a C$500 diagnostic. We audit your phones, inbox, and follow-up, and hand you a written fix list.",
-          href: "/services/fix-a-leak",
-        },
-        {
-          name: "The Digital Arm",
-          text: "Your CRM, booking, follow-up automations, and review engine, built with you and managed by us. C$1,500 to build, then C$650 a month. Month to month. Commit for 12 months and the monthly fee is C$585.",
-          href: "/services/digital-arm",
-        },
-        {
-          name: "One Front Door",
-          text: "Everything in The Digital Arm, plus an AI voice assistant that answers your phone around the clock and transfers urgent calls to you. C$3,500 to build, then C$1,200 a month.",
-          href: "/services/one-front-door",
-        },
-      ]}
+      tiers={TIERS.map((tier) => ({
+        name: tier.name,
+        text: `${tier.price}, fixed. ${tier.descriptor}`,
+        href: tier.href,
+      }))}
       contactHref="/contact?offer=one-front-door"
     />
   );

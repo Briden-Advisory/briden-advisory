@@ -65,11 +65,11 @@ export default function MissedCallChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "Pick the one box that hurts most. A Fix a Leak sprint is one scoped fix for that problem, with a finish line you can check; single-system sprints start at C$750. Not sure which box comes first? Start with the C$500 diagnostic and a written fix list.",
-        "If you want every call answered, One Front Door includes an AI voice assistant that answers calls 24/7, plus missed-call text-back and after-hours coverage.",
+        "Pick the one box that hurts most. If it is the inbox, the calendar or everyday enquiries, Fix a Leak is C$1,000, fixed: your inbox and calendar, handled.",
+        "The assistant does not answer your phone yet. If unanswered calls are your main leak, we will say so in the free assessment and point you at the right fix.",
       ]}
       offerHref="/services/fix-a-leak"
-      offerLabel="See the Fix a Leak jobs"
+      offerLabel="See everything in Fix a Leak"
       contactHref="/contact?offer=fix-a-leak"
     />
   );
