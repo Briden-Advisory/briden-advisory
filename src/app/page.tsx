@@ -125,12 +125,10 @@ export default function HomePage() {
               />
             </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I am Chris Briden, based in Vaughan, with twenty years in
-              enterprise sales and operations at companies like BlackBerry,
-              Red Hat, Docker, Datadog and CloudBees. I work with trades, home
-              services and other appointment-based businesses across the GTA,
-              setting up the systems that answer calls, chase quotes and send
-              invoices, so you are not doing it on Sunday night.
+              I work with trades, home services and other appointment-based
+              businesses across the GTA, setting up the systems that answer
+              calls, chase quotes and send invoices, so you are not doing it
+              on Sunday night.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
@@ -256,7 +254,9 @@ export default function HomePage() {
             Corporate experience, earned the hard way
           </h2>
           <p className="text-white/70 leading-relaxed mt-4 max-w-3xl">
-            The advice is practical because it was earned in rooms where the
+            I am Chris Briden, based in Vaughan, with twenty years in
+            enterprise sales and operations at companies like BlackBerry, Red
+            Hat, Docker, Datadog and CloudBees. The advice is practical because it was earned in rooms where the
             numbers were large and the scrutiny was real. Here is the short
             version of the track record behind it.
           </p>

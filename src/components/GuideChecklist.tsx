@@ -18,6 +18,8 @@ type GuideChecklistProps = {
   offerHref: string;
   offerLabel: string;
   contactHref: string;
+  // Optional official sources listed after the answers.
+  sources?: { label: string; href: string }[];
 };
 
 function slug(text: string) {
@@ -39,6 +41,7 @@ export default function GuideChecklist({
   offerHref,
   offerLabel,
   contactHref,
+  sources,
 }: GuideChecklistProps) {
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -97,6 +100,26 @@ export default function GuideChecklist({
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        {sources && sources.length > 0 && (
+          <div className="border-t border-line pt-10">
+            <h2 className="font-display text-2xl font-bold text-navy-ink">Official sources</h2>
+            <ul className="mt-4 space-y-2 text-ink-soft leading-relaxed list-disc pl-5">
+              {sources.map((source) => (
+                <li key={source.href}>
+                  <a
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-navy-deep underline underline-offset-4 decoration-navy/40 hover:decoration-navy"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">

@@ -27,4 +27,4 @@ Marketing website for Briden Advisory (https://bridenadvisory.com), an AI consul
 - Work on a branch and open a pull request; do not push straight to `main`, because it deploys the live site.
 - Run `npm run build` before opening a pull request.
 - Sitemap dates come from `src/lib/page-dates.json`. After committing page changes, run `node scripts/page-dates.mjs` and commit the updated file (Vercel builds have no git history).
-- `drafts/` holds unpublished copy for Chris's approval; Next.js does not serve it. Do not link it until the text is approved.
+- Put unpublished copy for review in a `drafts/` folder (Next.js does not serve it) and do not link it until approved.

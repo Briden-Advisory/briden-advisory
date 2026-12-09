@@ -65,13 +65,9 @@ const FIXES = [
   },
 ];
 
-// Layout of the diagnostic's written fix list. A sample only: the
-// bracketed lines are placeholders, not findings from a real business.
-const SAMPLE_FIX_LIST = [
-  { area: "Phones", found: "[What we found when we audited your phones]", fix: "[The fix, in writing]" },
-  { area: "Inbox", found: "[What we found when we audited your inbox]", fix: "[The fix, in writing]" },
-  { area: "Follow-up", found: "[What we found when we audited your follow-up]", fix: "[The fix, in writing]" },
-];
+// Layout of the diagnostic's written fix list. A sample only, not
+// findings from a real business.
+const SAMPLE_FIX_LIST = ["Phones", "Inbox", "Follow-up"];
 
 export default function FixALeakPage() {
   return (
@@ -173,19 +169,12 @@ export default function FixALeakPage() {
             Sample fix list (layout only)
           </p>
           <ol className="divide-y divide-line">
-            {SAMPLE_FIX_LIST.map((row, index) => (
-              <li key={row.area} className="px-6 py-5 grid sm:grid-cols-[10rem_1fr] gap-2 sm:gap-6">
-                <p className="font-semibold text-navy-ink">
-                  {index + 1}. {row.area}
-                </p>
-                <div className="text-ink-soft leading-relaxed">
-                  <p>
-                    <span className="font-semibold text-navy-deep">Found:</span> {row.found}
-                  </p>
-                  <p className="mt-1">
-                    <span className="font-semibold text-navy-deep">Fix:</span> {row.fix}
-                  </p>
-                </div>
+            {SAMPLE_FIX_LIST.map((area, index) => (
+              <li key={area} className="px-6 py-5 text-ink-soft leading-relaxed">
+                <span className="font-semibold text-navy-ink">
+                  {index + 1}. {area}.
+                </span>{" "}
+                What we found, and the fix, in writing.
               </li>
             ))}
           </ol>

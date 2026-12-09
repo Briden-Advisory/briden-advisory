@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = pageMetadata({
   title: "Guides: free checklists for trades",
   description:
-    "Free checklists for trades, home services and other appointment-based businesses: missed calls, the front office, and quote follow-up.",
+    "Free checklists for trades, home services and other appointment-based businesses: missed calls, the front office, quote follow-up and CASL basics.",
   path: "/guides",
 });
 
@@ -34,7 +34,7 @@ export default function GuidesPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <ul className="grid md:grid-cols-3 gap-6">
+        <ul className="grid md:grid-cols-2 gap-6">
           {GUIDES.map((guide) => (
             <li key={guide.href} className="border border-line rounded-lg p-6 flex flex-col">
               <h2 className="font-display text-xl font-bold text-navy-ink">
