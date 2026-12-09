@@ -12,23 +12,19 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PlumbingPage() {
   return (
-    // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
-    // Trade-page intro: the title ("Your phones, ...") and the intro
-    // paragraph ("the systems that answer those calls") are about answering
-    // the phone. The "Urgent calls during a job." and "After-hours calls." problem cards below are about calls too.
     <TradePage
       eyebrow="Trades · Plumbing"
-      title="Your phones, quotes and follow-up, handled, for plumbers in the GTA."
-      intro="You are under a sink or in a crawl space when the phone rings, and the call goes to voicemail. A homeowner with water on the floor will not wait for a callback; they call the next plumber on the list. I am Chris Briden, based in Vaughan, and I set up the systems that answer those calls, chase the quotes and send the invoices, so you are not doing it on Sunday night."
+      title="Your inbox, quotes and follow-up, handled, for plumbers in the GTA."
+      intro="In the trades, the job often goes to whoever answers first, and these days that answer is usually a message, not a phone call. The enquiry that gets a fast, professional reply wins the site visit; the one that waits until the end of the day usually does not get one."
       problemsHeading="Where plumbing work slips"
       problems={[
         {
-          title: "Urgent calls during a job.",
-          desc: "Leaks and backups do not wait for a good moment, and you cannot answer with your hands full.",
+          title: "Urgent enquiries during a job.",
+          desc: "Leaks and backups do not wait for a good moment, and you cannot reply with your hands full.",
         },
         {
-          title: "After-hours calls.",
-          desc: "Evenings and weekends are when homeowners notice the problem and finally have time to call.",
+          title: "After-hours enquiries.",
+          desc: "Evenings and weekends are when homeowners notice the problem and finally have time to write.",
         },
         {
           title: "Renovation and replacement quotes go quiet.",

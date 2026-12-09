@@ -12,19 +12,15 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HvacPage() {
   return (
-    // TODO(Bertram copy): phone reference, replacement copy pending Bertram draft + Chris approval.
-    // Trade-page intro: the title ("Your phones, ...") and the intro
-    // paragraph ("the systems that answer those calls") are about answering
-    // the phone. The "No heat, no cooling, no answer." problem card below are about calls too.
     <TradePage
       eyebrow="Trades · HVAC"
-      title="Your phones, quotes and follow-up, handled, for HVAC companies in the GTA."
-      intro="When the first cold snap hits or a heat wave settles over the city, the phone rings while your techs are already out on calls. Every call that goes to voicemail is a homeowner who may call the next company on the list. I am Chris Briden, based in Vaughan, and I set up the systems that answer those calls, chase the quotes and send the reminders, so the busy season does not cost you the work it brings."
+      title="Your inbox, quotes and follow-up, handled, for HVAC companies in the GTA."
+      intro="In the trades, the job often goes to whoever answers first, and these days that answer is usually a message, not a phone call. The enquiry that gets a fast, professional reply wins the site visit; the one that waits until the end of the day usually does not get one."
       problemsHeading="Where HVAC work slips"
       problems={[
         {
-          title: "No heat, no cooling, no answer.",
-          desc: "Breakdown calls come in evenings and weekends, when homeowners are home and something has stopped working. A missed call there is usually a lost job.",
+          title: "No heat, no cooling, no reply.",
+          desc: "Breakdown enquiries come in evenings and weekends, when homeowners are home and something has stopped working. An enquiry that waits until morning is usually a lost job.",
         },
         {
           title: "Replacement quotes go quiet.",
