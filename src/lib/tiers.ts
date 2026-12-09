@@ -141,7 +141,7 @@ export const OFFER_FAQS = [
   },
   {
     q: "Can it answer my phone?",
-    a: "Not yet. It covers the written front office: email, messages, quotes, bookings and follow-ups. If unanswered calls are your main leak, we will say so in the assessment and point you at the right fix.",
+    a: "The core builds cover your written front office: email, messages, quotes, bookings and follow-ups. If you want calls answered too, an AI voice assistant is available as an add-on. It is scoped to your call volume and how you want calls handled, and priced in writing before any work starts.",
   },
   {
     q: "What if it gets something wrong?",
