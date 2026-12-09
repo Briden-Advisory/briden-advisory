@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { FRONT_OFFICE_GUIDE } from "@/lib/guides";
 import GuideChecklist, { type ChecklistSection } from "@/components/GuideChecklist";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Front office checklist for owner-operators",
-  description:
-    "Could a front office run while you work? A short checklist for owner-operators of appointment-based businesses: calls, bookings, enquiries, invoicing and ownership.",
-  path: "/guides/front-office-checklist",
+  title: FRONT_OFFICE_GUIDE.title,
+  description: FRONT_OFFICE_GUIDE.description,
+  path: FRONT_OFFICE_GUIDE.href,
 });
 
 const SECTIONS: ChecklistSection[] = [
@@ -55,7 +55,7 @@ export default function FrontOfficeChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "The Digital Arm is your CRM, booking, follow-up automations, and review engine, built with you and managed by us: C$1,500 to build, then C$650 a month. You keep doing the work your customers pay for. Your digital arm handles the rest.",
+        "The Digital Arm is your CRM, booking, follow-up automations, and review engine, built with you and managed by us: C$1,500 to build, then C$650 a month. Month to month. Commit for 12 months and the monthly fee is C$585. You keep doing the work your customers pay for. Your digital arm handles the rest.",
         "If calls are the box that hurts most, One Front Door is everything in The Digital Arm, plus an AI voice assistant that answers your phone around the clock.",
       ]}
       offerHref="/services/digital-arm"

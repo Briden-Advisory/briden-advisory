@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { QUOTE_FOLLOW_UP_GUIDE } from "@/lib/guides";
 import GuideChecklist, { type ChecklistSection } from "@/components/GuideChecklist";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Quote follow-up checklist for small business owners",
-  description:
-    "Most quotes do not get a no. They get silence. A short checklist for small businesses to see whether quotes and follow-up are slipping.",
-  path: "/guides/quote-follow-up-checklist",
+  title: QUOTE_FOLLOW_UP_GUIDE.title,
+  description: QUOTE_FOLLOW_UP_GUIDE.description,
+  path: QUOTE_FOLLOW_UP_GUIDE.href,
 });
 
 const SECTIONS: ChecklistSection[] = [

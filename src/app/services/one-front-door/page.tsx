@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ALaCarte, OneFrontDoorDetails } from "@/components/TierPricing";
-import { ONE_FRONT_DOOR } from "@/lib/tiers";
+import { CASL_LINE, ONE_FRONT_DOOR } from "@/lib/tiers";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -72,6 +72,9 @@ export default function OneFrontDoorPage() {
             <span key={id} id={id} className="absolute top-0 scroll-mt-24" aria-hidden="true" />
           ))}
           <OneFrontDoorDetails />
+          <p className="text-white/85 font-semibold leading-relaxed border-t border-white/15 mt-8 pt-6 max-w-3xl">
+            {CASL_LINE}
+          </p>
         </div>
 
         <ALaCarte level={2} className="mt-6" />

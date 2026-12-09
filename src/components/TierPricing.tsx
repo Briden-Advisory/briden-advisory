@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import {
   A_LA_CARTE,
   DIGITAL_ARM_COPY,
+  DIGITAL_ARM_TERM,
   FIX_A_LEAK_COPY,
   ONE_FRONT_DOOR,
   type TierCopy,
@@ -31,13 +32,18 @@ function Heading({
   );
 }
 
-/** Approved tier paragraph with its first sentence emphasized. */
+/**
+ * Approved tier paragraph with its first sentence emphasized, plus an
+ * optional contract term shown as its own line.
+ */
 export function TierCopyText({
   copy,
+  term,
   tone = "dark",
   className = "",
 }: {
   copy: TierCopy;
+  term?: string;
   tone?: "dark" | "light";
   className?: string;
 }) {
@@ -48,6 +54,9 @@ export function TierCopyText({
         {copy.lead}
       </span>{" "}
       <span className="block mt-2">{copy.rest}</span>
+      {term && (
+        <span className={`block mt-2 font-semibold ${dark ? "text-white" : "text-navy-ink"}`}>{term}</span>
+      )}
     </p>
   );
 }
@@ -131,6 +140,7 @@ const CARDS = [
     name: "Fix a Leak",
     icon: "/fix-a-leak-icon.webp",
     copy: FIX_A_LEAK_COPY,
+    term: undefined as string | undefined,
     href: "/services/fix-a-leak",
     linkLabel: "See the Fix a Leak jobs",
     anchor: "fix-a-leak" as string | undefined,
@@ -140,6 +150,7 @@ const CARDS = [
     name: "The Digital Arm",
     icon: "/digital-arm-icon.webp",
     copy: DIGITAL_ARM_COPY,
+    term: DIGITAL_ARM_TERM as string | undefined,
     href: "/services/digital-arm",
     linkLabel: "See how the Digital Arm works",
     anchor: "digital-arm" as string | undefined,
@@ -174,7 +185,7 @@ export default function TierPricing({
                 {tier.name}
               </Heading>
             </div>
-            <TierCopyText copy={tier.copy} className="mt-5" />
+            <TierCopyText copy={tier.copy} term={tier.term} className="mt-5" />
             <div className="mt-auto pt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
                 href={`/contact?offer=${tier.key}`}
@@ -227,11 +238,19 @@ export default function TierPricing({
 }
 
 /** Price panel for an individual tier page. */
-export function TierPriceNote({ copy, className = "" }: { copy: TierCopy; className?: string }) {
+export function TierPriceNote({
+  copy,
+  term,
+  className = "",
+}: {
+  copy: TierCopy;
+  term?: string;
+  className?: string;
+}) {
   return (
     <div className={`bg-navy-deep text-white rounded-lg p-6 sm:p-8 max-w-3xl ${className}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Pricing</p>
-      <TierCopyText copy={copy} className="mt-3" />
+      <TierCopyText copy={copy} term={term} className="mt-3" />
       <Link
         href="/services#pricing"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition mt-5"

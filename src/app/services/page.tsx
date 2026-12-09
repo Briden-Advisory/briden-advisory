@@ -8,7 +8,7 @@ import TierChooser from "@/components/TierChooser";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
+  title: "Services and Prices for GTA Trades",
   description:
     "Three ways to work together, with published prices: Fix a Leak, The Digital Arm and One Front Door, for trades and small businesses in the GTA.",
   path: "/services",
@@ -32,8 +32,8 @@ export default function ServicesPage() {
             Three ways to work together, sized to the job: one scoped fix,
             a front office that runs while you work, or your whole front
             door, handled. All of it is for
-            trades, home services, small retail and other appointment-based
-            businesses in the Greater Toronto Area, and every engagement is
+            trades, home services and other appointment-based businesses in
+            the Greater Toronto Area, and every engagement is
             scoped around a result you can see.
           </p>
           <TierChooser className="mt-8" />
@@ -76,7 +76,7 @@ export default function ServicesPage() {
           <div className="border border-line rounded-lg p-6">
             <p className="text-ink-soft leading-relaxed">
               <span className="font-semibold text-navy-deep">Yours, in your accounts.</span>{" "}
-              Systems are set up in your accounts with your data, so your data stays with you whatever happens.
+              Systems are set up in your accounts with your data, so your data stays with you whatever happens. On The Digital Arm and One Front Door, we manage the setup; the accounts and data stay yours.
             </p>
           </div>
           <div className="border border-line rounded-lg p-6">

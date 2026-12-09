@@ -86,7 +86,8 @@ export default function ContactPage() {
                 <Link href="/services/digital-arm" className="font-semibold text-navy-deep hover:underline">
                   The Digital Arm
                 </Link>
-                : built with you and managed by us; C$1,500 to build, then C$650 a month
+                : built with you and managed by us; C$1,500 to build, then C$650 a month,
+                month to month, or C$585 a month if you commit for 12 months
               </li>
               <li>
                 <Link href="/services/one-front-door" className="font-semibold text-navy-deep hover:underline">

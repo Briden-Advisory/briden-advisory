@@ -16,6 +16,7 @@ const SERVICES = [
 ];
 
 const GUIDES = [
+  { label: "All guides", href: "/guides" },
   { label: "Missed-call checklist", href: "/guides/missed-call-checklist" },
   { label: "Front office checklist", href: "/guides/front-office-checklist" },
   { label: "Quote follow-up checklist", href: "/guides/quote-follow-up-checklist" },

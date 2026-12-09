@@ -77,7 +77,7 @@ const FAQS = [
   },
   {
     q: "What will it cost?",
-    a: "Prices are published on this page: a Fix a Leak diagnostic is C$500, the Digital Arm is C$1,500 to build then C$650 a month, and One Front Door is C$3,500 to build then C$1,200 a month. We talk first, and the scope and price are confirmed in writing before any work begins. Usage beyond the included credit is billed at cost, with no markup, so the monthly bill stays easy to explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
+    a: "Prices are published on this page: a Fix a Leak diagnostic is C$500, the Digital Arm is C$1,500 to build then C$650 a month, month to month, or C$585 a month if you commit for 12 months, and One Front Door is C$3,500 to build then C$1,200 a month. We talk first, and the scope and price are confirmed in writing before any work begins. Usage beyond the included credit is billed at cost, with no markup, so the monthly bill stays easy to explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
   },
   {
     q: "What happens when it gets something wrong?",
@@ -85,7 +85,7 @@ const FAQS = [
   },
   {
     q: "Am I locked into a contract?",
-    a: "Fix a Leak is a single job with a finish line, and One Front Door is month to month after the build. The terms for any engagement are set out in writing before you start, and your data stays yours either way.",
+    a: "Fix a Leak is a single job with a finish line. The Digital Arm is month to month at C$650 a month, or C$585 a month if you commit for 12 months. One Front Door is month to month after the build. The terms for any engagement are set out in writing before you start, and your data stays yours either way.",
   },
   {
     q: "I am not technical. Is this just more software to babysit?",
@@ -94,6 +94,7 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = pageMetadata({
+  absoluteTitle: "AI Consulting for GTA Small Businesses | Briden Advisory",
   description:
     "AI consulting for GTA small businesses, from Chris Briden in Vaughan: missed calls, booking, follow-up and reviews, handled. Published prices from C$500.",
   path: "/",
@@ -124,16 +125,12 @@ export default function HomePage() {
               />
             </div>
             <p className="text-lg text-ink-soft leading-relaxed mt-6">
-              I am Chris Briden, a consultant working with small
-              businesses across the Greater Toronto Area, based in Vaughan. I
-              spent twenty years in enterprise sales and operations at
-              companies like BlackBerry, Red Hat, Docker, Datadog and
-              CloudBees. Now I help those businesses fix the work that
-              happens between the jobs: the calls that go unanswered while
-              you are working, the quotes that go quiet, and the invoices
-              that wait until Sunday night. Practical AI and the right
-              technology, set up properly, take that work off your plate,
-              without hiring a back office.
+              I am Chris Briden, based in Vaughan, with twenty years in
+              enterprise sales and operations at companies like BlackBerry,
+              Red Hat, Docker, Datadog and CloudBees. I work with trades, home
+              services and other appointment-based businesses across the GTA,
+              setting up the systems that answer calls, chase quotes and send
+              invoices, so you are not doing it on Sunday night.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <Link
@@ -182,7 +179,7 @@ export default function HomePage() {
           </p>
           <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
             <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
-            Your systems and your data, in your accounts
+            Your systems and your data, in your accounts, even when we manage them
           </p>
         </div>
       </section>

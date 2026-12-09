@@ -13,6 +13,8 @@ const OG_IMAGE = {
 type PageSeo = {
   // Page title without the site name; omit for the home page.
   title?: string;
+  // Full title used as is, without the site-name template.
+  absoluteTitle?: string;
   description: string;
   // Path starting with "/", for example "/services".
   path: string;
@@ -20,14 +22,16 @@ type PageSeo = {
 
 // Builds per-page metadata: description, canonical URL, and Open Graph
 // and Twitter cards with the page's own title, description and URL.
-export function pageMetadata({ title, description, path }: PageSeo): Metadata {
+export function pageMetadata({ title, absoluteTitle, description, path }: PageSeo): Metadata {
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
-  const fullTitle = title
-    ? `${title} | ${SITE_NAME}`
-    : `${SITE_NAME} | AI Consulting for Small Businesses`;
+  const fullTitle = absoluteTitle
+    ? absoluteTitle
+    : title
+      ? `${title} | ${SITE_NAME}`
+      : `${SITE_NAME} | AI Consulting for Small Businesses`;
 
   return {
-    ...(title ? { title } : {}),
+    ...(absoluteTitle ? { title: { absolute: absoluteTitle } } : title ? { title } : {}),
     description,
     alternates: { canonical: url },
     openGraph: {
