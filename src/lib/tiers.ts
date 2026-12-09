@@ -128,3 +128,27 @@ export const CARE_PLAN = {
 // Dec 8, 2026. A separate line, not part of the tier copy.
 export const CASL_LINE =
   "Built for Canadian rules: consent records, sender identification and unsubscribe handling are set up as part of the build, in line with CASL.";
+
+// FAQ additions from the Dec 9, 2026 brief, shown on the home page FAQ.
+export const OFFER_FAQS = [
+  {
+    q: "Which AI platform should I choose?",
+    a: "We build on Muse, ChatGPT, Claude, Gemini and Grok. We recommend Muse today because it is the strongest fit for this work right now; if that changes, we will tell you, and because the assistant lives in your accounts, switching is your decision, not a hostage negotiation.",
+  },
+  {
+    q: "Do I pay for the AI itself?",
+    a: "Yes, directly to the provider, in your own account. That is deliberate: you own the subscription, the data and the assistant. We never mark it up and never hold it.",
+  },
+  {
+    q: "Can it answer my phone?",
+    a: "Not yet. It covers the written front office: email, messages, quotes, bookings and follow-ups. If unanswered calls are your main leak, we will say so in the assessment and point you at the right fix.",
+  },
+  {
+    q: "What if it gets something wrong?",
+    a: "It works inside guardrails you set. It drafts; you approve anything above your limits. Nothing reaches a customer that you have not cleared, until you decide otherwise.",
+  },
+  {
+    q: "How long does it take?",
+    a: "Every build is complete within one month of kickoff, most of the value live in the first two weeks.",
+  },
+];

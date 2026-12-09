@@ -6,7 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
-import { OFFER } from "@/lib/tiers";
+import { OFFER, OFFER_FAQS } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const PROOF_STATS = [
@@ -47,30 +47,25 @@ const WHO_I_HELP = [
   },
 ];
 
+// The five approved FAQ additions first, then the earlier questions with
+// answers updated to the new offer and fixed prices.
 const FAQS = [
-  {
-    q: "Will my customers hate dealing with an AI?",
-    a: "Some will, if it is done badly: loops, canned answers, no way to reach a person. Done properly, it says up front that it is an assistant, handles the routine, and hands anything urgent or unusual to a human, fast. Most owners start with after-hours and overflow calls, the ones going to voicemail today. An honest assistant beats no answer at all.",
-  },
-  {
-    q: "Do I have to change my phone number or my systems?",
-    a: "No. The setup works with your existing number and the tools you already use, and everything is built in your own accounts, so your data stays yours.",
-  },
+  ...OFFER_FAQS,
   {
     q: "What will it cost?",
-    a: "Prices are published on this page: a Fix a Leak diagnostic is C$500, the Digital Arm is C$1,500 to build then C$650 a month, month to month, or C$585 a month if you commit for 12 months, and One Front Door is C$3,500 to build then C$1,200 a month. We talk first, and the scope and price are confirmed in writing before any work begins. Usage beyond the included credit is billed at cost, with no markup, so the monthly bill stays easy to explain to your accountant. If the first job does not earn its keep, there is no obligation to do a second one.",
-  },
-  {
-    q: "What happens when it gets something wrong?",
-    a: "We set the guardrails together before anything goes live: it never quotes a price it was not given, it never promises what your business cannot deliver, and anything sensitive gets drafted for your approval instead of sent. And when something needs fixing, you call me, not a support queue.",
+    a: "Prices are published and fixed: Fix a Leak is C$1,000, The Digital Arm is C$2,000 and One Front Door is C$3,300, in writing before work starts. The assessment is free. After your first month, the optional care plan is C$195 a month. You pay the AI provider directly for the platform itself, in your own account.",
   },
   {
     q: "Am I locked into a contract?",
-    a: "Fix a Leak is a single job with a finish line. The Digital Arm is month to month at C$650 a month, or C$585 a month if you commit for 12 months. One Front Door is month to month after the build. The terms for any engagement are set out in writing before you start, and your data stays yours either way.",
+    a: "No lock-in. Each tier is a fixed price for a build finished within one month of kickoff. The care plan is optional, and you can cancel any time. Your assistant, your accounts and your data stay yours either way.",
+  },
+  {
+    q: "Do I have to change my systems?",
+    a: "No. Your assistant is connected to your email and calendar and the systems you already use, and it is built in your own accounts, on tools you own.",
   },
   {
     q: "I am not technical. Is this just more software to babysit?",
-    a: "No. Choosing tools that fit a business your size, and setting them up so they run without you, is the work. On The Digital Arm and One Front Door, we manage it for you. If a tool needs constant babysitting, it is the wrong tool, and I will say so before you spend money on it.",
+    a: "No. Choosing the platform that fits a business your size, and setting it up, is the work. You learn to run it in one session, and the optional care plan keeps it tuned. If a tool needs constant babysitting, it is the wrong tool, and I will say so before you spend money on it.",
   },
 ];
 
