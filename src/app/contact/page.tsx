@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
+import BookingEmbed from "@/components/BookingEmbed";
 import { MapPin } from "lucide-react";
 import { TIERS } from "@/lib/tiers";
 
@@ -14,7 +15,21 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
+// Chris's Google Calendar appointment schedule (full URL, resolved from
+// https://calendar.app.google/jemLybnFZwh8kc3W9). A public booking link.
+// NEXT_PUBLIC_BOOKING_URL in Vercel overrides it; set it to "off" to hide
+// the embedded booking page and show only the form.
+const DEFAULT_BOOKING_URL =
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1aHAfLAYIPkuIGIOQK51dqxkd0A01JcBAeafrOYYbetbCBepI__vpSRVnu8oefGFvh5kqUFK7F";
+
+function getBookingUrl(): string | null {
+  const value = (process.env.NEXT_PUBLIC_BOOKING_URL ?? DEFAULT_BOOKING_URL).trim();
+  if (!value || value.toLowerCase() === "off") return null;
+  return value;
+}
+
 export default function ContactPage() {
+  const bookingUrl = getBookingUrl();
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
@@ -59,6 +74,12 @@ export default function ContactPage() {
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-[1.5fr_1fr] gap-12">
         <div id="contact-form" className="scroll-mt-24">
+          {bookingUrl && <BookingEmbed bookingUrl={bookingUrl} />}
+          {bookingUrl && (
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mb-6">
+              Prefer to write instead? Send a few lines
+            </h2>
+          )}
           <ContactForm />
         </div>
 
