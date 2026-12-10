@@ -87,18 +87,16 @@ export default function HomePage() {
       <Navbar />
       <main>
 
-      {/* Hero: headline, intro and "See the prices" on the left, Chris's
-          original pill-shaped headshot on the right with "Not sure where to
-          start?" and the "Book a free assessment" button below it, on the
-          plain page background (Chris, Dec 9 2026). The photo is the same
-          file, size and shape as the home hero before PR 38. On mobile the
-          order is eyebrow, headline, pill photo, heading and button, then
-          the intro and "See the prices", so the button is on the first
-          screen. DOM order follows mobile; md: placement rebuilds the
+      {/* Hero (Chris, Dec 9 2026): eyebrow, headline, intro, "Not sure where
+          to start?" and the "Book a free assessment" button, left-aligned,
+          with Chris's original pill-shaped headshot alone in the right
+          column on desktop. "See the prices" is no longer in the hero. On
+          mobile the order is eyebrow, headline, pill photo, intro, heading,
+          button. DOM order follows mobile; md: placement rebuilds the
           desktop columns. */}
       <section className="border-b border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:py-16 lg:py-20 grid md:grid-cols-[1fr_auto] gap-x-10 lg:gap-x-16 md:gap-y-0 items-start md:items-center">
-          <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end">
+          <div className="max-w-2xl md:col-start-1 md:row-start-1">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
               AI Consulting for Small Businesses · Greater Toronto Area
             </p>
@@ -106,32 +104,19 @@ export default function HomePage() {
               I help small businesses scale with AI.
             </h1>
           </div>
-          <div className="mt-4 md:mt-0 text-center md:col-start-2 md:row-start-1 md:row-span-3 md:self-center">
-            {/* Original pill photo, exactly as before PR 38: 150 wide,
-                rounded-full on the portrait file (tall arch). */}
+          <div className="mt-3 md:mt-0 text-center md:col-start-2 md:row-start-1 md:row-span-3 md:self-center">
+            {/* Original pill photo, same file and shape as before PR 38,
+                a little larger on desktop to balance the column. */}
             <Image
               src="/chris-briden.jpg"
               alt="Chris Briden"
               width={150}
               height={150}
-              className="rounded-full border border-line shadow-sm mx-auto object-cover"
+              className="rounded-full border border-line shadow-sm mx-auto object-cover w-[120px] md:w-[190px] h-auto"
               priority
             />
-            <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-navy-ink mt-3 md:mt-5">
-              Not sure where to start?
-            </h2>
-            {/* Chris's one approved exception to the "Book a conversation" label. */}
-            <Link
-              id="hero-assessment-button"
-              href="/contact"
-              data-cta="book-free-assessment"
-              className={`${CTA_BUTTON_CLASS} px-6 py-3.5 mt-3 md:mt-5 w-full text-base`}
-            >
-              Book a free assessment
-              <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-            </Link>
           </div>
-          <p className="max-w-2xl text-[0.9375rem] leading-snug sm:text-lg sm:leading-relaxed mt-6 md:mt-6 md:col-start-1 md:row-start-2">
+          <p className="max-w-2xl text-[0.9375rem] leading-snug sm:text-lg sm:leading-relaxed mt-3 md:mt-6 md:col-start-1 md:row-start-2">
             Most small businesses do not lose work on the tools. They lose it
             in the inbox: the enquiry answered two days late, the quote that
             never went out, the follow-up nobody sent. Briden Advisory builds
@@ -139,12 +124,19 @@ export default function HomePage() {
             handles that work in your accounts, in your voice, inside rules
             you set.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-5 md:mt-8 md:col-start-1 md:row-start-3 md:self-start">
+          <div className="mt-4 md:mt-8 md:col-start-1 md:row-start-3">
+            <h2 className="font-display text-2xl sm:text-[1.75rem] font-bold leading-tight text-navy-ink">
+              Not sure where to start?
+            </h2>
+            {/* Chris's one approved exception to the "Book a conversation" label. */}
             <Link
-              href="#pricing"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
+              id="hero-assessment-button"
+              href="/contact"
+              data-cta="book-free-assessment"
+              className={`${CTA_BUTTON_CLASS} px-6 py-3.5 mt-3 md:mt-4 w-full sm:w-auto text-base`}
             >
-              See the prices
+              Book a free assessment
+              <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
