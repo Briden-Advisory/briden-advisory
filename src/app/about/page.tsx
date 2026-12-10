@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
-import { ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentButton } from "@/components/AssessmentCta";
 import { CHRIS_BRIDEN_ID, ORGANIZATION_ID } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
 
@@ -193,7 +193,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Page close: the page's single "Book a conversation" button */}
+      {/* Page close: the body call to action, "Book a free assessment" */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 text-center">
         <h2 className="font-display text-3xl font-bold text-navy-ink">
           Want this experience working on your business?
@@ -202,7 +202,7 @@ export default function AboutPage() {
           Every enquiry gets a personal reply, and the first conversation is
           about your business, not a pitch.
         </p>
-        <ConversationButton className="mt-7" />
+        <AssessmentButton className="mt-7" />
       </section>
 
       </main>

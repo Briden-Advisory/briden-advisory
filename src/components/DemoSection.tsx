@@ -1,8 +1,8 @@
-// A demo with its heading and, optionally, the single "Book a conversation"
-// button under it. Pages that already use up their button allowance pass
+// A demo with its heading and, optionally, the "Book a free assessment"
+// button under it. Pages that place their own button right below pass
 // showButton={false}.
 import DemoPlayer from "@/components/DemoPlayer";
-import { ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentButton } from "@/components/AssessmentCta";
 import type { Demo } from "@/lib/demos";
 
 export default function DemoSection({
@@ -31,7 +31,7 @@ export default function DemoSection({
       <div className="mt-8">
         <DemoPlayer demo={demo} />
       </div>
-      {showButton && <ConversationButton href={contactHref} className="mt-8" />}
+      {showButton && <AssessmentButton href={contactHref} className="mt-8" />}
     </div>
   );
 }

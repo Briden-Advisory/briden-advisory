@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
-import { ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentButton } from "@/components/AssessmentCta";
 import { GUIDES, formatGuideDate, guideArticleJsonLd, type Guide } from "@/lib/guides";
 
 export type ChecklistSection = {
@@ -181,15 +181,15 @@ export default function GuideChecklist({
       <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
         <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
-            <h2 className="font-display text-2xl font-bold text-navy-ink">Book a conversation</h2>
+            <h2 className="font-display text-2xl font-bold text-navy-ink">Book a free assessment</h2>
             <p className="text-ink-soft leading-relaxed mt-2 max-w-md">
               Tell me which box hurts most. Every enquiry gets a personal
               reply, and the first conversation is about your business, not
               a pitch.
             </p>
           </div>
-          {/* The page's single "Book a conversation" button */}
-          <ConversationButton href={contactHref} className="shrink-0" />
+          {/* The body call to action, "Book a free assessment" */}
+          <AssessmentButton href={contactHref} className="shrink-0" />
         </div>
       </section>
 

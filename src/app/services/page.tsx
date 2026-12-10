@@ -63,8 +63,7 @@ export default function ServicesPage() {
         <AddOns className="max-w-3xl" />
       </section>
 
-      {/* Closing free assessment banner, then the page's single
-          "Book a conversation" button */}
+      {/* Closing free assessment banner with its assessment button */}
       <AssessmentBanner title="Not sure which shape fits?" />
 
       </main>

@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CASL_LINE } from "@/lib/tiers";
 import { ArrowRight } from "lucide-react";
-import { ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentButton } from "@/components/AssessmentCta";
 
 export type TradeProblem = { title: string; desc: string };
 export type TradeTier = { name: string; text: string; href: string };
@@ -96,17 +96,17 @@ export default function TradePage({
         </p>
       </section>
 
-      {/* Page close: the page's single "Book a conversation" button */}
+      {/* Page close: the body call to action, "Book a free assessment" */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
         <div className="bg-mist border border-line rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
-            <h2 className="font-display text-2xl font-bold text-navy-ink">Book a conversation</h2>
+            <h2 className="font-display text-2xl font-bold text-navy-ink">Book a free assessment</h2>
             <p className="text-ink-soft leading-relaxed mt-2 max-w-xl">
               Tell me what is not working. Every enquiry gets a personal reply,
               and the first conversation is about your business, not a pitch.
             </p>
           </div>
-          <ConversationButton href={contactHref} className="shrink-0" />
+          <AssessmentButton href={contactHref} className="shrink-0" />
         </div>
       </section>
 

@@ -91,7 +91,7 @@ export const OFFER = {
 export const HOW_IT_WORKS = [
   {
     title: "Free assessment.",
-    desc: "A 30 to 45 minute conversation about how your business actually runs. You get a written recommendation naming the right starting tier, or an honest \"not yet.\"",
+    desc: "A 30 minute conversation about how your business actually runs. You get a written recommendation naming the right starting tier, or an honest \"not yet.\"",
   },
   {
     title: "The build.",
