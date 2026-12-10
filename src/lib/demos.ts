@@ -19,6 +19,12 @@ export type DemoFrame =
 export type DemoStep = {
   /** Time or day shown in the small label above the frame. */
   when: string;
+  /**
+   * The in-scenario action the visitor clicks to move on (for example
+   * "Send the email"), instead of a generic Next button. Steps whose frame
+   * carries its own button (approve, action, web with an action) omit it.
+   */
+  advance?: string;
   /** One line telling the visitor what is happening. Also read out by screen readers. */
   caption: string;
   frame: DemoFrame;
@@ -49,6 +55,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "9:40 PM",
       caption: "An enquiry lands in the owner\u2019s inbox after hours.",
+  advance: "Draft the reply",
       frame: {
         kind: "email",
         from: "Jordan P. (example customer)",
@@ -61,6 +68,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "9:41 PM",
       caption: "The assistant drafts a reply offering two real times from the owner\u2019s calendar.",
+  advance: "Send for approval",
       frame: {
         kind: "email",
         from: "Assistant (draft)",
@@ -86,6 +94,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "Soon after",
       caption: "The customer picks Thursday 10 AM.",
+  advance: "Book Thursday 10:00 AM",
       frame: {
         kind: "text",
         threads: [
@@ -102,6 +111,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "Thursday",
       caption: "Booked. The visit is on the owner\u2019s calendar and the customer has a confirmation.",
+  advance: "See the result",
       frame: {
         kind: "text",
         threads: [
@@ -133,6 +143,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "Tuesday",
       caption: "A $4,800 quote goes out.",
+  advance: "Draft the follow-up",
       frame: {
         kind: "email",
         from: "Example Renovations",
@@ -145,6 +156,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "Friday",
       caption: "No reply yet, so the assistant drafts the follow-up.",
+  advance: "Send for approval",
       frame: {
         kind: "email",
         from: "Assistant (draft)",
@@ -170,6 +182,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "Within the hour",
       caption: "The customer replies and books.",
+  advance: "Book the job",
       frame: {
         kind: "text",
         threads: [
@@ -187,6 +200,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "After the job",
       caption: "The job is done and the invoice is paid.",
+  advance: "Draft the review request",
       frame: {
         kind: "payment",
         title: "Invoice, example scenario",
@@ -200,6 +214,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "After the job",
       caption: "The assistant drafts the review request.",
+  advance: "Send for approval",
       frame: {
         kind: "email",
         from: "Assistant (draft)",
@@ -256,6 +271,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "9:41 PM",
       caption: "The booking goes through and the assistant confirms instantly by text.",
+  advance: "Send the job reminder",
       frame: {
         kind: "text",
         threads: [
@@ -269,6 +285,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Day before",
       caption: "The customer gets a job reminder, and the owner gets a quiet note with the address and what the job needs.",
+  advance: "Send the on-our-way message",
       frame: {
         kind: "text",
         threads: [
@@ -283,6 +300,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Job morning",
       caption: "An \u201con our way\u201d message goes out on its own.",
+  advance: "Do the job",
       frame: {
         kind: "text",
         threads: [{ label: "Sam T.", messages: [{ from: "us", text: "We\u2019re on our way and will arrive around 10:00 AM." }] }],
@@ -296,6 +314,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Right after",
       caption: "The assistant sends the invoice with a payment link.",
+  advance: "Pay the invoice",
       frame: {
         kind: "payment",
         title: "Invoice, example scenario",
@@ -309,6 +328,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Same day",
       caption: "Payment lands. The receipt and a thank-you follow automatically.",
+  advance: "Ask for a review",
       frame: {
         kind: "payment",
         title: "Receipt, example scenario",
@@ -322,6 +342,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Next morning",
       caption: "The post-job email asks for a Google review, link included.",
+  advance: "See the review",
       frame: {
         kind: "email",
         from: "Example Heating Co.",
@@ -334,6 +355,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Next morning",
       caption: "The review lands at five stars, and the assistant drafts the owner\u2019s reply.",
+  advance: "Send for approval",
       frame: {
         kind: "review",
         stars: 5,

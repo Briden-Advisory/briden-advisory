@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Linkedin } from "lucide-react";
 import { AssessmentButton } from "@/components/AssessmentCta";
 import { CHRIS_BRIDEN_ID, ORGANIZATION_ID } from "@/lib/guides";
+import { PROOF_STATS } from "@/lib/credibility";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -133,63 +134,93 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Methodologies and education */}
+      {/* Credibility, merged (Chris, Dec 10 2026): the home page
+          credibility section merged with the methodology, education and
+          working style that used to sit here on their own, overlap
+          removed, as one deeper credibility section. */}
       <section className="bg-mist border-y border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16 grid md:grid-cols-2 gap-10">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy-ink">
-              The methodology behind it
-            </h2>
-            <p className="text-ink-soft leading-relaxed mt-5">
-              How I work with a business is a methodology of its own. It is
-              not a sales framework; it is how we will work on your business
-              together.
-            </p>
-            <ul className="mt-5 space-y-4">
-              {PRINCIPLES.map((item) => (
-                <li key={item.title} className="flex gap-2.5 text-ink-soft leading-relaxed">
-                  <span className="text-navy mt-2 shrink-0 block w-1.5 h-1.5 rounded-full bg-navy" />
-                  <span>
-                    <strong className="font-semibold text-navy-ink">{item.title}.</strong>{" "}
-                    {item.body}
-                  </span>
-                </li>
-              ))}
-            </ul>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            Credibility
+          </p>
+          <h2 className="font-display text-3xl font-bold text-navy-ink mt-3">
+            Corporate experience, earned the hard way
+          </h2>
+          <p className="text-ink-soft leading-relaxed mt-4 max-w-3xl">
+            I am Chris Briden, based in Vaughan, with twenty years in
+            enterprise sales and operations at companies like BlackBerry, Red
+            Hat, Docker, Datadog and CloudBees. The advice is practical because it was earned in rooms where the
+            numbers were large and the scrutiny was real. Here is the short
+            version of the track record behind it.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-10">
+            {PROOF_STATS.map((stat) => (
+              <div key={stat.figure}>
+                <p className="font-display text-2xl font-bold text-navy-ink leading-tight">
+                  {stat.figure}
+                </p>
+                <p className="text-sm text-ink-soft leading-relaxed mt-2">{stat.label}</p>
+              </div>
+            ))}
           </div>
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy-ink">Education</h2>
-            <p className="text-ink-soft leading-relaxed mt-5">
-              Honours Bachelor of Business Administration, Wilfrid Laurier
-              University, 2007.
-            </p>
-            <h2 className="font-display text-2xl font-bold text-navy-ink mt-10">Experience</h2>
-            <p className="text-ink-soft leading-relaxed mt-5">
-              Twenty plus years working across large technology companies,
-              from BlackBerry and Red Hat to Datadog, CloudBees and Docker.
-            </p>
-            <h2 className="font-display text-2xl font-bold text-navy-ink mt-10">Working style</h2>
-            <p className="text-ink-soft leading-relaxed mt-5">
-              Consultative, always: decisions are made with you, the owner,
-              not handed down to you. Plain language: if something cannot be
-              explained simply, it is not ready. Concise communication:
-              short, clear updates and agreed next steps, so you always know
-              where things stand. And accountability: we agree the outcomes
-              up front, track them with honest numbers, and I own my side of
-              delivering them.
-            </p>
+
+          <div className="grid md:grid-cols-2 gap-10 mt-14">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy-ink">
+                The methodology behind it
+              </h2>
+              <p className="text-ink-soft leading-relaxed mt-5">
+                How I work with a business is a methodology of its own. It is
+                not a sales framework; it is how we will work on your business
+                together.
+              </p>
+              <ul className="mt-5 space-y-4">
+                {PRINCIPLES.map((item) => (
+                  <li key={item.title} className="flex gap-2.5 text-ink-soft leading-relaxed">
+                    <span className="text-navy mt-2 shrink-0 block w-1.5 h-1.5 rounded-full bg-navy" />
+                    <span>
+                      <strong className="font-semibold text-navy-ink">{item.title}.</strong>{" "}
+                      {item.body}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy-ink">Education</h2>
+              <p className="text-ink-soft leading-relaxed mt-5">
+                Honours Bachelor of Business Administration, Wilfrid Laurier
+                University, 2007.
+              </p>
+              <h2 className="font-display text-2xl font-bold text-navy-ink mt-10">Working style</h2>
+              <p className="text-ink-soft leading-relaxed mt-5">
+                Consultative, always: decisions are made with you, the owner,
+                not handed down to you. Plain language: if something cannot be
+                explained simply, it is not ready. Concise communication:
+                short, clear updates and agreed next steps, so you always know
+                where things stand. And accountability: we agree the outcomes
+                up front, track them with honest numbers, and I own my side of
+                delivering them.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 -mt-2">
-          <Link
-            href="https://www.linkedin.com/in/chrisbriden/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-navy-deep hover:text-navy transition"
-          >
-            View my LinkedIn profile
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+
+          {/* LinkedIn, given proper room as part of the credibility
+              section, with the LinkedIn icon (Chris, Dec 10 2026). */}
+          <div className="mt-12">
+            <Link
+              href="https://www.linkedin.com/in/chrisbriden/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 font-semibold text-navy-deep hover:text-navy transition"
+            >
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded bg-navy text-white shrink-0">
+                <Linkedin className="w-4 h-4" aria-hidden="true" />
+              </span>
+              View my LinkedIn profile
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -1,11 +1,16 @@
 "use client";
 
 // One reusable, scripted click-through demo. No live AI and no network
-// calls: it steps through the frames in src/lib/demos.ts. Next/Back and
-// Restart are real buttons (keyboard accessible, Left/Right arrows work
-// while focus is inside the demo), screen changes are announced through an
-// aria-live region, and the fade is skipped under prefers-reduced-motion
-// (see globals.css). Reaching the last screen sends one Plausible event.
+// calls: it steps through the frames in src/lib/demos.ts. There is no
+// generic Next button (Chris, Dec 10 2026): the visitor advances by
+// clicking the in-scenario action itself, such as "Send the email" or
+// "Book Thursday 10:00 AM", either inside the frame (approve, action and
+// web frames carry their own button) or on the action button under it.
+// Back and Restart are real buttons (keyboard accessible, Left/Right
+// arrows work while focus is inside the demo), screen changes are
+// announced through an aria-live region, and the fade is skipped under
+// prefers-reduced-motion (see globals.css). Reaching the last screen
+// sends one Plausible event.
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Mail, MessageSquare, RotateCcw, Star, Globe, CreditCard } from "lucide-react";
 import { EVENT_DEMO_COMPLETED, trackEvent } from "@/lib/analytics";
@@ -84,9 +89,10 @@ function Frame({ frame, onAdvance }: { frame: DemoFrame; onAdvance: () => void }
             </ul>
           )}
           {frame.action && (
-            <span className="inline-block mt-3 rounded-md bg-mist border border-line px-4 py-2 text-sm font-semibold text-ink-soft">
+            <button type="button" onClick={onAdvance} className={`${btnPrimary} mt-3 px-5`}>
               {frame.action}
-            </span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           )}
         </Chrome>
       );
@@ -209,6 +215,12 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
         </div>
       </div>
 
+      {!last && step.advance && (
+        <button type="button" onClick={next} className={`${btnPrimary} mt-4 px-6`}>
+          {step.advance}
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </button>
+      )}
       <div className="flex flex-wrap items-center gap-2 mt-4">
         <button type="button" onClick={back} disabled={index === 0} className={btnPlain}>
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -220,16 +232,12 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
             Restart
           </button>
         ) : (
-          <button type="button" onClick={next} className={btnPrimary}>
-            Next
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        )}
-        {!last && index > 0 && (
-          <button type="button" onClick={restart} className={`${btnPlain} ml-auto`}>
-            <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            Restart
-          </button>
+          index > 0 && (
+            <button type="button" onClick={restart} className={`${btnPlain} ml-auto`}>
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              Restart
+            </button>
+          )
         )}
       </div>
       <p className="text-xs text-ink-soft mt-3">{DEMO_DISCLAIMER}</p>
