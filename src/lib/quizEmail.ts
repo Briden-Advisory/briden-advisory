@@ -101,16 +101,25 @@ export function ctaButtonHtml(label: string): string {
   return '<p style="margin:22px 0;"><a href="' + SITE + '/contact" style="display:inline-block;background:' + NAVY + ';color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;border-bottom:4px solid ' + RUST + ';">' + esc(label) + "</a></p>";
 }
 
-export const SIGNATURE_LINES = ["Chris Briden", "Briden Advisory", "AI for small businesses", "bridenadvisory.com"];
+// Chris's configured signature (Bertram, Dec 10). No phone number.
+export const SIGNATURE_LINES = [
+  "Chris Briden",
+  "Owner, Briden Advisory",
+  "AI consulting for small businesses \u00b7 Greater Toronto Area",
+];
+export const SIGNATURE_SITE = "bridenadvisory.com";
+export const SIGNATURE_EMAIL = "chris@bridenadvisory.com";
 
 export function signOffHtml(): string {
   return p("", "Thanks,<br>Chris") +
-    '<p style="margin:0 0 14px;line-height:1.45;font-size:14px;color:#4b5b6c;"><strong style="color:' + NAVY + ';">' + SIGNATURE_LINES[0] + "</strong><br>" +
-    SIGNATURE_LINES.slice(1, 3).join("<br>") + '<br><a href="' + SITE + '" style="color:' + NAVY + ';">' + SIGNATURE_LINES[3] + "</a></p>";
+    '<p style="margin:0 0 14px;line-height:1.45;font-size:14px;color:#4b5b6c;"><strong style="color:' + NAVY + ';">' + esc(SIGNATURE_LINES[0]) + "</strong><br>" +
+    SIGNATURE_LINES.slice(1).map(esc).join("<br>") +
+    '<br><a href="' + SITE + '" style="color:' + NAVY + ';">' + SIGNATURE_SITE + "</a> | " +
+    '<a href="mailto:' + SIGNATURE_EMAIL + '" style="color:' + NAVY + ';">' + SIGNATURE_EMAIL + "</a></p>";
 }
 
 export function signOffText(): string {
-  return ["Thanks,", "Chris", "", ...SIGNATURE_LINES].join("\n");
+  return ["Thanks,", "Chris", "", ...SIGNATURE_LINES, SIGNATURE_SITE + " | " + SIGNATURE_EMAIL].join("\n");
 }
 
 function lowerFirst(s: string): string {
