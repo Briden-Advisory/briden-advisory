@@ -1,6 +1,8 @@
 # Proposed quiz follow-up email (DRAFT, for Bertram's review)
 
-Status: **not wired up and not sent.** The Dec 10 brief says "one follow-up email only, no drip sequence" but gives no copy or timing. This is a proposal. Nothing in the code sends it.
+Status (updated Dec 10): **sending mechanism built, copy held.** Bertram is writing the final copy for both the delivery email and this follow-up. When it lands, it goes into `FOLLOW_UP_COPY` in `src/lib/quizFollowUp.ts` and this draft is reconciled with it (or retired). Until then `FOLLOW_UP_COPY` is `null` and the follow-up cron (`/api/quiz/follow-up`, daily) sends nothing. The copy below is Jackie's original proposal, kept for that reconciliation.
+
+How the mechanism works: when someone asks for the prompt pack, their address is saved as a Resend contact in the "Leak Score quiz: prompt pack requests" segment. Once a day the cron sends the one follow-up to contacts created three days earlier who have not unsubscribed. Each contact falls in exactly one day, and an idempotency key per contact guards re-runs, so nobody gets more than one. The CASL footer (sender, postal address from an environment variable, one-click unsubscribe link and List-Unsubscribe headers) is added automatically.
 
 ## Proposal
 
@@ -9,7 +11,7 @@ Status: **not wired up and not sent.** The Dec 10 brief says "one follow-up emai
 - **One email, then nothing.** No sequence after it.
 - **From:** Briden Advisory <noreply@bridenadvisory.com> (same as the first email).
 - **Subject:** Did the prompts hit the wall?
-- **Opt-out:** same line as the first email.
+- **Opt-out:** the automatic CASL footer with a one-click unsubscribe link (same as the first email).
 
 ## Body
 
@@ -27,10 +29,10 @@ Chris Briden
 Briden Advisory
 
 ---
-This is the one follow-up to the email you asked for on the quiz at bridenadvisory.com, and the last one unless you reply. To opt out of any further email from us, tell us at https://bridenadvisory.com/contact and we will remove your address.
+(Footer added automatically: why they are getting it, sender, postal address, one-click unsubscribe link, privacy link.)
 
 ## Notes for the review
 
-1. **Consent wording.** The capture form currently asks consent only for "the one-pager and the five prompts". If a follow-up is approved, the checkbox text should be updated to mention one follow-up email.
-2. **Wiring it up** needs somewhere to store "send on day N" (a data store such as Vercel KV/Blob, or Resend scheduled sends at capture time, which could schedule the follow-up three days out when the first email is sent). That is infrastructure Chris has not approved, so it is not built.
-3. **CASL.** Commercial emails need a valid mailing address under CASL. The site rule is no published physical address. Chris should confirm how he wants to handle the sender address line for the quiz emails (a PO Box or similar, as the site's CASL guide suggests).
+1. **Consent wording** now mentions the one follow-up email (box still unticked by default).
+2. **Wiring** is done with Resend contacts and a daily Vercel Cron, no extra data store. It needs a full-access Resend key and CRON_SECRET.
+3. **CASL** is settled: the postal address is read from an environment variable and appears only in the footer of the delivery email and this follow-up. It is not in this repository and never on the website.

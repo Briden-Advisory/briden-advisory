@@ -392,8 +392,8 @@ function DetailsForm({ answers }: { answers: number[] }) {
               className="mt-1 h-4 w-4 shrink-0 rounded border-line accent-navy-deep"
             />
             <label htmlFor="quiz-consent" className="text-sm text-ink leading-relaxed">
-              Yes, please email me the one-pager and the five prompts. I am asking for this email, and I can opt out of
-              any further email from Briden Advisory at any time. See the{" "}
+              Yes, please email me the one-pager and the five prompts, and one follow-up email a few days later.
+              Nothing after that, and every email has a one-click unsubscribe link. See the{" "}
               <Link href="/privacy" className="font-semibold text-navy-deep border-b border-navy/40 hover:border-navy">
                 privacy page
               </Link>

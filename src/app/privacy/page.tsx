@@ -60,10 +60,14 @@ export default function PrivacyPage() {
           <p className="mt-3">
             If you also give your email address and tick the box asking for
             it, we send you one email with your results and the five
-            prompts, and the record to Briden Advisory includes your email
-            address. We use it for that email; it is not sold, rented or
-            shared. You can ask us
-            to remove it at any time through the contact page. Quiz records
+            prompts, and one follow-up email a few days later, then nothing
+            more. The record to Briden Advisory includes your email
+            address, and it is kept as a contact with our email provider so
+            your unsubscribe choice is remembered. We use it only for those
+            two emails; it is not sold, rented or shared. Every one of those
+            emails has an unsubscribe link that works with one click. To
+            have your details deleted altogether, ask through the contact
+            page. Quiz records
             are emails kept like enquiry emails, and a daily summary of
             quiz results (counts, scores and any details you left) is sent
             to Briden Advisory&rsquo;s go-to-market lead.

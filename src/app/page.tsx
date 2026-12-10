@@ -146,7 +146,7 @@ export default function HomePage() {
                 id="hero-quiz-link"
                 className="font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition whitespace-nowrap"
               >
-                take the 2-minute quiz
+                take a two minute quiz
                 <ArrowRight className="inline w-4 h-4 ml-1 -mt-0.5" />
               </Link>
             </p>
@@ -210,10 +210,12 @@ export default function HomePage() {
           </div>
           <Link
             href="/quiz"
-            className="inline-flex items-center gap-1.5 font-semibold text-navy-deep border-b-2 border-navy/40 pb-0.5 hover:border-navy transition w-fit"
+            id="quiz-section-button"
+            data-cta="take-quiz"
+            className={`${CTA_BUTTON_CLASS} px-6 py-3 w-full sm:w-auto`}
           >
-            Take the quiz
-            <ArrowRight className="w-4 h-4" />
+            Take a two minute quiz
+            <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
           </Link>
         </div>
       </section>

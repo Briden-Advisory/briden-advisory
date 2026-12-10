@@ -7,9 +7,14 @@
 //                   an email and ticked the consent box.
 // Records go by Resend to CONTACT_TO_EMAIL. The score is always recomputed
 // here from the answers; nothing the client says about its score is used.
+// The visitor email is fail-safe: it is only sent when EMAIL_POSTAL_ADDRESS
+// and EMAIL_UNSUBSCRIBE_SECRET are set and the address could be saved as a
+// Resend contact (full-access key), so it always carries the CASL address
+// and a working unsubscribe link. Otherwise nothing is sent to the visitor.
 import { NextRequest, NextResponse } from "next/server";
 import { cleanSorting, computeResult, validAnswers } from "@/lib/quiz";
 import {
+  DELIVERY_WHY,
   recordSubject,
   recordText,
   visitorEmailHtml,
@@ -17,6 +22,8 @@ import {
   visitorEmailText,
 } from "@/lib/quizEmail";
 import { EMAIL_REGEX, FROM_EMAIL, clientIp, contactToEmail, getResend, rateLimited } from "@/lib/quizServer";
+import { listUnsubscribeHeaders, normaliseEmail, prospectEmailBlockers, prospectFooter } from "@/lib/emailCompliance";
+import { upsertProspect, withRetry } from "@/lib/quizContacts";
 
 export async function POST(request: NextRequest) {
   try {
@@ -54,28 +61,60 @@ export async function POST(request: NextRequest) {
     const resend = getResend();
     const to = contactToEmail();
     let emailSent = false;
-    let emailError = false;
+    let emailStatus = "not asked";
+    let visitorError: { message: string; status: number } | null = null;
 
     if (wantsEmail) {
       if (rateLimited(`quiz-email:${ip}`, 3, 60 * 60 * 1000) || rateLimited(`quiz-to:${rawEmail.toLowerCase()}`, 1, 60 * 60 * 1000)) {
         return NextResponse.json({ error: "That email has already been sent. Please check your inbox." }, { status: 429 });
       }
-      if (!resend) {
+      const couldNotSend = { message: "Your email could not be sent just now. Your score is still above.", status: 500 };
+      // Fail safe: a prospect email goes out only with the CASL postal
+      // address in its footer and a working unsubscribe link.
+      const blockers = prospectEmailBlockers();
+      if (blockers.length) {
+        console.error("Quiz email not sent (fail safe):", blockers.join("; "));
+        emailStatus = `no (held by fail safe: ${blockers.join("; ")})`;
+        visitorError = couldNotSend;
+      } else if (!resend) {
         console.error("Quiz email not sent: RESEND_API_KEY is not configured");
-        emailError = true;
+        emailStatus = "no (RESEND_API_KEY not configured)";
+        visitorError = couldNotSend;
       } else {
-        const { error } = await resend.emails.send({
-          from: FROM_EMAIL,
-          to: rawEmail,
-          subject: visitorEmailSubject(),
-          html: visitorEmailHtml(result),
-          text: visitorEmailText(result),
-        });
-        if (error) {
-          console.error("Quiz visitor email error:", error);
-          emailError = true;
+        // The unsubscribe link only works if the address is a Resend
+        // contact, so the contact must be saved before anything is sent.
+        const prospect = await upsertProspect(resend, rawEmail);
+        if (!prospect.ok && prospect.reason === "unsubscribed") {
+          emailStatus = "no (this address unsubscribed earlier, so nothing was sent)";
+          visitorError = {
+            message: "That address has unsubscribed from our email, so we have not sent anything. Your score is still above.",
+            status: 409,
+          };
+        } else if (!prospect.ok) {
+          emailStatus = "no (could not save the Resend contact for the unsubscribe link; the Resend key may be send-only)";
+          visitorError = couldNotSend;
         } else {
-          emailSent = true;
+          const recipient = normaliseEmail(rawEmail);
+          const footer = prospectFooter(recipient, DELIVERY_WHY);
+          const { error } = await withRetry(() =>
+            resend.emails.send({
+              from: FROM_EMAIL,
+              to: recipient,
+              subject: visitorEmailSubject(),
+              html: visitorEmailHtml(result, footer.html),
+              text: visitorEmailText(result, footer.text),
+              headers: listUnsubscribeHeaders(recipient),
+              tags: [{ name: "category", value: "quiz_delivery" }],
+            }),
+          );
+          if (error) {
+            console.error("Quiz visitor email error:", error);
+            emailStatus = "no (send failed)";
+            visitorError = couldNotSend;
+          } else {
+            emailSent = true;
+            emailStatus = "yes";
+          }
         }
       }
     }
@@ -83,19 +122,19 @@ export async function POST(request: NextRequest) {
     // Internal record for Chris (and the daily summary). Failures are
     // logged but never block the visitor.
     if (resend && to) {
-      const { error } = await resend.emails.send({
+      const { error } = await withRetry(() => resend.emails.send({
         from: FROM_EMAIL,
         to,
         subject: recordSubject(type, result, wantsEmail),
-        text: recordText(type, answers, result, sorting, wantsEmail ? rawEmail : "", emailSent),
-      });
+        text: recordText(type, answers, result, sorting, wantsEmail ? rawEmail : "", emailStatus),
+      }));
       if (error) console.error("Quiz record email error:", error);
     } else {
       console.error("Quiz record not sent: RESEND_API_KEY or CONTACT_TO_EMAIL is not configured");
     }
 
-    if (emailError) {
-      return NextResponse.json({ error: "Your email could not be sent just now. Your score is still above." }, { status: 500 });
+    if (visitorError) {
+      return NextResponse.json({ error: visitorError.message }, { status: visitorError.status });
     }
     return NextResponse.json({ success: true, emailSent });
   } catch (err) {

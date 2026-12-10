@@ -41,7 +41,7 @@ export function recordText(
   result: QuizResult,
   sorting: SortingAnswers,
   email: string,
-  emailSent: boolean,
+  emailStatus: string,
 ): string {
   const lines = [
     `Quiz completion (${kind === "result" ? "results viewed" : "details submitted"})`,
@@ -60,7 +60,7 @@ export function recordText(
   }
   if (kind === "details") {
     lines.push("", `Email: ${email || "not given"}`);
-    if (email) lines.push(`One-pager and prompt pack sent: ${emailSent ? "yes" : "no (send failed)"}`);
+    if (email) lines.push(`One-pager and prompt pack sent: ${emailStatus}`);
   }
   return lines.join("\n");
 }
@@ -69,11 +69,15 @@ function p(style: string, content: string) {
   return `<p style="margin:0 0 14px;line-height:1.55;${style}">${content}</p>`;
 }
 
+/** The "why you are getting this" line for the delivery email footer. */
+export const DELIVERY_WHY =
+  "You are getting this because you asked for it on the Leak Score quiz at bridenadvisory.com. You will get one follow-up email from us, and nothing after that.";
+
 export function visitorEmailSubject(): string {
   return "Your Leak Score and five prompts to try tonight";
 }
 
-export function visitorEmailHtml(result: QuizResult): string {
+export function visitorEmailHtml(result: QuizResult, footerHtml: string): string {
   const { band } = result;
   const leak = result.biggestLeak;
   const tierLine = band.tier
@@ -118,11 +122,11 @@ export function visitorEmailHtml(result: QuizResult): string {
   ${p("color:#4b5b6c;", "Book the free assessment: 30 to 45 minutes about how your business actually runs, and a written recommendation naming the right starting tier, or an honest &ldquo;not yet.&rdquo; No obligation.")}
 
   <hr style="border:none;border-top:1px solid #dbe2ec;margin:26px 0;">
-  <p style="margin:0;font-size:12px;line-height:1.5;color:#4b5b6c;">You are getting this one email because you asked for it on the quiz at bridenadvisory.com. It was sent by Chris Briden, Briden Advisory, AI consulting for small businesses in the Greater Toronto Area. To opt out of any further email from us, tell us on <a href="${SITE}/contact" style="color:#4b5b6c;">${SITE}/contact</a> and we will remove your address. How we handle your information: <a href="${SITE}/privacy" style="color:#4b5b6c;">${SITE}/privacy</a>.</p>
+  ${footerHtml}
 </div></body></html>`;
 }
 
-export function visitorEmailText(result: QuizResult): string {
+export function visitorEmailText(result: QuizResult, footerText: string): string {
   const { band } = result;
   const leak = result.biggestLeak;
   return [
@@ -148,7 +152,7 @@ export function visitorEmailText(result: QuizResult): string {
     "",
     `Book a conversation: ${SITE}/contact`,
     "",
-    `You are getting this one email because you asked for it on the quiz at bridenadvisory.com. It was sent by Chris Briden, Briden Advisory, AI consulting for small businesses in the Greater Toronto Area. To opt out of any further email from us, tell us at ${SITE}/contact and we will remove your address. Privacy: ${SITE}/privacy`,
+    footerText,
   ]
     .filter((l) => l !== undefined)
     .join("\n");
