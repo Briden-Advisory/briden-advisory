@@ -1,4 +1,6 @@
-// Scripted click-through demos (brief section 4, Dec 10 2026). Pure data: no
+// Scripted demos (brief section 4, Dec 10 2026; playback model revised
+// the same day: auto-playing assistant steps, taps only at the owner's
+// moments). Pure data: no
 // live AI and no network calls. Rendered by src/components/DemoPlayer.tsx.
 // Every name, business and figure here belongs to an example scenario and is
 // not a client result. Names are placeholders. No email addresses, phone
@@ -20,11 +22,20 @@ export type DemoStep = {
   /** Time or day shown in the small label above the frame. */
   when: string;
   /**
-   * The in-scenario action the visitor clicks to move on (for example
-   * "Send the email"), instead of a generic Next button. Steps whose frame
-   * carries its own button (approve, action, web with an action) omit it.
+   * Playback (Chris, Dec 10 2026): "auto" steps play themselves once the
+   * visitor starts the demo, with the assistant's work shown happening
+   * (drafts type out, messages arrive). "tap" steps are the owner's own
+   * moments, the approval gate and the "job done" tap, and they wait for
+   * the visitor's click. The tap counts in each demo's copy are the count
+   * of its "tap" steps, so the two must stay in step.
    */
-  advance?: string;
+  mode: "auto" | "tap";
+  /** Shown in the "assistant at work" line while an auto step plays. */
+  activity?: string;
+  /** How many assistant actions this step represents, for the live tally. */
+  ai?: number;
+  /** Extra milliseconds to hold an auto step before moving on. */
+  dwell?: number;
   /** One line telling the visitor what is happening. Also read out by screen readers. */
   caption: string;
   frame: DemoFrame;
@@ -49,13 +60,14 @@ export const DEMO_FIX_A_LEAK: Demo = {
   id: "fix-a-leak",
   tier: "Fix a Leak",
   title: "The enquiry that didn\u2019t wait",
-  seconds: "About 40 seconds",
+  seconds: "About 30 seconds",
   intro: "One late-night enquiry, from inbox to booked job, with one tap from the owner.",
   steps: [
     {
       when: "9:40 PM",
       caption: "An enquiry lands in the owner\u2019s inbox after hours.",
-  advance: "Draft the reply",
+mode: "auto",
+dwell: 1600,
       frame: {
         kind: "email",
         from: "Jordan P. (example customer)",
@@ -68,7 +80,9 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "9:41 PM",
       caption: "The assistant drafts a reply offering two real times from the owner\u2019s calendar.",
-  advance: "Send for approval",
+mode: "auto",
+activity: "Drafting the reply\u2026",
+ai: 1,
       frame: {
         kind: "email",
         from: "Assistant (draft)",
@@ -84,6 +98,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "Morning",
       caption: "The owner taps Approve over coffee.",
+mode: "tap",
       frame: {
         kind: "approve",
         prompt: "Reply to Jordan P. is ready",
@@ -94,7 +109,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "Soon after",
       caption: "The customer picks Thursday 10 AM.",
-  advance: "Book Thursday 10:00 AM",
+mode: "auto",
       frame: {
         kind: "text",
         threads: [
@@ -111,7 +126,10 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "Thursday",
       caption: "Booked. The visit is on the owner\u2019s calendar and the customer has a confirmation.",
-  advance: "See the result",
+mode: "auto",
+activity: "Booking it and sending the confirmation\u2026",
+ai: 1,
+dwell: 1500,
       frame: {
         kind: "text",
         threads: [
@@ -125,6 +143,7 @@ export const DEMO_FIX_A_LEAK: Demo = {
     {
       when: "The result",
       caption: "What it added up to.",
+mode: "auto",
       frame: {
         kind: "outcome",
         text: "Answered in minutes, booked before the owner finished his coffee. Touches by the owner: one tap.",
@@ -137,13 +156,14 @@ export const DEMO_DIGITAL_ARM: Demo = {
   id: "digital-arm",
   tier: "The Digital Arm",
   title: "The quote that came back",
-  seconds: "About 50 seconds",
+  seconds: "About 40 seconds",
   intro: "A quote that went quiet, followed up and paid, with two taps from the owner.",
   steps: [
     {
       when: "Tuesday",
       caption: "A $4,800 quote goes out.",
-  advance: "Draft the follow-up",
+mode: "auto",
+dwell: 1500,
       frame: {
         kind: "email",
         from: "Example Renovations",
@@ -156,7 +176,9 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "Friday",
       caption: "No reply yet, so the assistant drafts the follow-up.",
-  advance: "Send for approval",
+mode: "auto",
+activity: "Drafting the follow-up\u2026",
+ai: 1,
       frame: {
         kind: "email",
         from: "Assistant (draft)",
@@ -172,6 +194,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "Friday",
       caption: "The owner approves the follow-up.",
+mode: "tap",
       frame: {
         kind: "approve",
         prompt: "Follow-up to Pat R. is ready",
@@ -182,7 +205,8 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "Within the hour",
       caption: "The customer replies and books.",
-  advance: "Book the job",
+mode: "auto",
+ai: 1,
       frame: {
         kind: "text",
         threads: [
@@ -200,7 +224,8 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "After the job",
       caption: "The job is done and the invoice is paid.",
-  advance: "Draft the review request",
+mode: "auto",
+dwell: 1500,
       frame: {
         kind: "payment",
         title: "Invoice, example scenario",
@@ -214,7 +239,9 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "After the job",
       caption: "The assistant drafts the review request.",
-  advance: "Send for approval",
+mode: "auto",
+activity: "Drafting the review request\u2026",
+ai: 1,
       frame: {
         kind: "email",
         from: "Assistant (draft)",
@@ -230,6 +257,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "After the job",
       caption: "The owner approves the review request.",
+mode: "tap",
       frame: {
         kind: "approve",
         prompt: "Review request to Pat R. is ready",
@@ -240,6 +268,7 @@ export const DEMO_DIGITAL_ARM: Demo = {
     {
       when: "The result",
       caption: "What it added up to.",
+mode: "auto",
       frame: {
         kind: "outcome",
         text: "A quote that was going quiet on Friday paid on Tuesday. Touches by the owner: two taps.",
@@ -252,12 +281,14 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
   id: "one-front-door",
   tier: "One Front Door",
   title: "From click to five stars",
-  seconds: "About 70 seconds",
+  seconds: "About 55 seconds",
   intro: "A whole job, from a website booking to a five-star review, with two taps from the owner.",
   steps: [
     {
       when: "9:40 PM",
       caption: "A homeowner lands on the brand new website, picks the service and sees real availability.",
+mode: "auto",
+dwell: 2000,
       frame: {
         kind: "web",
         url: "example-heating.example",
@@ -271,7 +302,9 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "9:41 PM",
       caption: "The booking goes through and the assistant confirms instantly by text.",
-  advance: "Send the job reminder",
+mode: "auto",
+activity: "Sending the confirmation\u2026",
+ai: 1,
       frame: {
         kind: "text",
         threads: [
@@ -285,7 +318,9 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Day before",
       caption: "The customer gets a job reminder, and the owner gets a quiet note with the address and what the job needs.",
-  advance: "Send the on-our-way message",
+mode: "auto",
+activity: "Sending the reminder and the owner\u2019s note\u2026",
+ai: 1,
       frame: {
         kind: "text",
         threads: [
@@ -300,7 +335,9 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Job morning",
       caption: "An \u201con our way\u201d message goes out on its own.",
-  advance: "Do the job",
+mode: "auto",
+activity: "Sending the on-our-way message\u2026",
+ai: 1,
       frame: {
         kind: "text",
         threads: [{ label: "Sam T.", messages: [{ from: "us", text: "We\u2019re on our way and will arrive around 10:00 AM." }] }],
@@ -309,12 +346,16 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Job done",
       caption: "Owner touch one: he taps \u201cjob done\u201d.",
+mode: "tap",
       frame: { kind: "action", prompt: "Finished at Sam T.?", button: "Job done" },
     },
     {
       when: "Right after",
       caption: "The assistant sends the invoice with a payment link.",
-  advance: "Pay the invoice",
+mode: "auto",
+activity: "Sending the invoice\u2026",
+ai: 1,
+dwell: 1500,
       frame: {
         kind: "payment",
         title: "Invoice, example scenario",
@@ -328,7 +369,9 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Same day",
       caption: "Payment lands. The receipt and a thank-you follow automatically.",
-  advance: "Ask for a review",
+mode: "auto",
+ai: 1,
+dwell: 1500,
       frame: {
         kind: "payment",
         title: "Receipt, example scenario",
@@ -342,7 +385,9 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Next morning",
       caption: "The post-job email asks for a Google review, link included.",
-  advance: "See the review",
+mode: "auto",
+activity: "Sending the review request\u2026",
+ai: 1,
       frame: {
         kind: "email",
         from: "Example Heating Co.",
@@ -355,7 +400,9 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Next morning",
       caption: "The review lands at five stars, and the assistant drafts the owner\u2019s reply.",
-  advance: "Send for approval",
+mode: "auto",
+activity: "Drafting the reply\u2026",
+ai: 1,
       frame: {
         kind: "review",
         stars: 5,
@@ -367,6 +414,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "Next morning",
       caption: "Owner touch two: he taps Approve on the reply.",
+mode: "tap",
       frame: {
         kind: "approve",
         prompt: "Reply to Sam T.\u2019s review is ready",
@@ -377,6 +425,7 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
     {
       when: "The result",
       caption: "What it added up to.",
+mode: "auto",
       frame: {
         kind: "outcome",
         closing: "Yesterday: one job booked, one completed, $850 collected, one new five-star review.",
