@@ -2,6 +2,7 @@
 // button is the site's one call-to-action button, "Book a conversation"
 // (Chris, Dec 9 2026). Every "Book a conversation" button uses the shared
 // style in @/lib/ctaButton: navy fill, white text, rust accent.
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Tier } from "@/lib/tiers";
@@ -111,15 +112,29 @@ export function AssessmentBlock({
 export function AssessmentHeroCard({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`bg-navy-deep text-white rounded-lg border-b-4 border-rust shadow-md p-5 sm:p-8 ${className}`}
+      className={`bg-navy-deep text-white rounded-lg border-b-4 border-rust shadow-md p-4 sm:p-7 ${className}`}
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Free assessment</p>
-      <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">Not sure where to start?</h2>
-      <p className="text-white/80 leading-relaxed mt-3">
+      <div className="flex items-center gap-4 sm:gap-5">
+        <Image
+          src="/chris-briden.jpg"
+          alt="Chris Briden"
+          width={320}
+          height={400}
+          priority
+          className="w-28 sm:w-32 lg:w-36 h-auto aspect-[4/5] shrink-0 rounded-[50%] object-cover object-top border-2 border-white/80 shadow-sm"
+        />
+        <div className="min-w-0">
+          <p className="font-display text-xl sm:text-2xl font-bold leading-tight">Chris Briden</p>
+          <p className="text-xs sm:text-sm text-white/70 mt-1">Serving the GTA<br />Vaughan, Ontario</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 mt-2 sm:mt-4">Free assessment</p>
+        </div>
+      </div>
+      <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3 sm:mt-5">Not sure where to start?</h2>
+      <p className="text-white/80 leading-snug sm:leading-relaxed mt-2 sm:mt-3">
         Book a free assessment. You get a written recommendation naming the
         right starting tier, or an honest &ldquo;not yet.&rdquo; No obligation.
       </p>
-      <AssessmentLink className="mt-5 sm:mt-6 w-full sm:w-auto ring-offset-navy-deep ring-1 ring-white/50" />
+      <AssessmentLink className="mt-4 sm:mt-6 w-full sm:w-auto ring-offset-navy-deep ring-1 ring-white/50" />
     </div>
   );
 }
