@@ -1,13 +1,12 @@
 // Tier layout used wherever the three tiers appear together (home page
 // "Ways to get started" and the services page): three tier cards with
 // name, price, descriptor, bullets, a link to the tier page and a
-// "See a demo" button to the tier page (its demo is at the top). The upgrade path, care plan, how-it-works and price panel
+// "See a demo" and quiz text links to the tier page and the quiz. The upgrade path, care plan, how-it-works and price panel
 // pieces are also exported for the services and tier pages.
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { AssessmentLink } from "@/components/AssessmentCta";
-import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 import { ADD_ONS, CARE_PLAN, GUARANTEE, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
 
 type Level = 2 | 3;
@@ -126,15 +125,25 @@ export default function TierPricing({
                 See everything in {tier.name}
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              {/* "See a demo": opens the tier page, where the demo is at the top. */}
+              {/* "See a demo" and the quiz: plain text links, not buttons
+                  (Chris, Dec 10 2026). The demo link opens the tier page,
+                  where the demo sits at the top. */}
               <Link
                 href={tier.href}
                 data-cta="see-a-demo"
                 aria-label={`See a demo of ${tier.name}`}
-                className={`${CTA_BUTTON_CLASS} px-6 py-3 w-full sm:w-auto ring-1 ring-white/50 ring-offset-navy-deep`}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition"
               >
                 See a demo
-                <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/quiz"
+                data-cta="take-quiz"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white border-b border-white/40 pb-0.5 hover:border-white transition"
+              >
+                Take the two minute quiz
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -147,9 +156,20 @@ export default function TierPricing({
 /** The 30-day promise, shown wherever the prices are. No button. */
 export function ThirtyDayPromise({ className = "" }: { className?: string }) {
   return (
-    <div className={`border-l-4 border-rust bg-mist rounded-r-lg p-6 sm:p-8 max-w-3xl ${className}`}>
+    <div className={`border-l-4 border-rust bg-mist rounded-r-lg p-6 sm:p-8 ${className}`}>
       <p className="text-ink-soft leading-relaxed text-lg">
         <strong className="font-display font-bold text-navy-ink">{GUARANTEE.lead}</strong> {GUARANTEE.rest}
+      </p>
+    </div>
+  );
+}
+
+/** Upgrade path in the same panel layout as the 30-day promise (services page, Chris, Dec 10 2026). */
+export function UpgradePromise({ className = "" }: { className?: string }) {
+  return (
+    <div className={`border-l-4 border-rust bg-mist rounded-r-lg p-6 sm:p-8 ${className}`}>
+      <p className="text-ink-soft leading-relaxed text-lg">
+        <strong className="font-display font-bold text-navy-ink">{UPGRADE_PATH.lead}</strong> {UPGRADE_PATH.rest}
       </p>
     </div>
   );
@@ -190,7 +210,7 @@ export function UpgradeAndCare({ level = 2, className = "" }: { level?: Level; c
 }
 
 /** Short add-ons list (services page). No fixed prices: each add-on is priced in the proposal. */
-export function AddOns({ level = 2, className = "" }: { level?: Level; className?: string }) {
+export function AddOns({ level = 2, className = "", carePlanFirst = false }: { level?: Level; className?: string; carePlanFirst?: boolean }) {
   return (
     <div className={`border border-line rounded-lg overflow-hidden ${className}`}>
       <div className="bg-mist border-b border-line px-5 sm:px-6 py-4">
@@ -199,6 +219,14 @@ export function AddOns({ level = 2, className = "" }: { level?: Level; className
         </Heading>
       </div>
       <ul className="divide-y divide-line">
+        {carePlanFirst && (
+          <li className="px-5 sm:px-6 py-4 sm:flex sm:items-baseline sm:justify-between sm:gap-8">
+            <span className="font-bold text-navy-ink">{CARE_PLAN.lead}</span>{" "}
+            <span className="block sm:inline text-ink-soft mt-1 sm:mt-0 sm:text-right sm:max-w-md">
+              {CARE_PLAN.rest}
+            </span>
+          </li>
+        )}
         {ADD_ONS.items.map((item) => (
           <li
             key={item.label}

@@ -10,26 +10,8 @@ import DemoSection from "@/components/DemoSection";
 import { DEMOS } from "@/lib/demos";
 import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 import { OFFER, OFFER_FAQS } from "@/lib/tiers";
+import { PROOF_STATS } from "@/lib/credibility";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-
-const PROOF_STATS = [
-  {
-    figure: "20+ years",
-    label: "Experience in technology and leadership at BlackBerry, Red Hat, New Relic, Datadog, CloudBees and Docker.",
-  },
-  {
-    figure: "AI, put to work",
-    label: "At CloudBees, I brought AI into the Canadian business I ran. It helped us win business and took routine work off the team, and I helped roll the same approach out across the whole company. The business grew 25% a year for five years, to roughly $4M.",
-  },
-  {
-    figure: "A tech stack that fits",
-    label: "I have spent my career helping organizations choose the technology that was right for their business, not always the one I was selling, and putting the pieces together into a solution that works.",
-  },
-  {
-    figure: "Outcomes Delivered",
-    label: "I am accountable for the outcome, not just the pitch. The work is not done when the plan is presented; it is done when the result shows up in your business.",
-  },
-];
 
 const WHO_I_HELP = [
   {
@@ -140,18 +122,25 @@ export default function HomePage() {
               Book a free assessment
               <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
             </Link>
-            {/* Second door: a secondary text link, not a second button. */}
-            <p className="mt-4 text-[0.9375rem] sm:text-base text-ink-soft">
-              Or see where you are leaking first:{" "}
+            {/* Second door: the Leak Score, moved up into the hero and
+                kept compact (Chris, Dec 10 2026). */}
+            <div className="mt-5 border border-line rounded-lg bg-mist px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 max-w-2xl">
+              <div className="min-w-0">
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-navy">The Leak Score</p>
+                <p className="text-sm sm:text-[0.9375rem] text-ink-soft leading-snug mt-1">
+                  Where is your front office leaking? Six taps, about two minutes: a score out of 15, no email needed.
+                </p>
+              </div>
               <Link
                 href="/quiz"
-                id="hero-quiz-link"
-                className="font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition whitespace-nowrap"
+                id="hero-quiz-button"
+                data-cta="take-quiz"
+                className={`${CTA_BUTTON_CLASS} px-5 py-2.5 text-sm shrink-0 w-full sm:w-auto`}
               >
-                take a two minute quiz
-                <ArrowRight className="inline w-4 h-4 ml-1 -mt-0.5" />
+                Take the two minute quiz
+                <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
               </Link>
-            </p>
+            </div>
           </div>
         </div>
       </section>
@@ -197,31 +186,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quiz door */}
-      <section className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 grid md:grid-cols-[1fr_auto] gap-6 items-center">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">The Leak Score</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
-              Where is your front office leaking?
-            </h2>
-            <p className="text-lg text-ink-soft leading-relaxed mt-3">
-              Six taps, about two minutes. You get a score out of 15, your biggest leak in plain words and what your
-              admin time is worth, with no email needed.
-            </p>
-          </div>
-          <Link
-            href="/quiz"
-            id="quiz-section-button"
-            data-cta="take-quiz"
-            className={`${CTA_BUTTON_CLASS} px-6 py-3 w-full sm:w-auto`}
-          >
-            Take a two minute quiz
-            <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </section>
-
       {/* The offer */}
       <section className="border-b border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
@@ -251,7 +215,7 @@ export default function HomePage() {
         <div className="mt-10">
           <TierPricing level={3} />
         </div>
-        <ThirtyDayPromise className="mt-8" />
+        <ThirtyDayPromise className="mt-8 max-w-3xl" />
       </section>
 
       {/* How it works */}
@@ -267,6 +231,26 @@ export default function HomePage() {
       <section className="bg-mist border-y border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <DemoSection demo={DEMOS["fix-a-leak"]} />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-mist border-y border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
+            Questions
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
+            Straight answers to fair questions
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6 mt-10">
+            {FAQS.map((item) => (
+              <div key={item.q} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
+                <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.q}</h3>
+                <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -306,26 +290,6 @@ export default function HomePage() {
             Read the full story
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-mist border-y border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            Questions
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
-            Straight answers to fair questions
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6 mt-10">
-            {FAQS.map((item) => (
-              <div key={item.q} className="bg-paper border border-line rounded-lg p-6 sm:p-7">
-                <h3 className="text-lg font-bold text-navy-ink leading-snug">{item.q}</h3>
-                <p className="text-ink-soft leading-relaxed mt-3 text-[0.95rem]">{item.a}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

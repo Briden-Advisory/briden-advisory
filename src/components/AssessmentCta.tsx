@@ -90,17 +90,41 @@ export function AssessmentButton({
   );
 }
 
+/**
+ * The two minute quiz button, in the same shared style. Sits alongside
+ * the assessment button where Chris wants both doors offered.
+ */
+export function QuizButton({
+  className = "",
+}: {
+  className?: string;
+}) {
+  return (
+    <Link
+      href="/quiz"
+      data-cta="take-quiz"
+      className={`${CTA_BUTTON_CLASS} px-6 py-3 ${className}`}
+    >
+      Take the two minute quiz
+      <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
 /** Dedicated free assessment block (home page and services page). */
 export function AssessmentBlock({
   level = 2,
   className = "",
+  bare = false,
 }: {
   level?: 2 | 3;
   className?: string;
+  /** Drop the block's own box when it sits inside a combined box (services page). */
+  bare?: boolean;
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
-    <div className={`border-2 border-navy-deep rounded-lg bg-paper p-6 sm:p-8 lg:p-10 grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center ${className}`}>
+    <div className={`${bare ? "" : "border-2 border-navy-deep rounded-lg bg-paper p-6 sm:p-8 lg:p-10"} grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center ${className}`}>
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">Start here</p>
         <Heading className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
@@ -134,11 +158,14 @@ export function AssessmentBanner({
   tier,
   title,
   conversation = true,
+  bothButtons = false,
   padding = "pb-16 sm:pb-20",
 }: {
   tier?: Tier;
   title?: string;
   conversation?: boolean;
+  /** Tier pages (Chris, Dec 10 2026): both doors inside the banner box. */
+  bothButtons?: boolean;
   padding?: string;
 }) {
   return (
@@ -155,22 +182,44 @@ export function AssessmentBanner({
             &ldquo;not yet.&rdquo; No obligation.
           </p>
         </div>
-        {!conversation && (
-          <AssessmentLink tier={tier} className="shrink-0 ring-offset-navy-deep ring-1 ring-white/50" />
+        {bothButtons ? (
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <AssessmentLink tier={tier} className="ring-offset-navy-deep ring-1 ring-white/50" />
+            <QuizButton className="ring-offset-navy-deep ring-1 ring-white/50" />
+          </div>
+        ) : (
+          !conversation && (
+            <AssessmentLink tier={tier} className="shrink-0 ring-offset-navy-deep ring-1 ring-white/50" />
+          )
         )}
       </div>
-      {conversation && (
-        <div className="text-center mt-12 sm:mt-14">
-          <p className="font-display text-xl sm:text-2xl font-bold text-navy-ink">
-            Rather talk it through first?
-          </p>
-          <p className="text-ink-soft leading-relaxed mt-2 max-w-xl mx-auto">
-            Tell me what is not working. Every enquiry gets a personal reply,
-            and the conversation is about your business, not a pitch.
-          </p>
-          <AssessmentButton href={tier ? `/contact?offer=${tier.key}` : "/contact"} className="mt-6" />
-        </div>
-      )}
+      {conversation && <TalkThroughClose tier={tier} />}
     </section>
+  );
+}
+
+/**
+ * The "Rather talk it through first?" page close, with the assessment
+ * button. Used by AssessmentBanner and on its own where a page drops the
+ * banner but keeps the close (services page, Chris, Dec 10 2026).
+ */
+export function TalkThroughClose({
+  tier,
+  className = "",
+}: {
+  tier?: Tier;
+  className?: string;
+}) {
+  return (
+    <div className={`text-center mt-12 sm:mt-14 ${className}`}>
+      <p className="font-display text-xl sm:text-2xl font-bold text-navy-ink">
+        Rather talk it through first?
+      </p>
+      <p className="text-ink-soft leading-relaxed mt-2 max-w-xl mx-auto">
+        Tell me what is not working. Every enquiry gets a personal reply,
+        and the conversation is about your business, not a pitch.
+      </p>
+      <AssessmentButton href={tier ? `/contact?offer=${tier.key}` : "/contact"} className="mt-6" />
+    </div>
   );
 }
