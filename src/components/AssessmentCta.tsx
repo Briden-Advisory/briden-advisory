@@ -103,6 +103,28 @@ export function AssessmentBlock({
 }
 
 /**
+ * Free assessment card for the home page hero (Chris, Dec 9 2026). Same
+ * navy card and content as the closing banner, stacked vertically for a
+ * narrow column, with a rust base like the buttons. The duration is left
+ * out while the 30 vs 30 to 45 minute question is unresolved.
+ */
+export function AssessmentHeroCard({ className = "" }: { className?: string }) {
+  return (
+    <div
+      className={`bg-navy-deep text-white rounded-lg border-b-4 border-rust shadow-md p-5 sm:p-8 ${className}`}
+    >
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Free assessment</p>
+      <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">Not sure where to start?</h2>
+      <p className="text-white/80 leading-relaxed mt-3">
+        Book a free assessment. You get a written recommendation naming the
+        right starting tier, or an honest &ldquo;not yet.&rdquo; No obligation.
+      </p>
+      <AssessmentLink className="mt-5 sm:mt-6 w-full sm:w-auto ring-offset-navy-deep ring-1 ring-white/50" />
+    </div>
+  );
+}
+
+/**
  * Closing free assessment banner. With `conversation`, the page's single
  * "Book a conversation" button follows as the very page close.
  */
