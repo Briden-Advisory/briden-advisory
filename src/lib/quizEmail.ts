@@ -76,11 +76,11 @@ function p(style: string, content: string) {
 
 /**
  * The prompt pack PDF ("Five Prompts to Try Tonight"). Bertram is producing
- * it; once it is in public/ at this path, set PROMPT_PACK_PDF_READY to true
- * and Email 1 attaches it. Until then the five prompts go in the email body.
+ * it; it is hosted in public/ at this path and Email 1 attaches it. If
+ * PROMPT_PACK_PDF_READY is ever set to false, the five prompts go in the body.
  */
 export const PROMPT_PACK_PDF_PATH = "/five-prompts-to-try-tonight.pdf";
-export const PROMPT_PACK_PDF_READY = false;
+export const PROMPT_PACK_PDF_READY = true;
 export const PROMPT_PACK_PDF_FILENAME = "Five Prompts to Try Tonight.pdf";
 export const ONE_PAGER_FILENAME = "Your Leak Score.pdf";
 
