@@ -32,17 +32,23 @@ const TRADES = [
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-ink text-white/70">
+    <footer className="bg-navy-deep text-white/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="col-span-2">
-            <p className="font-display text-2xl font-bold text-white leading-none">
-              Briden Advisory
-            </p>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2">
-              AI Consulting for Small Businesses
-            </p>
+            <div className="flex items-center gap-3 max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/ba-badge-light.svg" alt="" aria-hidden="true" className="block h-12 sm:h-14 w-auto shrink-0" />
+              <div>
+                <p className="font-display text-2xl font-bold text-white leading-none">
+                  Briden Advisory
+                </p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 mt-2 max-[413px]:tracking-normal max-[359px]:tracking-[0.18em]">
+                  AI Consulting for Small Businesses
+                </p>
+              </div>
+            </div>
             <p className="text-sm leading-relaxed text-white/60 mt-5 max-w-sm">
               Your own AI assistant, set up and trained for your business,
               for GTA trades and appointment-based businesses, with fixed,

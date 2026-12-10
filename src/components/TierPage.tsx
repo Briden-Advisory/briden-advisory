@@ -48,7 +48,7 @@ export default function TierPage({
 
       {/* What's included */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <div id="included" className="relative bg-navy-ink text-white rounded-lg p-6 sm:p-10 scroll-mt-24">
+        <div id="included" className="relative bg-navy-deep text-white rounded-lg p-6 sm:p-10 scroll-mt-24">
           {legacyAnchors.map((id) => (
             <span key={id} id={id} className="absolute top-0 scroll-mt-24" aria-hidden="true" />
           ))}

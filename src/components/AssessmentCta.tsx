@@ -119,7 +119,7 @@ export function AssessmentBanner({
 }) {
   return (
     <section className={`max-w-6xl mx-auto px-4 sm:px-6 ${padding}`}>
-      <div className="bg-navy-ink text-white rounded-lg p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div className="bg-navy-deep text-white rounded-lg p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Free assessment</p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">
@@ -132,7 +132,7 @@ export function AssessmentBanner({
           </p>
         </div>
         {!conversation && (
-          <AssessmentLink tier={tier} className="shrink-0 ring-offset-navy-ink" />
+          <AssessmentLink tier={tier} className="shrink-0 ring-offset-navy-deep ring-1 ring-white/50" />
         )}
       </div>
       {conversation && (
