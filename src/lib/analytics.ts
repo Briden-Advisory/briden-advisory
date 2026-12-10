@@ -8,6 +8,8 @@ export const EVENT_BOOK_ASSESSMENT_CLICK = "Book Free Assessment Click";
 export const EVENT_QUIZ_STARTED = "Quiz Started";
 export const EVENT_QUIZ_COMPLETED = "Quiz Completed";
 export const EVENT_QUIZ_EMAIL_SUBMITTED = "Quiz Email Submitted";
+// Fired when a visitor reaches the last screen of a demo; props: { demo }.
+export const EVENT_DEMO_COMPLETED = "Demo Completed";
 
 // Live hostnames only, so local development and preview deployments
 // never send events. PlausibleAnalytics uses the same list for init().

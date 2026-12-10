@@ -5,17 +5,18 @@
 const TIERS = "src/lib/tiers.ts";
 const TIER_CARDS = "src/components/TierPricing.tsx";
 const TIER_PAGE = "src/components/TierPage.tsx";
+const DEMO = ["src/lib/demos.ts", "src/components/DemoPlayer.tsx", "src/components/DemoSection.tsx"];
 const CTA = "src/components/AssessmentCta.tsx";
 const GUIDES = "src/lib/guides.ts";
 const GUIDE_PAGE = "src/components/GuideChecklist.tsx";
 const guide = (slug) => [`src/app/guides/${slug}/page.tsx`, GUIDES, GUIDE_PAGE, CTA];
 
 export const ROUTES = {
-  "/": ["src/app/page.tsx", TIERS, TIER_CARDS, CTA],
+  "/": ["src/app/page.tsx", TIERS, TIER_CARDS, CTA, ...DEMO],
   "/services": ["src/app/services/page.tsx", TIERS, TIER_CARDS, "src/components/TierChooser.tsx", CTA],
-  "/services/fix-a-leak": ["src/app/services/fix-a-leak/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA],
-  "/services/digital-arm": ["src/app/services/digital-arm/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA],
-  "/services/one-front-door": ["src/app/services/one-front-door/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA],
+  "/services/fix-a-leak": ["src/app/services/fix-a-leak/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA, ...DEMO],
+  "/services/digital-arm": ["src/app/services/digital-arm/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA, ...DEMO],
+  "/services/one-front-door": ["src/app/services/one-front-door/page.tsx", TIERS, TIER_CARDS, TIER_PAGE, CTA, ...DEMO],
   "/about": ["src/app/about/page.tsx", CTA],
   "/guides": ["src/app/guides/page.tsx", GUIDES, CTA],
   "/guides/missed-call-checklist": guide("missed-call-checklist"),

@@ -35,3 +35,13 @@ body {
   background-color: var(--color-navy);
   color: #fff;
 }
+
+/* Demo player: a short fade when the screen changes. Skipped entirely for
+   visitors who prefer reduced motion. */
+@keyframes demo-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-frame-in { animation: demo-in 220ms ease-out; }
+}

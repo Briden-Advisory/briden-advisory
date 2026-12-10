@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing, { HowItWorksSteps, ThirtyDayPromise } from "@/components/TierPricing";
 import Image from "next/image";
+import DemoSection from "@/components/DemoSection";
+import { DEMOS } from "@/lib/demos";
 import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 import { OFFER, OFFER_FAQS } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -258,6 +260,15 @@ export default function HomePage() {
           How it works
         </h2>
         <HowItWorksSteps className="mt-10" />
+      </section>
+
+      {/* Demo 1: scripted click-through. The homepage's second
+          "Book a conversation" button sits under it (the hero holds the
+          other). */}
+      <section className="bg-mist border-y border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <DemoSection demo={DEMOS["fix-a-leak"]} />
+        </div>
       </section>
 
       {/* Track record */}
