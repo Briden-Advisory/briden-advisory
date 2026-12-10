@@ -26,6 +26,7 @@ export const ROUTES = {
   "/guides/after-hours-call-coverage": guide("after-hours-call-coverage"),
   "/trades/hvac": ["src/app/trades/hvac/page.tsx", "src/components/TradePage.tsx", CTA],
   "/trades/plumbing": ["src/app/trades/plumbing/page.tsx", "src/components/TradePage.tsx", CTA],
+  "/quiz": ["src/app/quiz/page.tsx", "src/components/Quiz.tsx", "src/lib/quiz.ts", CTA],
   "/contact": ["src/app/contact/page.tsx", "src/components/ContactForm.tsx", "src/lib/offers.ts", TIERS],
   "/privacy": ["src/app/privacy/page.tsx"],
   "/terms": ["src/app/terms/page.tsx"],

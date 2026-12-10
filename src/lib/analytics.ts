@@ -5,6 +5,9 @@ import { track } from "@plausible-analytics/tracker";
 export const EVENT_CONTACT_FORM_SUBMITTED = "Contact Form Submitted";
 export const EVENT_BOOK_CONVERSATION_CLICK = "Book a Conversation Click";
 export const EVENT_BOOK_ASSESSMENT_CLICK = "Book Free Assessment Click";
+export const EVENT_QUIZ_STARTED = "Quiz Started";
+export const EVENT_QUIZ_COMPLETED = "Quiz Completed";
+export const EVENT_QUIZ_EMAIL_SUBMITTED = "Quiz Email Submitted";
 
 // Live hostnames only, so local development and preview deployments
 // never send events. PlausibleAnalytics uses the same list for init().

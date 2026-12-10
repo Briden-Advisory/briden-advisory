@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
-    "How Briden Advisory handles the information you share through this website: contact form enquiries, privacy-friendly analytics, and nothing beyond what running the site requires.",
+    "How Briden Advisory handles the information you share through this website: contact form enquiries, the Leak Score quiz, privacy-friendly analytics, and nothing beyond what running the site requires.",
   path: "/privacy",
 });
 
@@ -45,13 +45,38 @@ export default function PrivacyPage() {
           </p>
         </div>
         <div>
+          <h2 className="font-display text-2xl font-bold text-navy-ink">The Leak Score quiz</h2>
+          <p className="mt-3">
+            The quiz at /quiz asks six questions and shows your score
+            without asking for anything about you. When your results appear,
+            your answers and score are recorded and emailed to Briden
+            Advisory, with no name or email address attached. After the
+            score, the quiz offers four optional questions about your
+            business (kind of business, number of people, what your email
+            and calendar run on, and enquiries a week) so your free
+            assessment is useful; they never change your score. If you
+            choose to save them, they are recorded with your answers.
+          </p>
+          <p className="mt-3">
+            If you also give your email address and tick the box asking for
+            it, we send you one email with your results and the five
+            prompts, and the record to Briden Advisory includes your email
+            address. We use it for that email; it is not sold, rented or
+            shared. You can ask us
+            to remove it at any time through the contact page. Quiz records
+            are emails kept like enquiry emails, and a daily summary of
+            quiz results (counts, scores and any details you left) is sent
+            to Briden Advisory&rsquo;s go-to-market lead.
+          </p>
+        </div>
+        <div>
           <h2 className="font-display text-2xl font-bold text-navy-ink">Analytics</h2>
           <p className="mt-3">
             This site uses Plausible Analytics, a privacy-friendly service,
             to count visits and see which pages are read. It also counts
             when a Book a conversation or Book your free assessment
             button is clicked and when the
-            contact form is sent, without recording what you wrote or
+            contact form is sent, and when the quiz is started, completed or its email form is sent, without recording what you wrote or
             who you are. It does not use
             cookies, so there is no cookie banner. This site does not run
             advertising trackers. The hosting provider also keeps standard
@@ -63,7 +88,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-2xl font-bold text-navy-ink">Who else is involved</h2>
           <p className="mt-3">
             The site is hosted on Vercel, visit counts are collected by
-            Plausible Analytics, and contact form messages are sent using
+            Plausible Analytics, and contact form and quiz emails are sent using
             Resend. Each of those services processes information
             only as needed to provide its service. Briden Advisory does not
             share your information with anyone else, except where the law

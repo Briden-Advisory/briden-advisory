@@ -138,6 +138,18 @@ export default function HomePage() {
               Book a free assessment
               <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
             </Link>
+            {/* Second door: a secondary text link, not a second button. */}
+            <p className="mt-4 text-[0.9375rem] sm:text-base text-ink-soft">
+              Or see where you are leaking first:{" "}
+              <Link
+                href="/quiz"
+                id="hero-quiz-link"
+                className="font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition whitespace-nowrap"
+              >
+                take the 2-minute quiz
+                <ArrowRight className="inline w-4 h-4 ml-1 -mt-0.5" />
+              </Link>
+            </p>
           </div>
         </div>
       </section>
@@ -180,6 +192,29 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Quiz door */}
+      <section className="border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">The Leak Score</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-ink mt-3">
+              Where is your front office leaking?
+            </h2>
+            <p className="text-lg text-ink-soft leading-relaxed mt-3">
+              Six taps, about two minutes. You get a score out of 15, your biggest leak in plain words and what your
+              admin time is worth, with no email needed.
+            </p>
+          </div>
+          <Link
+            href="/quiz"
+            className="inline-flex items-center gap-1.5 font-semibold text-navy-deep border-b-2 border-navy/40 pb-0.5 hover:border-navy transition w-fit"
+          >
+            Take the quiz
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
