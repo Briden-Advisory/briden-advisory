@@ -19,19 +19,47 @@ const OFFER_BY_PATH: Record<string, string> = {
 export default function MobileBookBar() {
   const pathname = usePathname();
   // On the home page the hero has its own "Book a free assessment"
-  // button, so the bar steps aside while that card is on screen.
+  // button, so the bar steps aside while that button is inside the visible viewport.
   const [heroButtonInView, setHeroButtonInView] = useState(false);
   useEffect(() => {
     setHeroButtonInView(false);
     if (pathname !== "/") return;
-    const card = document.getElementById("hero-assessment-button");
-    if (!card || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroButtonInView(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
-    observer.observe(card);
-    return () => observer.disconnect();
+    const button = document.getElementById("hero-assessment-button");
+    if (!button) return;
+
+    // The headless and mobile browsers can have a layout viewport taller
+    // than what is actually on screen, so compare against the visual
+    // viewport instead of using IntersectionObserver's default root.
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const vv = window.visualViewport;
+      const visibleTop = vv ? vv.offsetTop : 0;
+      const visibleHeight = vv ? vv.height : window.innerHeight;
+      const visibleBottom = visibleTop + visibleHeight;
+      const rect = button.getBoundingClientRect();
+      // At least 15% of the button (or 8px) must be inside the visible area.
+      const needed = Math.min(rect.height, Math.max(8, rect.height * 0.15));
+      const overlap =
+        Math.min(rect.bottom, visibleBottom) - Math.max(rect.top, visibleTop);
+      setHeroButtonInView(overlap >= needed);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(check);
+    };
+
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("scroll", schedule);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
+    };
   }, [pathname]);
   if (pathname === "/contact") return null;
   const offer = OFFER_BY_PATH[pathname];
