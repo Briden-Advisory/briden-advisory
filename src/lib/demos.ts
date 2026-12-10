@@ -1,43 +1,59 @@
 // Scripted demos (brief section 4, Dec 10 2026; playback model revised
-// the same day: auto-playing assistant steps, taps only at the owner's
-// moments). Pure data: no
-// live AI and no network calls. Rendered by src/components/DemoPlayer.tsx.
-// Every name, business and figure here belongs to an example scenario and is
-// not a client result. Names are placeholders. No email addresses, phone
-// numbers or street addresses appear in any frame.
+// again the same day at Chris's direction: nothing auto-plays. The visitor
+// clicks through every step at their own pace. AI steps advance with a
+// Next button outside the frame; the owner's own moments advance only
+// with the green button inside the owner's phone frame, so the visitor's
+// tap count is exactly the count the demo's copy claims). One master
+// story (Jordan's furnace job) in three scaled versions: each tier shows
+// the slice of the loop it covers. Pure data: no live AI and no network
+// calls. Rendered by src/components/DemoPlayer.tsx. Every name, business
+// and figure here belongs to an example scenario and is not a client
+// result. Names are placeholders. No email addresses, phone numbers or
+// street addresses appear in any frame.
 
 export type DemoMessage = { from: "them" | "us"; text: string };
 
 export type DemoFrame =
   | { kind: "email"; from: string; to: string; subject: string; body: string[]; tag?: string }
-  | { kind: "text"; threads: { label: string; messages: DemoMessage[] }[] }
-  | { kind: "web"; url: string; heading: string; lines: string[]; options?: string[]; selected?: string; action?: string }
+  | { kind: "text"; messages: DemoMessage[] }
+  | { kind: "booking"; heading: string; lines: string[]; options: string[] }
+  | { kind: "briefing"; lines: string[] }
   | { kind: "payment"; title: string; lines: { label: string; value: string }[]; status: string }
-  | { kind: "review"; stars: number; author: string; text: string; reply?: string }
-  | { kind: "approve"; prompt: string; preview: string[]; button: string }
-  | { kind: "action"; prompt: string; button: string }
+  | { kind: "approve"; prompt: string; preview: string[] }
+  | { kind: "action"; prompt: string }
   | { kind: "outcome"; closing?: string; text: string };
+
+/** Who performs the step: the assistant, the owner, or the customer. */
+export type DemoActor = "ai" | "owner" | "customer";
 
 export type DemoStep = {
   /** Time or day shown in the small label above the frame. */
   when: string;
+  /** Who does this step. Drives the badge, the tally and the final review list. */
+  actor: DemoActor;
   /**
-   * Playback (Chris, Dec 10 2026): "auto" steps play themselves once the
-   * visitor starts the demo, with the assistant's work shown happening
-   * (drafts type out, messages arrive). "tap" steps are the owner's own
-   * moments, the approval gate and the "job done" tap, and they wait for
-   * the visitor's click. The tap counts in each demo's copy are the count
-   * of its "tap" steps, so the two must stay in step.
+   * Where the step happens, shown as the frame's label on every step:
+   * the customer's computer or phone, the owner's phone, the owner's
+   * daily briefing, or the job site.
    */
-  mode: "auto" | "tap";
-  /** Shown in the "assistant at work" line while an auto step plays. */
+  context: string;
+  /**
+   * How the visitor moves on. "next": a Next button outside the frame.
+   * "action": no Next button; the visitor clicks the step's own control
+   * inside the frame (the owner's green button, or the customer's time
+   * choice), and that click is the step.
+   */
+  advance: "next" | "action";
+  /** Label of the in-frame button on an owner action step, e.g. "Approve and send". */
+  actionLabel?: string;
+  /** Shown in the "assistant at work" line on AI steps. */
   activity?: string;
-  /** How many assistant actions this step represents, for the live tally. */
+  /** How many assistant actions this step represents, for the tally and the totals. */
   ai?: number;
-  /** Extra milliseconds to hold an auto step before moving on. */
-  dwell?: number;
   /** One line telling the visitor what is happening. Also read out by screen readers. */
   caption: string;
+  /** One line for this step in the final review list on the outcome screen. */
+  summary: string;
   frame: DemoFrame;
 };
 
@@ -45,7 +61,8 @@ export type Demo = {
   id: "fix-a-leak" | "digital-arm" | "one-front-door";
   tier: string;
   title: string;
-  seconds: string;
+  /** Short label for the section header, e.g. "1 owner tap". No runtimes: nothing auto-plays. */
+  meta: string;
   intro: string;
   steps: DemoStep[];
 };
@@ -54,99 +71,195 @@ export const DEMO_LABEL = "Example scenario, scripted";
 export const DEMO_DISCLAIMER =
   "Invented for illustration. The names and figures are not client results.";
 
-const OWNER_NOTE = "Approved by the owner before anything is sent.";
+const OWNER_NOTE = "Nothing is sent until the owner approves it.";
+
+// The shared opening of the master story: Jordan's enquiry, the draft,
+// and the owner's approval. Every tier starts here; the tiers differ in
+// how much of the loop runs after the booking.
+const OPENING: DemoStep[] = [
+  {
+    when: "9:40 PM",
+    actor: "customer",
+    context: "Customer's computer · Email",
+    advance: "next",
+    caption: "Jordan emails after hours, asking for someone to come out.",
+    summary: "Jordan emails, asking for someone to come out this week.",
+    frame: {
+      kind: "email",
+      from: "Jordan P. (example customer)",
+      to: "Example Heating Co.",
+      subject: "Furnace making a noise",
+      body: ["Hi, our furnace is making a noise. Can someone come out this week to look at it?"],
+      tag: "New enquiry",
+    },
+  },
+  {
+    when: "9:41 PM",
+    actor: "ai",
+    context: "Owner's inbox · Draft",
+    advance: "next",
+    activity: "Drafting the reply",
+    ai: 1,
+    caption: "The assistant drafts a reply offering two real times from the owner's calendar.",
+    summary: "The AI drafts a reply offering two real times.",
+    frame: {
+      kind: "email",
+      from: "Assistant (draft)",
+      to: "Jordan P.",
+      subject: "Re: Furnace making a noise",
+      body: [
+        "Thanks for getting in touch. We can come out this week.",
+        "You can book here: [booking link]. The times open right now are Thursday at 10:00 AM and Friday at 1:00 PM.",
+      ],
+      tag: "Draft, waiting for approval",
+    },
+  },
+  {
+    when: "Morning",
+    actor: "owner",
+    context: "Owner's phone",
+    advance: "action",
+    actionLabel: "Approve and send",
+    caption: "The reply to Jordan is ready. The owner approves it from his phone.",
+    summary: "You approve the reply; one tap.",
+    frame: {
+      kind: "approve",
+      prompt: "The reply to Jordan is ready",
+      preview: ["Offers Thursday 10:00 AM or Friday 1:00 PM, with the booking link.", OWNER_NOTE],
+    },
+  },
+  {
+    when: "Soon after",
+    actor: "ai",
+    context: "Customer's computer · Email",
+    advance: "next",
+    activity: "Sending the approved reply",
+    ai: 1,
+    caption: "The approved email goes back to Jordan with the booking link and the two times.",
+    summary: "The AI sends the reply with the booking link.",
+    frame: {
+      kind: "email",
+      from: "Example Heating Co.",
+      to: "Jordan P.",
+      subject: "Re: Furnace making a noise",
+      body: [
+        "Thanks for getting in touch. We can come out this week.",
+        "Book here: [booking link]. Open right now: Thursday at 10:00 AM, or Friday at 1:00 PM.",
+      ],
+      tag: "Sent after approval",
+    },
+  },
+  {
+    when: "Soon after",
+    actor: "customer",
+    context: "Customer's computer · Booking",
+    advance: "action",
+    caption: "Jordan opens the booking link and picks a time. Click a time to book it.",
+    summary: "Jordan picks Thursday at 10:00 AM.",
+    frame: {
+      kind: "booking",
+      heading: "Book your visit",
+      lines: ["Pick a time. Availability is live from the owner's calendar."],
+      options: ["Thursday 10:00 AM", "Friday 1:00 PM"],
+    },
+  },
+  {
+    when: "Right away",
+    actor: "ai",
+    context: "Customer's phone · Text",
+    advance: "next",
+    activity: "Texting the confirmation",
+    ai: 1,
+    caption: "Jordan gets a text confirming the booking, and the visit lands on the owner's calendar.",
+    summary: "The AI texts Jordan a booking confirmation.",
+    frame: {
+      kind: "text",
+      messages: [{ from: "us", text: "You're booked for Thursday at 10:00 AM. We'll see you then." }],
+    },
+  },
+];
+
+// The shared middle of the master story: the day-before reminder, the
+// owner's daily briefing, and the owner's "job done" tap on site.
+const JOB_DAY: DemoStep[] = [
+  {
+    when: "Day before",
+    actor: "ai",
+    context: "Customer's phone · Text",
+    advance: "next",
+    activity: "Texting the reminder",
+    ai: 1,
+    caption: "The day before, Jordan gets a reminder text.",
+    summary: "The AI texts Jordan a reminder the day before.",
+    frame: {
+      kind: "text",
+      messages: [{ from: "us", text: "Reminder: we're coming tomorrow at 10:00 AM for your furnace." }],
+    },
+  },
+  {
+    when: "Day before",
+    actor: "ai",
+    context: "Owner's daily briefing",
+    advance: "next",
+    activity: "Adding the job to the owner's briefing",
+    ai: 1,
+    caption: "The owner sees the job in his daily briefing, with the address and job notes in the calendar entry.",
+    summary: "The AI puts the job in the owner's daily briefing.",
+    frame: {
+      kind: "briefing",
+      lines: ["Tomorrow: Jordan, 10:00 AM furnace tune-up.", "Address and job notes are in the calendar entry."],
+    },
+  },
+  {
+    when: "On site",
+    actor: "owner",
+    context: "Job site · Owner's phone",
+    advance: "action",
+    actionLabel: "Job done",
+    caption: "The work is done. On site, the owner marks the job complete.",
+    summary: "You mark the job done; one tap.",
+    frame: { kind: "action", prompt: "Finished at Jordan's?" },
+  },
+];
+
+const INVOICE_STEP: DemoStep = {
+  when: "Right after",
+  actor: "ai",
+  context: "Customer's inbox · Invoice",
+  advance: "next",
+  activity: "Sending the invoice from the owner's email",
+  ai: 1,
+  caption: "The assistant sends the invoice by email, from the owner's own email, with a payment link.",
+  summary: "The AI emails the invoice from the owner's email.",
+  frame: {
+    kind: "payment",
+    title: "Invoice, sent by email",
+    lines: [
+      { label: "Furnace tune-up", value: "$850" },
+      { label: "Total", value: "$850" },
+    ],
+    status: "Payment link sent",
+  },
+};
 
 export const DEMO_FIX_A_LEAK: Demo = {
   id: "fix-a-leak",
   tier: "Fix a Leak",
-  title: "The enquiry that didn\u2019t wait",
-  seconds: "About 30 seconds",
-  intro: "One late-night enquiry, from inbox to booked job, with one tap from the owner.",
+  title: "The enquiry that didn’t wait",
+  meta: "1 owner tap",
+  intro: "One late-night enquiry, from inbox to booked job, with one tap from the owner. Click through at your own pace.",
   steps: [
-    {
-      when: "9:40 PM",
-      caption: "An enquiry lands in the owner\u2019s inbox after hours.",
-mode: "auto",
-dwell: 2600,
-      frame: {
-        kind: "email",
-        from: "Jordan P. (example customer)",
-        to: "Example Heating Co.",
-        subject: "Furnace making a noise",
-        body: ["Furnace making a noise, can someone come this week?"],
-        tag: "New enquiry",
-      },
-    },
-    {
-      when: "9:41 PM",
-      caption: "The assistant drafts a reply offering two real times from the owner\u2019s calendar.",
-mode: "auto",
-activity: "Drafting the reply\u2026",
-ai: 1,
-      frame: {
-        kind: "email",
-        from: "Assistant (draft)",
-        to: "Jordan P.",
-        subject: "Re: Furnace making a noise",
-        body: [
-          "Thanks for getting in touch. We can come out this week.",
-          "Which of these suits you: Thursday at 10:00 AM, or Friday at 1:00 PM?",
-        ],
-        tag: "Draft, waiting for approval",
-      },
-    },
-    {
-      when: "Morning",
-      caption: "The owner taps Approve over coffee.",
-mode: "tap",
-      frame: {
-        kind: "approve",
-        prompt: "Reply to Jordan P. is ready",
-        preview: ["Offers Thursday 10:00 AM or Friday 1:00 PM.", OWNER_NOTE],
-        button: "Approve",
-      },
-    },
-    {
-      when: "Soon after",
-      caption: "The customer picks Thursday 10 AM.",
-mode: "auto",
-      frame: {
-        kind: "text",
-        threads: [
-          {
-            label: "Jordan P.",
-            messages: [
-              { from: "us", text: "Thursday at 10:00 AM, or Friday at 1:00 PM?" },
-              { from: "them", text: "Thursday at 10 works." },
-            ],
-          },
-        ],
-      },
-    },
-    {
-      when: "Thursday",
-      caption: "Booked. The visit is on the owner\u2019s calendar and the customer has a confirmation.",
-mode: "auto",
-activity: "Booking it and sending the confirmation\u2026",
-ai: 1,
-dwell: 2600,
-      frame: {
-        kind: "text",
-        threads: [
-          {
-            label: "Jordan P.",
-            messages: [{ from: "us", text: "You\u2019re booked for Thursday at 10:00 AM. See you then." }],
-          },
-        ],
-      },
-    },
+    ...OPENING,
     {
       when: "The result",
+      actor: "ai",
+      context: "The result",
+      advance: "next",
       caption: "What it added up to.",
-mode: "auto",
+      summary: "Booked before the owner finished his coffee.",
       frame: {
         kind: "outcome",
-        text: "Answered in minutes, booked before the owner finished his coffee. Touches by the owner: one tap.",
+        text: "Answered in minutes and booked the next morning; the owner tapped once.",
       },
     },
   ],
@@ -156,122 +269,43 @@ export const DEMO_DIGITAL_ARM: Demo = {
   id: "digital-arm",
   tier: "The Digital Arm",
   title: "The quote that came back",
-  seconds: "About 45 seconds",
-  intro: "A quote that went quiet, followed up and paid, with two taps from the owner.",
+  meta: "2 owner taps",
+  intro: "The same job, carried through the visit to the invoice, with two taps from the owner. Click through at your own pace.",
   steps: [
+    ...OPENING,
+    ...JOB_DAY,
+    INVOICE_STEP,
     {
-      when: "Tuesday",
-      caption: "A $4,800 quote goes out.",
-mode: "auto",
-dwell: 2600,
+      when: "Same day",
+      actor: "ai",
+      context: "Customer's inbox · Email",
+      advance: "next",
+      activity: "Setting up the payment follow-up",
+      ai: 1,
+      caption: "The assistant sets up the follow-up: if the invoice is still open in a few days, it checks in on payment, politely and on its own.",
+      summary: "The AI sets up the payment follow-up.",
       frame: {
         kind: "email",
-        from: "Example Renovations",
-        to: "Pat R. (example customer)",
-        subject: "Your quote: $4,800",
-        body: ["Thanks for having us out. Your quote for the work is $4,800, valid for 30 days."],
-        tag: "Quote sent",
-      },
-    },
-    {
-      when: "Friday",
-      caption: "No reply yet, so the assistant drafts the follow-up.",
-mode: "auto",
-activity: "Drafting the follow-up\u2026",
-ai: 1,
-      frame: {
-        kind: "email",
-        from: "Assistant (draft)",
-        to: "Pat R.",
-        subject: "Re: Your quote: $4,800",
+        from: "Example Heating Co.",
+        to: "Jordan P.",
+        subject: "Your invoice",
         body: [
-          "Just checking in on the quote from Tuesday. Happy to answer any questions.",
-          "If it suits, reply here and we will find a start date.",
+          "Thanks again for having us out. Your invoice is attached, with a payment link in it.",
+          "If it is still open in a few days, I will check in here.",
         ],
-        tag: "Draft, waiting for approval",
-      },
-    },
-    {
-      when: "Friday",
-      caption: "The owner approves the follow-up.",
-mode: "tap",
-      frame: {
-        kind: "approve",
-        prompt: "Follow-up to Pat R. is ready",
-        preview: ["Friendly check-in, one clear next step.", OWNER_NOTE],
-        button: "Approve",
-      },
-    },
-    {
-      when: "Within the hour",
-      caption: "The customer replies and books.",
-mode: "auto",
-ai: 1,
-      frame: {
-        kind: "text",
-        threads: [
-          {
-            label: "Pat R.",
-            messages: [
-              { from: "us", text: "Just checking in on the quote from Tuesday." },
-              { from: "them", text: "Thanks for the nudge. Yes, let\u2019s go ahead. Can you start Monday?" },
-              { from: "us", text: "Monday works. You\u2019re booked in." },
-            ],
-          },
-        ],
-      },
-    },
-    {
-      when: "After the job",
-      caption: "The job is done and the invoice is paid.",
-mode: "auto",
-dwell: 2600,
-      frame: {
-        kind: "payment",
-        title: "Invoice, example scenario",
-        lines: [
-          { label: "Job", value: "As quoted" },
-          { label: "Total", value: "$4,800" },
-        ],
-        status: "Paid",
-      },
-    },
-    {
-      when: "After the job",
-      caption: "The assistant drafts the review request.",
-mode: "auto",
-activity: "Drafting the review request\u2026",
-ai: 1,
-      frame: {
-        kind: "email",
-        from: "Assistant (draft)",
-        to: "Pat R.",
-        subject: "How did we do?",
-        body: [
-          "Thanks again for choosing us. If you have a minute, a short Google review helps a lot.",
-          "[Review link]",
-        ],
-        tag: "Draft, waiting for approval",
-      },
-    },
-    {
-      when: "After the job",
-      caption: "The owner approves the review request.",
-mode: "tap",
-      frame: {
-        kind: "approve",
-        prompt: "Review request to Pat R. is ready",
-        preview: ["Short thank-you with the review link.", OWNER_NOTE],
-        button: "Approve",
+        tag: "Sent automatically",
       },
     },
     {
       when: "The result",
+      actor: "ai",
+      context: "The result",
+      advance: "next",
       caption: "What it added up to.",
-mode: "auto",
+      summary: "Booked, done and invoiced; the follow-up is already set.",
       frame: {
         kind: "outcome",
-        text: "A quote that was going quiet on Friday paid on Tuesday. Touches by the owner: two taps.",
+        text: "Booked, done and invoiced, with the payment follow-up already set; the owner tapped twice.",
       },
     },
   ],
@@ -281,155 +315,44 @@ export const DEMO_ONE_FRONT_DOOR: Demo = {
   id: "one-front-door",
   tier: "One Front Door",
   title: "From click to five stars",
-  seconds: "About 45 seconds",
-  intro: "A whole job, from a website booking to a five-star review, with two taps from the owner.",
+  meta: "2 owner taps",
+  intro: "A whole job, from the first email to a five-star review, with two taps from the owner. Click through at your own pace.",
   steps: [
-    {
-      when: "9:40 PM",
-      caption: "A homeowner lands on the brand new website, picks the service and sees real availability.",
-mode: "auto",
-dwell: 3000,
-      frame: {
-        kind: "web",
-        url: "example-heating.example",
-        heading: "Furnace tune-up",
-        lines: ["Pick a time. Availability is live from the owner\u2019s calendar."],
-        options: ["Tomorrow 9:00 AM", "Tomorrow 1:00 PM", "Friday 10:00 AM"],
-        selected: "Friday 10:00 AM",
-        action: "Confirm this time",
-      },
-    },
-    {
-      when: "9:41 PM",
-      caption: "The booking goes through and the assistant confirms instantly by text.",
-mode: "auto",
-activity: "Sending the confirmation\u2026",
-ai: 1,
-      frame: {
-        kind: "text",
-        threads: [
-          {
-            label: "Sam T. (example customer)",
-            messages: [{ from: "us", text: "You\u2019re booked for Friday at 10:00 AM. Reply here any time." }],
-          },
-        ],
-      },
-    },
-    {
-      when: "Day before",
-      caption: "The customer gets a job reminder, and the job lands in the owner\u2019s daily briefing with the address and what the job needs.",
-mode: "auto",
-activity: "Sending the reminder and the owner\u2019s note\u2026",
-ai: 1,
-      frame: {
-        kind: "text",
-        threads: [
-          { label: "To the customer", messages: [{ from: "us", text: "Reminder: we\u2019re coming tomorrow at 10:00 AM." }] },
-          {
-            label: "Owner\u2019s daily briefing",
-            messages: [{ from: "us", text: "Tomorrow: Sam T., 10:00 AM furnace tune-up. Address and job notes are in the calendar entry." }],
-          },
-        ],
-      },
-    },
-    {
-      when: "Job morning",
-      caption: "An \u201con our way\u201d message goes out on its own.",
-mode: "auto",
-activity: "Sending the on-our-way message\u2026",
-ai: 1,
-      frame: {
-        kind: "text",
-        threads: [{ label: "Sam T.", messages: [{ from: "us", text: "We\u2019re on our way and will arrive around 10:00 AM." }] }],
-      },
-    },
-    {
-      when: "Job done",
-      caption: "Owner touch one: he taps \u201cjob done\u201d.",
-mode: "tap",
-      frame: { kind: "action", prompt: "Finished at Sam T.?", button: "Job done" },
-    },
-    {
-      when: "Right after",
-      caption: "The assistant sends the invoice with a payment link.",
-mode: "auto",
-activity: "Sending the invoice\u2026",
-ai: 1,
-dwell: 2600,
-      frame: {
-        kind: "payment",
-        title: "Invoice, example scenario",
-        lines: [
-          { label: "Furnace tune-up", value: "$850" },
-          { label: "Total", value: "$850" },
-        ],
-        status: "Payment link sent",
-      },
-    },
-    {
-      when: "Same day",
-      caption: "Payment lands. The receipt and a thank-you follow automatically.",
-mode: "auto",
-ai: 1,
-dwell: 2600,
-      frame: {
-        kind: "payment",
-        title: "Receipt, example scenario",
-        lines: [
-          { label: "Paid", value: "$850" },
-          { label: "Thank-you", value: "Sent automatically" },
-        ],
-        status: "Paid",
-      },
-    },
+    ...OPENING,
+    ...JOB_DAY,
+    INVOICE_STEP,
     {
       when: "Next morning",
-      caption: "The post-job email asks for a Google review, link included.",
-mode: "auto",
-activity: "Sending the review request\u2026",
-ai: 1,
+      actor: "ai",
+      context: "Customer's inbox · Email",
+      advance: "next",
+      activity: "Following up and asking for the review",
+      ai: 1,
+      caption: "The assistant follows up on payment and asks for a Google review, link included. No approval tap; this one runs on its own.",
+      summary: "The AI follows up on payment and asks for a review.",
       frame: {
         kind: "email",
         from: "Example Heating Co.",
-        to: "Sam T.",
-        subject: "How did we do?",
-        body: ["Thanks for choosing us. If you have a minute, a short Google review helps a lot.", "[Review link]"],
+        to: "Jordan P.",
+        subject: "Thanks, and how did we do?",
+        body: [
+          "Thanks for having us out. Your invoice is paid; your receipt is attached.",
+          "If you have a minute, a short Google review helps a lot: [review link].",
+        ],
         tag: "Sent automatically",
       },
     },
     {
-      when: "Next morning",
-      caption: "The review lands at five stars, and the assistant drafts the owner\u2019s reply.",
-mode: "auto",
-activity: "Drafting the reply\u2026",
-ai: 1,
-      frame: {
-        kind: "review",
-        stars: 5,
-        author: "Sam T.",
-        text: "On time, tidy, and easy to book. Highly recommend.",
-        reply: "Draft reply: Thank you, Sam. It was a pleasure to help.",
-      },
-    },
-    {
-      when: "Next morning",
-      caption: "Owner touch two: he taps Approve on the reply.",
-mode: "tap",
-      frame: {
-        kind: "approve",
-        prompt: "Reply to Sam T.\u2019s review is ready",
-        preview: ["Thank you, Sam. It was a pleasure to help.", OWNER_NOTE],
-        button: "Approve",
-      },
-    },
-    {
       when: "The result",
+      actor: "ai",
+      context: "The result",
+      advance: "next",
       caption: "What it added up to.",
-mode: "auto",
+      summary: "Paid, with a new five-star review.",
       frame: {
         kind: "outcome",
-        closing: "Yesterday: one job booked, one completed, $850 collected, one new five-star review.",
-        text: "A whole job, click to five stars. Touches by the owner: two.",
+        closing: "One job booked, done and paid, and a new five-star review.",
+        text: "A whole job, from the first email to five stars; the owner tapped twice.",
       },
     },
   ],

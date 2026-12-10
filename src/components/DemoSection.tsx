@@ -22,7 +22,7 @@ export default function DemoSection({
   return (
     <div className={className}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-        See it work · {demo.tier} · {demo.seconds}
+        See it work · {demo.tier} · {demo.meta}
       </p>
       <Heading className="font-display text-3xl sm:text-4xl font-bold text-navy-ink mt-3">
         {demo.title}
