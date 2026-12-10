@@ -15,15 +15,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { cleanSorting, computeResult, validAnswers } from "@/lib/quiz";
 import {
   DELIVERY_WHY,
+  ONE_PAGER_FILENAME,
+  PROMPT_PACK_PDF_FILENAME,
+  PROMPT_PACK_PDF_PATH,
+  PROMPT_PACK_PDF_READY,
   recordSubject,
   recordText,
   visitorEmailHtml,
   visitorEmailSubject,
   visitorEmailText,
 } from "@/lib/quizEmail";
-import { EMAIL_REGEX, FROM_EMAIL, clientIp, contactToEmail, getResend, rateLimited } from "@/lib/quizServer";
+import { EMAIL_REGEX, FROM_EMAIL, PROSPECT_FROM_EMAIL, clientIp, contactToEmail, getResend, rateLimited } from "@/lib/quizServer";
 import { listUnsubscribeHeaders, normaliseEmail, prospectEmailBlockers, prospectFooter } from "@/lib/emailCompliance";
 import { upsertProspect, withRetry } from "@/lib/quizContacts";
+import { onePagerPdf } from "@/lib/quizOnePager";
 
 export async function POST(request: NextRequest) {
   try {
@@ -96,10 +101,18 @@ export async function POST(request: NextRequest) {
         } else {
           const recipient = normaliseEmail(rawEmail);
           const footer = prospectFooter(recipient, DELIVERY_WHY);
+          const attachments: { filename: string; content?: Buffer; path?: string }[] = [
+            { filename: ONE_PAGER_FILENAME, content: await onePagerPdf(result) },
+          ];
+          if (PROMPT_PACK_PDF_READY) {
+            attachments.push({ filename: PROMPT_PACK_PDF_FILENAME, path: "https://bridenadvisory.com" + PROMPT_PACK_PDF_PATH });
+          }
           const { error } = await withRetry(() =>
             resend.emails.send({
-              from: FROM_EMAIL,
+              from: PROSPECT_FROM_EMAIL,
+              replyTo: "chris@bridenadvisory.com",
               to: recipient,
+              attachments,
               subject: visitorEmailSubject(),
               html: visitorEmailHtml(result, footer.html),
               text: visitorEmailText(result, footer.text),

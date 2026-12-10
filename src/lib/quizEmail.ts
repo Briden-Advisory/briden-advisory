@@ -69,91 +69,120 @@ function p(style: string, content: string) {
   return `<p style="margin:0 0 14px;line-height:1.55;${style}">${content}</p>`;
 }
 
-/** The "why you are getting this" line for the delivery email footer. */
-export const DELIVERY_WHY =
-  "You are getting this because you asked for it on the Leak Score quiz at bridenadvisory.com. You will get one follow-up email from us, and nothing after that.";
+// ---------------------------------------------------------------------------
+// Email 1: delivery (Bertram's final copy, Dec 10). Sent immediately when a
+// visitor submits their email on the results page. House rule: no em dashes,
+// so the dashes in the approved copy are written as commas.
+
+/**
+ * The prompt pack PDF ("Five Prompts to Try Tonight"). Bertram is producing
+ * it; once it is in public/ at this path, set PROMPT_PACK_PDF_READY to true
+ * and Email 1 attaches it. Until then the five prompts go in the email body.
+ */
+export const PROMPT_PACK_PDF_PATH = "/five-prompts-to-try-tonight.pdf";
+export const PROMPT_PACK_PDF_READY = false;
+export const PROMPT_PACK_PDF_FILENAME = "Five Prompts to Try Tonight.pdf";
+export const ONE_PAGER_FILENAME = "Your Leak Score.pdf";
+
+/** No extra footer line on Email 1; the CASL footer is complete as written. */
+export const DELIVERY_WHY = "";
 
 export function visitorEmailSubject(): string {
-  return "Your Leak Score and five prompts to try tonight";
+  return "Your Leak Score, and five prompts to try tonight";
 }
 
+export const DELIVERY_PREHEADER = "Your one-pager and prompt pack are here. Prompt 3 is where it gets interesting.";
+
+export function preheaderHtml(text: string): string {
+  return '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">' + esc(text) + "&#8199;&#65279;&#847;".repeat(30) + "</div>";
+}
+
+export function ctaButtonHtml(label: string): string {
+  return '<p style="margin:22px 0;"><a href="' + SITE + '/contact" style="display:inline-block;background:' + NAVY + ';color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;border-bottom:4px solid ' + RUST + ';">' + esc(label) + "</a></p>";
+}
+
+export const SIGNATURE_LINES = ["Chris Briden", "Briden Advisory", "AI for small businesses", "bridenadvisory.com"];
+
+export function signOffHtml(): string {
+  return p("", "Thanks,<br>Chris") +
+    '<p style="margin:0 0 14px;line-height:1.45;font-size:14px;color:#4b5b6c;"><strong style="color:' + NAVY + ';">' + SIGNATURE_LINES[0] + "</strong><br>" +
+    SIGNATURE_LINES.slice(1, 3).join("<br>") + '<br><a href="' + SITE + '" style="color:' + NAVY + ';">' + SIGNATURE_LINES[3] + "</a></p>";
+}
+
+export function signOffText(): string {
+  return ["Thanks,", "Chris", "", ...SIGNATURE_LINES].join("\n");
+}
+
+function lowerFirst(s: string): string {
+  return s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+}
+
+function scoreLines(result: QuizResult): string[] {
+  const lines = ["Your Front Office Leak Score: " + result.score + " of " + MAX_SCORE + ", " + result.band.name + "."];
+  if (result.biggestLeak) lines.push("Your biggest leak: " + lowerFirst(result.biggestLeak.leak) + ".");
+  lines.push("Your time on admin: " + hoursText(result.hoursPerWeek) + ", roughly " + formatMoney(result.yearlyCost) + " a year of your time at $" + HOURLY_RATE + " an hour.");
+  if (result.q6Reflect) lines.push("You said " + result.q6Reflect + " is the job you would hand off first.");
+  return lines;
+}
+
+function attachedLine(): string {
+  return PROMPT_PACK_PDF_READY
+    ? "Attached: your one-page results breakdown, and Five Prompts to Try Tonight, five copy-and-paste prompts for whatever AI you already use. The first two will save you time tonight. The third is where most owners discover the catch."
+    : "Attached: your one-page results breakdown. Below: Five Prompts to Try Tonight, five copy-and-paste prompts for whatever AI you already use. The first two will save you time tonight. The third is where most owners discover the catch.";
+}
+
+const CTA_TEXT =
+  "Want the full picture? Book a free assessment: 30 minutes on the phone, then a written recommendation naming exactly what to build first, what it costs, and whether it is worth doing yet. No obligation, and if the honest answer is 'not yet', that is what the recommendation will say.";
+
 export function visitorEmailHtml(result: QuizResult, footerHtml: string): string {
-  const { band } = result;
-  const leak = result.biggestLeak;
-  const tierLine = band.tier
-    ? p("", `Your band points to <strong>${esc(band.tier.name)}</strong> (${esc(band.tier.price)}): <a href="${SITE}${band.tier.href}" style="color:${NAVY}">see what is in it</a>.`)
-    : p("", `Free checklists for your business: <a href="${SITE}/guides" style="color:${NAVY}">bridenadvisory.com/guides</a>.`);
+  const score = scoreLines(result);
+  const inlinePrompts = PROMPT_PACK_PDF_READY
+    ? ""
+    : '<hr style="border:none;border-top:1px solid #dbe2ec;margin:26px 0;"><h2 style="margin:0 0 12px;font-size:21px;color:' + NAVY + ';">Five Prompts to Try Tonight</h2>' +
+      PROMPT_PACK.map(
+        (item, i) =>
+          '<div style="border:1px solid #dbe2ec;border-radius:6px;padding:16px;margin:0 0 14px;"><p style="margin:0 0 6px;font-weight:bold;color:' + NAVY + ';">' + (i + 1) + ". " + esc(item.title) + (i < 2 ? ' <span style="color:' + RUST + ';font-weight:normal;">(Works tonight)</span>' : "") +
+          '</p><p style="margin:0 0 10px;padding:10px 12px;background:#f4f6f9;border-radius:4px;line-height:1.5;">' + esc(item.prompt) +
+          '</p><p style="margin:0;line-height:1.5;"><strong>What the connected version does instead:</strong> ' + esc(item.connected) + "</p></div>",
+      ).join("") +
+      p("font-weight:bold;color:" + NAVY + ";", esc(PACK_CLOSING));
 
-  const prompts = PROMPT_PACK.map(
-    (item, i) => `
-    <div style="border:1px solid #dbe2ec;border-radius:6px;padding:16px;margin:0 0 14px;">
-      <p style="margin:0 0 6px;font-weight:bold;color:${NAVY};">${i + 1}. ${esc(item.title)}</p>
-      <p style="margin:0 0 10px;padding:10px 12px;background:#f4f6f9;border-radius:4px;line-height:1.5;">${esc(item.prompt)}</p>
-      <p style="margin:0 0 8px;line-height:1.5;color:#4b5b6c;">${esc(item.noticed)}</p>
-      <p style="margin:0;line-height:1.5;"><strong>What the connected version does instead:</strong> ${esc(item.connected)}</p>
-    </div>`,
-  ).join("");
-
-  return `<!doctype html><html><body style="margin:0;padding:0;background:#ffffff;">
-<div style="max-width:620px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#1c2733;">
-  <p style="margin:0 0 4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#2b5aa6;">Briden Advisory</p>
-  <h1 style="margin:0 0 18px;font-size:26px;color:${NAVY};">Where is your front office leaking?</h1>
-
-  <div style="background:${NAVY};color:#ffffff;border-radius:6px;padding:18px 20px;margin:0 0 18px;">
-    <p style="margin:0;font-size:14px;opacity:.8;">Your Leak Score</p>
-    <p style="margin:4px 0 0;font-size:34px;font-weight:bold;">${result.score} / ${MAX_SCORE}</p>
-    <p style="margin:4px 0 0;font-size:18px;">${esc(band.name)}</p>
-  </div>
-
-  ${p("", esc(band.verdict))}
-  ${tierLine}
-  ${leak ? p("", `<strong>Your biggest leak:</strong> ${esc(leak.leak)}. ${esc(leak.leakDetail)}`) : ""}
-  ${p("", `<strong>The cost of admin time:</strong> at ${esc(hoursText(result.hoursPerWeek))}, that is ${formatMoney(result.yearlyCost)} a year of ${esc(COST_LABEL)} That is your number, not a promised saving. (${esc(hoursText(result.hoursPerWeek))} x $${HOURLY_RATE} x 52 weeks.)`)}
-  ${p("", `You said ${esc(result.q6Reflect)}. That is the first thing we would wire up.`)}
-
-  <hr style="border:none;border-top:1px solid #dbe2ec;margin:26px 0;">
-
-  <h2 style="margin:0 0 8px;font-size:22px;color:${NAVY};">Five prompts to try tonight</h2>
-  ${p("color:#4b5b6c;", "Paste these into your own AI assistant. The first two work on their own. The last three need access that a chat window does not have, so notice what happens.")}
-  ${prompts}
-  ${p("font-weight:bold;color:" + NAVY + ";font-size:17px;", esc(PACK_CLOSING))}
-
-  <p style="margin:22px 0;"><a href="${SITE}/contact" style="display:inline-block;background:${NAVY};color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;border-bottom:4px solid ${RUST};">Book a conversation</a></p>
-  ${p("color:#4b5b6c;", "Book the free assessment: 30 to 45 minutes about how your business actually runs, and a written recommendation naming the right starting tier, or an honest &ldquo;not yet.&rdquo; No obligation.")}
-
-  <hr style="border:none;border-top:1px solid #dbe2ec;margin:26px 0;">
-  ${footerHtml}
-</div></body></html>`;
+  return '<!doctype html><html><body style="margin:0;padding:0;background:#ffffff;">' + preheaderHtml(DELIVERY_PREHEADER) +
+    '<div style="max-width:620px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#1c2733;">' +
+    '<p style="margin:0 0 18px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:' + RUST + ';font-weight:bold;">Briden Advisory</p>' +
+    p("", "Here is everything you asked for.") +
+    '<div style="background:' + NAVY + ';color:#ffffff;border-radius:6px;border-bottom:4px solid ' + RUST + ';padding:18px 20px;margin:0 0 18px;">' +
+    score.map((l, i) => '<p style="margin:0 0 ' + (i === score.length - 1 ? 0 : 8) + 'px;line-height:1.5;' + (i === 0 ? "font-size:18px;font-weight:bold;" : "") + '">' + esc(l) + "</p>").join("") +
+    "</div>" +
+    p("", esc(attachedLine())) +
+    p("", esc(CTA_TEXT)) +
+    ctaButtonHtml("Book a Free Assessment") +
+    signOffHtml() +
+    inlinePrompts +
+    '<hr style="border:none;border-top:1px solid #dbe2ec;margin:26px 0;">' + footerHtml +
+    "</div></body></html>";
 }
 
 export function visitorEmailText(result: QuizResult, footerText: string): string {
-  const { band } = result;
-  const leak = result.biggestLeak;
-  return [
-    "BRIDEN ADVISORY: Where is your front office leaking?",
+  const lines = [
+    "Here is everything you asked for.",
     "",
-    `Your Leak Score: ${result.score}/${MAX_SCORE}, ${band.name}`,
-    band.verdict,
-    band.tier ? `Your band points to ${band.tier.name} (${band.tier.price}): ${SITE}${band.tier.href}` : `Free checklists: ${SITE}/guides`,
-    leak ? `Your biggest leak: ${leak.leak}. ${leak.leakDetail}` : "",
-    `At ${hoursText(result.hoursPerWeek)}, that is ${formatMoney(result.yearlyCost)} a year of ${COST_LABEL} That is your number, not a promised saving.`,
-    `You said ${result.q6Reflect}. That is the first thing we would wire up.`,
+    ...scoreLines(result),
     "",
-    "FIVE PROMPTS TO TRY TONIGHT",
+    attachedLine(),
     "",
-    ...PROMPT_PACK.flatMap((item, i) => [
-      `${i + 1}. ${item.title}`,
-      `   Prompt: ${item.prompt}`,
-      `   ${item.noticed}`,
-      `   What the connected version does instead: ${item.connected}`,
-      "",
-    ]),
-    PACK_CLOSING,
+    CTA_TEXT,
+    "Book a Free Assessment: " + SITE + "/contact",
     "",
-    `Book a conversation: ${SITE}/contact`,
-    "",
-    footerText,
-  ]
-    .filter((l) => l !== undefined)
-    .join("\n");
+    signOffText(),
+  ];
+  if (!PROMPT_PACK_PDF_READY) {
+    lines.push("", "FIVE PROMPTS TO TRY TONIGHT", "");
+    PROMPT_PACK.forEach((item, i) => {
+      lines.push((i + 1) + ". " + item.title + (i < 2 ? " (Works tonight)" : ""), "   Prompt: " + item.prompt, "   What the connected version does instead: " + item.connected, "");
+    });
+    lines.push(PACK_CLOSING);
+  }
+  lines.push("", "---", footerText);
+  return lines.join("\n");
 }

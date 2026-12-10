@@ -10,7 +10,7 @@
 // - CRON_SECRET is missing or wrong (refuses the request),
 // - the Resend key cannot read contacts (needs full access).
 import { NextRequest, NextResponse } from "next/server";
-import { FROM_EMAIL, getResend } from "@/lib/quizServer";
+import { PROSPECT_FROM_EMAIL, getResend } from "@/lib/quizServer";
 import { listUnsubscribeHeaders, prospectEmailBlockers, prospectFooter } from "@/lib/emailCompliance";
 import { quizSegmentId, withRetry } from "@/lib/quizContacts";
 import { FOLLOW_UP_COPY, FOLLOW_UP_DELAY_DAYS, FOLLOW_UP_WHY, followUpHtml, followUpText } from "@/lib/quizFollowUp";
@@ -73,7 +73,8 @@ export async function GET(request: NextRequest) {
     const { error } = await withRetry(() =>
       resend.emails.send(
         {
-          from: FROM_EMAIL,
+          from: PROSPECT_FROM_EMAIL,
+          replyTo: "chris@bridenadvisory.com",
           to: c.email,
           subject: copy.subject,
           html: followUpHtml(copy, footer.html),

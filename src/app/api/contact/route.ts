@@ -1,6 +1,8 @@
 // src/app/api/contact/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { normaliseEmail } from "@/lib/emailCompliance";
+import { quizSegmentId } from "@/lib/quizContacts";
 
 // Lazy-initialize the Resend client so the build does not require the API key
 let _resend: Resend | null = null;
@@ -95,6 +97,18 @@ export async function POST(request: NextRequest) {
         { error: "Your message could not be sent just now." },
         { status: 500 }
       );
+    }
+
+    // Someone who books stops getting quiz email: take them out of the quiz
+    // segment so the one follow-up is not sent. Best effort, never blocks.
+    try {
+      const segmentId = await quizSegmentId(resend);
+      if (segmentId) {
+        const removed = await resend.contacts.segments.remove({ email: normaliseEmail(email), segmentId });
+        if (removed.error && removed.error.statusCode !== 404) console.error("Quiz segment removal failed:", removed.error);
+      }
+    } catch (e) {
+      console.error("Quiz segment removal error:", e);
     }
 
     return NextResponse.json({ success: true });

@@ -67,17 +67,23 @@ const escHtml = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * CASL footer for prospect emails: who sent it, why, the postal address and
- * a working unsubscribe link. Throws if the address or secret is missing, so
- * callers must check prospectEmailBlockers() first.
+ * CASL footer for prospect emails, in the exact wording Chris approved:
+ * sender, postal address, why they are getting it, and a working
+ * unsubscribe link. extra is an optional last line (the follow-up adds one).
+ * Throws if the address or secret is missing, so callers must check
+ * prospectEmailBlockers() first.
  */
-export function prospectFooter(email: string, why: string): { html: string; text: string } {
+export const FOOTER_WHY =
+  "You are receiving this because you took the Front Office Leak Quiz at bridenadvisory.com and asked for the prompt pack. One follow-up email will come in a few days; nothing after that.";
+
+export function prospectFooter(email: string, extra = ""): { html: string; text: string } {
   const address = postalAddress();
   if (!address) throw new Error("EMAIL_POSTAL_ADDRESS is not set");
   const url = unsubscribeUrl(email);
-  const sender = "Chris Briden, Briden Advisory, AI consulting for small businesses in the Greater Toronto Area";
+  const style = "margin:0 0 8px;font-size:12px;line-height:1.5;color:#4b5b6c;";
+  const extraHtml = extra ? '<p style="' + style + '">' + escHtml(extra) + "</p>" : "";
   return {
-    html: `<p style="margin:0;font-size:12px;line-height:1.5;color:#4b5b6c;">${escHtml(why)} Sent by ${escHtml(sender)}, ${escHtml(address)}. <a href="${escHtml(url)}" style="color:#4b5b6c;">Unsubscribe</a> with one click and you will get no more email from us. How we handle your information: <a href="${SITE_URL}/privacy" style="color:#4b5b6c;">${SITE_URL}/privacy</a>.</p>`,
-    text: `${why} Sent by ${sender}, ${address}. Unsubscribe with one click: ${url} Privacy: ${SITE_URL}/privacy`,
+    html: '<p style="' + style + '">Briden Advisory &middot; ' + escHtml(address) + " &middot; " + escHtml(FOOTER_WHY) + ' <a href="' + escHtml(url) + '" style="color:#4b5b6c;">Unsubscribe</a></p>' + extraHtml,
+    text: "Briden Advisory · " + address + " · " + FOOTER_WHY + " Unsubscribe: " + url + (extra ? "\n" + extra : ""),
   };
 }

@@ -4,6 +4,8 @@
 import { Resend } from "resend";
 
 export const FROM_EMAIL = "Briden Advisory <noreply@bridenadvisory.com>";
+/** Sender for the two prospect emails (delivery + one follow-up), so replies land with Chris. */
+export const PROSPECT_FROM_EMAIL = "Chris Briden <chris@bridenadvisory.com>";
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 let _resend: Resend | null = null;

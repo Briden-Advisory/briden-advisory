@@ -1,6 +1,6 @@
 # Proposed quiz follow-up email (DRAFT, for Bertram's review)
 
-Status (updated Dec 10): **sending mechanism built, copy held.** Bertram is writing the final copy for both the delivery email and this follow-up. When it lands, it goes into `FOLLOW_UP_COPY` in `src/lib/quizFollowUp.ts` and this draft is reconciled with it (or retired). Until then `FOLLOW_UP_COPY` is `null` and the follow-up cron (`/api/quiz/follow-up`, daily) sends nothing. The copy below is Jackie's original proposal, kept for that reconciliation.
+Status (updated Dec 10, later): **superseded.** Bertram's final copy for both the delivery email (Email 1) and this follow-up (Email 2) is now shipped in src/lib/quizEmail.ts and src/lib/quizFollowUp.ts. This file is Jackie's original proposal, kept for reference only; nothing reads it.
 
 How the mechanism works: when someone asks for the prompt pack, their address is saved as a Resend contact in the "Leak Score quiz: prompt pack requests" segment. Once a day the cron sends the one follow-up to contacts created three days earlier who have not unsubscribed. Each contact falls in exactly one day, and an idempotency key per contact guards re-runs, so nobody gets more than one. The CASL footer (sender, postal address from an environment variable, one-click unsubscribe link and List-Unsubscribe headers) is added automatically.
 
