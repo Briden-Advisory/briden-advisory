@@ -21,6 +21,7 @@ const ENTRIES: { path: Route; changeFrequency: "weekly" | "monthly" | "yearly"; 
   { path: "/guides/after-hours-call-coverage", changeFrequency: "monthly", priority: 0.7 },
   { path: "/trades/hvac", changeFrequency: "monthly", priority: 0.8 },
   { path: "/trades/plumbing", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/quiz", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },

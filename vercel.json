@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/quiz/daily-summary",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/quiz/follow-up",
+      "schedule": "0 14 * * *"
+    }
+  ]
+}
