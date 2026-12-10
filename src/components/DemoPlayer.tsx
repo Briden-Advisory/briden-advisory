@@ -24,6 +24,7 @@ const btn =
   "inline-flex items-center justify-center gap-2 rounded-md px-4 min-h-11 font-semibold text-sm sm:text-base transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rust focus-visible:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed";
 const btnPlain = `${btn} border border-line bg-paper text-navy-ink hover:bg-mist`;
 const btnPrimary = `${btn} bg-navy text-white hover:bg-navy-deep`;
+const btnGreen = `${btn} bg-green-600 text-white hover:bg-green-700`;
 
 /** The text the assistant "types out" on this step, if any. */
 function typeTarget(step: DemoStep): string | null {
@@ -46,6 +47,18 @@ function Chrome({ icon, label, children }: { icon: React.ReactNode; label: strin
       <div className="flex items-center gap-2 bg-mist border-b border-line px-3 py-2 text-xs font-semibold text-ink-soft">
         <span aria-hidden="true" className="text-navy">{icon}</span>
         <span className="truncate">{label}</span>
+      </div>
+      <div className="p-4 sm:p-5">{children}</div>
+    </div>
+  );
+}
+
+function PhoneFrame({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="mx-auto max-w-[22rem] rounded-[2rem] border-2 border-navy-ink/60 bg-paper shadow-md overflow-hidden">
+      <div className="bg-navy-deep px-4 py-2 flex items-center justify-between gap-3">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">{label}</span>
+        <span className="h-1.5 w-10 rounded-full bg-white/30" aria-hidden="true" />
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </div>
@@ -184,28 +197,28 @@ function Frame({
     }
     case "approve":
       return (
-        <Chrome icon={<Check className="w-4 h-4" />} label="Approval, on the owner’s phone">
+        <PhoneFrame label="Approval · Owner’s phone">
           <p className="font-bold text-navy-ink">{frame.prompt}</p>
           <ul className="mt-2 space-y-1 text-ink-soft">
             {frame.preview.map((p) => <li key={p}>{p}</li>)}
           </ul>
-          <button type="button" onClick={onAdvance} className={`${btnPrimary} mt-4 w-full sm:w-auto px-6`}>
+          <button type="button" onClick={onAdvance} className={`${btnGreen} mt-4 w-full px-6`}>
             <Check className="w-4 h-4" aria-hidden="true" />
             {frame.button}
           </button>
           <p className="text-xs text-ink-soft mt-2">This one waits for you. Nothing is sent until the owner approves it.</p>
-        </Chrome>
+        </PhoneFrame>
       );
     case "action":
       return (
-        <Chrome icon={<Check className="w-4 h-4" />} label="Owner’s phone">
+        <PhoneFrame label="Owner’s phone">
           <p className="font-bold text-navy-ink">{frame.prompt}</p>
-          <button type="button" onClick={onAdvance} className={`${btnPrimary} mt-4 w-full sm:w-auto px-6`}>
+          <button type="button" onClick={onAdvance} className={`${btnGreen} mt-4 w-full px-6`}>
             <Check className="w-4 h-4" aria-hidden="true" />
             {frame.button}
           </button>
           <p className="text-xs text-ink-soft mt-2">An owner moment. The demo waits for this tap.</p>
-        </Chrome>
+        </PhoneFrame>
       );
     case "outcome":
       return (
@@ -266,7 +279,7 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
     let shownMsgs = msgs > 0 ? 1 : 0;
     setTyped(target ? 0 : null);
     setVisible(msgs > 0 ? shownMsgs : null);
-    const perTick = target ? Math.max(1, Math.ceil(target.length / 55)) : 0;
+    const perTick = target ? Math.max(1, Math.ceil(target.length / 100)) : 0;
     const typeTimer = target
       ? window.setInterval(() => {
           chars += perTick;
@@ -289,7 +302,7 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
           } else {
             setVisible(shownMsgs);
           }
-        }, 550)
+        }, 1100)
       : undefined;
     // A step with both typing and messages would finish when both are
     // done; the demos never combine the two, so the active timer rules.
@@ -302,7 +315,7 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
   // Auto steps advance themselves once their animation has played.
   useEffect(() => {
     if (!started || paused || !animDone || step.mode !== "auto" || last) return;
-    const t = window.setTimeout(() => setIndex((i) => Math.min(i + 1, total - 1)), step.dwell ?? 1200);
+    const t = window.setTimeout(() => setIndex((i) => Math.min(i + 1, total - 1)), step.dwell ?? 2600);
     return () => window.clearTimeout(t);
   }, [started, paused, animDone, step, last, total]);
 
