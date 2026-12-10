@@ -147,7 +147,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid sm:grid-cols-3 gap-4">
           <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
             <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
-            One person to call: me
+            You approve what matters, it does&nbsp;the&nbsp;rest
           </p>
           <p className="flex items-center gap-2.5 font-semibold text-navy-deep">
             <CheckCircle2 className="w-5 h-5 text-navy shrink-0" />
