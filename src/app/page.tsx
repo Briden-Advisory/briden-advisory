@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
+import TierPricing, { HowItWorksSteps, ThirtyDayPromise } from "@/components/TierPricing";
 import Image from "next/image";
 import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 import { OFFER, OFFER_FAQS } from "@/lib/tiers";
@@ -249,6 +249,7 @@ export default function HomePage() {
         <div className="mt-10">
           <TierPricing level={3} />
         </div>
+        <ThirtyDayPromise className="mt-8" />
       </section>
 
       {/* How it works */}

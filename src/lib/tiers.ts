@@ -117,6 +117,14 @@ export const UPGRADE_PATH = {
   rest: "Every dollar you have paid applies to the next tier if you upgrade within six months. Fix a Leak to The Digital Arm costs C$1,000 more. The Digital Arm to One Front Door costs C$1,000 more. Starting small is never money wasted.",
 };
 
+// The 30-day promise (Chris's decision, Dec 10, 2026; text verbatim from
+// Bertram's brief). Shown with the pricing on the home page, the services
+// page and every tier page, and in the home FAQ.
+export const GUARANTEE = {
+  lead: "The 30-day promise.",
+  rest: "If, 30 days after your build is complete, it is not doing the jobs named in your written recommendation, I will refund 50% of your build fee. You keep everything that was built. It lives in your accounts, and it stays yours.",
+};
+
 // Optional care plan (services page and all tier pages).
 export const CARE_PLAN = {
   lead: "Optional care plan: C$149 a month.",
@@ -146,6 +154,10 @@ export const OFFER_FAQS = [
   {
     q: "What if it gets something wrong?",
     a: "It works inside guardrails you set. It drafts; you approve anything above your limits. Nothing reaches a customer that you have not cleared, until you decide otherwise.",
+  },
+  {
+    q: "What if it does not work out?",
+    a: GUARANTEE.lead + " " + GUARANTEE.rest,
   },
   {
     q: "How long does it take?",

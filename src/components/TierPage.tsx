@@ -6,7 +6,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AssessmentBanner } from "@/components/AssessmentCta";
-import { TierBookLink, TierBullets, TierPriceNote, UpgradeAndCare } from "@/components/TierPricing";
+import { TierBookLink, TierBullets, ThirtyDayPromise, TierPriceNote, UpgradeAndCare } from "@/components/TierPricing";
 import { CASL_LINE, TIERS, type Tier } from "@/lib/tiers";
 
 export default function TierPage({
@@ -65,6 +65,7 @@ export default function TierPage({
 
       {/* Upgrade path and care plan */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+        <ThirtyDayPromise className="mb-6" />
         <UpgradeAndCare />
       </section>
 
