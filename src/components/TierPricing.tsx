@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { AssessmentLink } from "@/components/AssessmentCta";
-import { ADD_ONS, CARE_PLAN, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
+import { ADD_ONS, CARE_PLAN, GUARANTEE, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
 
 type Level = 2 | 3;
 
@@ -129,6 +129,17 @@ export default function TierPricing({
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/** The 30-day promise, shown wherever the prices are. No button. */
+export function ThirtyDayPromise({ className = "" }: { className?: string }) {
+  return (
+    <div className={`border-l-4 border-rust bg-mist rounded-r-lg p-6 sm:p-8 max-w-3xl ${className}`}>
+      <p className="text-ink-soft leading-relaxed text-lg">
+        <strong className="font-display font-bold text-navy-ink">{GUARANTEE.lead}</strong> {GUARANTEE.rest}
+      </p>
     </div>
   );
 }

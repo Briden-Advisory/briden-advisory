@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import TierPricing, { AddOns, HowItWorksSteps, UpgradeAndCare } from "@/components/TierPricing";
+import TierPricing, { AddOns, HowItWorksSteps, ThirtyDayPromise, UpgradeAndCare } from "@/components/TierPricing";
 import { OFFER, PRICING_NOTE } from "@/lib/tiers";
 import TierChooser from "@/components/TierChooser";
 import { AssessmentBanner, AssessmentBlock } from "@/components/AssessmentCta";
@@ -50,6 +50,7 @@ export default function ServicesPage() {
         <div className="mt-8">
           <TierPricing level={3} anchors topBullets={3} />
         </div>
+        <ThirtyDayPromise className="mt-8" />
       </section>
 
       {/* Upgrade path and care plan */}
