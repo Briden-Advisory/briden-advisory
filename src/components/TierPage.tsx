@@ -7,6 +7,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AssessmentBanner } from "@/components/AssessmentCta";
 import { TierBookLink, TierBullets, ThirtyDayPromise, TierPriceNote, UpgradeAndCare } from "@/components/TierPricing";
+import DemoSection from "@/components/DemoSection";
+import { DEMOS } from "@/lib/demos";
 import { CASL_LINE, TIERS, type Tier } from "@/lib/tiers";
 
 export default function TierPage({
@@ -40,9 +42,15 @@ export default function TierPage({
             </div>
           </div>
           <TierPriceNote tier={tier} className="mt-8" />
-          <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <TierBookLink tier={tier} tone="dark" className="px-6" />
-          </div>
+        </div>
+      </section>
+
+      {/* This tier's scripted demo. Its "Book a conversation" button is the
+          one that used to sit in the hero, so the page keeps two buttons
+          (this one and the page close) as Chris's cap allows. */}
+      <section className="bg-mist border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+          <DemoSection demo={DEMOS[tier.key]} contactHref={`/contact?offer=${tier.key}`} />
         </div>
       </section>
 
