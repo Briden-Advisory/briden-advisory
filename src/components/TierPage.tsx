@@ -1,8 +1,8 @@
 // Shared layout for the three tier pages (/services/fix-a-leak,
 // /services/digital-arm, /services/one-front-door): tier name with the
 // tier's scripted demo front and centre, then the fixed price and its
-// "Book a conversation" button, the full tier copy, upgrade path, care plan, a closing free assessment
-// banner and the page's single "Book a conversation" button.
+// assessment button, the full tier copy, upgrade path, care plan, and a
+// closing free assessment banner with its own assessment button.
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -51,7 +51,7 @@ export default function TierPage({
         </div>
       </section>
 
-      {/* Pricing, with the hero button the demo had displaced restored */}
+      {/* Pricing, with the assessment button the demo had displaced restored */}
       <section id="pricing" className="border-b border-line scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
           <TierPriceNote tier={tier} />
@@ -84,8 +84,7 @@ export default function TierPage({
         <UpgradeAndCare />
       </section>
 
-      {/* Closing free assessment banner, then the page's single
-          "Book a conversation" button */}
+      {/* Closing free assessment banner with its assessment button */}
       <AssessmentBanner tier={tier} />
 
       </main>

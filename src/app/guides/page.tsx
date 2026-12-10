@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GUIDES } from "@/lib/guides";
 import { ArrowRight } from "lucide-react";
-import { ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentButton } from "@/components/AssessmentCta";
 
 export const metadata: Metadata = pageMetadata({
   title: "Guides: free checklists for trades",
@@ -67,8 +67,8 @@ export default function GuidesPage() {
               Tell me what is not working. Every enquiry gets a personal reply.
             </p>
           </div>
-          {/* The page's single "Book a conversation" button */}
-          <ConversationButton className="shrink-0" />
+          {/* The body call to action, "Book a free assessment" */}
+          <AssessmentButton className="shrink-0" />
         </div>
       </section>
 

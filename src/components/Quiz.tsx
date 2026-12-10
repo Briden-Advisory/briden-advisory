@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ConversationButton } from "@/components/AssessmentCta";
+import { AssessmentButton } from "@/components/AssessmentCta";
 import {
   EVENT_QUIZ_COMPLETED,
   EVENT_QUIZ_EMAIL_SUBMITTED,
@@ -250,10 +250,10 @@ function Results({
 
       <div className="mt-8">
         <p className="text-ink-soft leading-relaxed max-w-xl">
-          This quiz diagnoses. The free assessment, 30 to 45 minutes about how your business actually runs, prescribes:
+          This quiz diagnoses. The free assessment, 30 minutes about how your business actually runs, prescribes:
           a written recommendation naming the right starting tier, or an honest &ldquo;not yet.&rdquo;
         </p>
-        <ConversationButton href="/contact" className="mt-4" />
+        <AssessmentButton href="/contact" className="mt-4" />
       </div>
 
       <DetailsForm answers={answers} />

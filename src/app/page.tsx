@@ -130,7 +130,7 @@ export default function HomePage() {
             <h2 className="font-display text-2xl sm:text-[1.75rem] font-bold leading-tight text-navy-ink">
               Not sure where to start?
             </h2>
-            {/* Chris's one approved exception to the "Book a conversation" label. */}
+            {/* The hero call to action: "Book a free assessment" (Chris, Dec 10 2026). */}
             <Link
               id="hero-assessment-button"
               href="/contact"
@@ -262,9 +262,8 @@ export default function HomePage() {
         <HowItWorksSteps className="mt-10" />
       </section>
 
-      {/* Demo 1: scripted click-through. The homepage's second
-          "Book a conversation" button sits under it (the hero holds the
-          other). */}
+      {/* Demo 1: scripted click-through, with a "Book a free
+          assessment" button under it. */}
       <section className="bg-mist border-y border-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <DemoSection demo={DEMOS["fix-a-leak"]} />

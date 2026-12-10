@@ -1,7 +1,8 @@
-// Calls to action. The free assessment sections stay as content; their
-// button is the site's one call-to-action button, "Book a conversation"
-// (Chris, Dec 9 2026). Every "Book a conversation" button uses the shared
-// style in @/lib/ctaButton: navy fill, white text, rust accent.
+// Calls to action (Chris, Dec 10 2026): "Book a conversation" lives only
+// in the header and footer as the generic way to book time. Everywhere in
+// the body of the site the call to action is "Book a free assessment",
+// with the two minute quiz button alongside where it fits. Both use the
+// shared style in @/lib/ctaButton: navy fill, white text, rust accent.
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Tier } from "@/lib/tiers";
@@ -12,15 +13,15 @@ export { CTA_BUTTON_CLASS };
 // Facts about the assessment, worded as in Bertram's note and the
 // "How it works" step.
 const ASSESSMENT_POINTS = [
-  "30 to 45 minutes, about how your business actually runs",
+  "30 minutes, about how your business actually runs",
   "A written recommendation naming the right starting tier",
   "No obligation, and no pitch deck",
   "An honest \u201cnot yet\u201d if that is the answer",
 ];
 
 /**
- * Button inside the free assessment sections. Renders the shared
- * "Book a conversation" button; a tier is still noted on the contact
+ * Button inside the free assessment sections. Renders the body call to
+ * action, "Book a free assessment"; a tier is still noted on the contact
  * form through ?offer=.
  */
 export function AssessmentLink({
@@ -33,10 +34,9 @@ export function AssessmentLink({
   tone?: "navy" | "white";
   className?: string;
 }) {
-  // Now renders the shared "Book a conversation" button; the tier is still
-  // noted on the contact form through ?offer=.
+  // The tier is still noted on the contact form through ?offer=.
   return (
-    <ConversationButton
+    <AssessmentButton
       href={href ?? (tier ? `/contact?offer=${tier.key}` : "/contact")}
       className={className}
     />
@@ -66,6 +66,30 @@ export function ConversationButton({
   );
 }
 
+/**
+ * The body call to action, "Book a free assessment", in the same shared
+ * style. Used everywhere in page bodies, including the quiz results;
+ * "Book a conversation" is reserved for the header and footer.
+ */
+export function AssessmentButton({
+  href = "/contact",
+  className = "",
+}: {
+  href?: string;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      data-cta="book-free-assessment"
+      className={`${CTA_BUTTON_CLASS} px-6 py-3 ${className}`}
+    >
+      Book a free assessment
+      <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
 /** Dedicated free assessment block (home page and services page). */
 export function AssessmentBlock({
   level = 2,
@@ -83,7 +107,7 @@ export function AssessmentBlock({
           Free assessment
         </Heading>
         <p className="text-lg text-ink-soft leading-relaxed mt-4 max-w-2xl">
-          A 30 to 45 minute conversation about how your business actually
+          A 30 minute conversation about how your business actually
           runs. You get a written recommendation naming the right starting
           tier, or an honest &ldquo;not yet.&rdquo; It costs nothing, and you
           are under no obligation.
@@ -103,8 +127,8 @@ export function AssessmentBlock({
 }
 
 /**
- * Closing free assessment banner. With `conversation`, the page's single
- * "Book a conversation" button follows as the very page close.
+ * Closing free assessment banner. With `conversation`, a closing block
+ * with the "Book a free assessment" button follows as the very page close.
  */
 export function AssessmentBanner({
   tier,
@@ -126,7 +150,7 @@ export function AssessmentBanner({
             {title ?? (tier ? `Not sure ${tier.name} is the right start?` : "Not sure where to start?")}
           </h2>
           <p className="text-white/80 leading-relaxed mt-3 max-w-2xl">
-            Book a free 30 to 45 minute assessment. You get a written
+            Book a free 30 minute assessment. You get a written
             recommendation naming the right starting tier, or an honest
             &ldquo;not yet.&rdquo; No obligation.
           </p>
@@ -144,7 +168,7 @@ export function AssessmentBanner({
             Tell me what is not working. Every enquiry gets a personal reply,
             and the conversation is about your business, not a pitch.
           </p>
-          <ConversationButton href={tier ? `/contact?offer=${tier.key}` : "/contact"} className="mt-6" />
+          <AssessmentButton href={tier ? `/contact?offer=${tier.key}` : "/contact"} className="mt-6" />
         </div>
       )}
     </section>
