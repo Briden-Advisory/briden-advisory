@@ -1,6 +1,7 @@
 // Shared layout for the three tier pages (/services/fix-a-leak,
-// /services/digital-arm, /services/one-front-door): hero with fixed price,
-// the full tier copy, upgrade path, care plan, a closing free assessment
+// /services/digital-arm, /services/one-front-door): tier name with the
+// tier's scripted demo front and centre, then the fixed price and its
+// "Book a conversation" button, the full tier copy, upgrade path, care plan, a closing free assessment
 // banner and the page's single "Book a conversation" button.
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
@@ -27,9 +28,10 @@ export default function TierPage({
       <Navbar />
       <main>
 
-      {/* Hero */}
-      <section className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      {/* Hero: the tier name, then this tier's scripted demo front and
+          centre. Pricing, the description and the rest follow below. */}
+      <section className="border-b border-line bg-mist">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14 sm:pb-16">
           <div className="flex items-center gap-5">
             <Image src={tier.icon} alt={tier.name} width={72} height={72} className="rounded-md shrink-0" />
             <div>
@@ -41,16 +43,21 @@ export default function TierPage({
               </h1>
             </div>
           </div>
-          <TierPriceNote tier={tier} className="mt-8" />
+          <div id="demo" className="mt-10 scroll-mt-24">
+            {/* The pricing button right below serves as this demo's call to
+                action, so the demo carries no button of its own here. */}
+            <DemoSection demo={DEMOS[tier.key]} showButton={false} />
+          </div>
         </div>
       </section>
 
-      {/* This tier's scripted demo. Its "Book a conversation" button is the
-          one that used to sit in the hero, so the page keeps two buttons
-          (this one and the page close) as Chris's cap allows. */}
-      <section className="bg-mist border-b border-line">
+      {/* Pricing, with the hero button the demo had displaced restored */}
+      <section id="pricing" className="border-b border-line scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-          <DemoSection demo={DEMOS[tier.key]} contactHref={`/contact?offer=${tier.key}`} />
+          <TierPriceNote tier={tier} />
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+            <TierBookLink tier={tier} tone="dark" className="px-6" />
+          </div>
         </div>
       </section>
 

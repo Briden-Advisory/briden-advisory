@@ -1,12 +1,13 @@
 // Tier layout used wherever the three tiers appear together (home page
 // "Ways to get started" and the services page): three tier cards with
-// name, price, descriptor, bullets and a "Book your free assessment: start
-// with <tier>" link. The upgrade path, care plan, how-it-works and price panel
+// name, price, descriptor, bullets, a link to the tier page and a
+// "See a demo" button to the tier page (its demo is at the top). The upgrade path, care plan, how-it-works and price panel
 // pieces are also exported for the services and tier pages.
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { AssessmentLink } from "@/components/AssessmentCta";
+import { CTA_BUTTON_CLASS } from "@/lib/ctaButton";
 import { ADD_ONS, CARE_PLAN, GUARANTEE, HOW_IT_WORKS, TIERS, UPGRADE_PATH, type Tier } from "@/lib/tiers";
 
 type Level = 2 | 3;
@@ -124,6 +125,16 @@ export default function TierPricing({
               >
                 See everything in {tier.name}
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+              {/* "See a demo": opens the tier page, where the demo is at the top. */}
+              <Link
+                href={tier.href}
+                data-cta="see-a-demo"
+                aria-label={`See a demo of ${tier.name}`}
+                className={`${CTA_BUTTON_CLASS} px-6 py-3 w-full sm:w-auto ring-1 ring-white/50 ring-offset-navy-deep`}
+              >
+                See a demo
+                <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
