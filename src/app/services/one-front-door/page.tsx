@@ -6,7 +6,7 @@ import { ONE_FRONT_DOOR } from "@/lib/tiers";
 export const metadata: Metadata = pageMetadata({
   title: "One Front Door: your whole front office, run to your spec",
   description:
-    "One Front Door, C$3,300 fixed: everything in The Digital Arm, plus a website maintained by your AI platform, invoice follow-up and supplier email handled.",
+    "One Front Door, C$2,999 fixed: everything in The Digital Arm, plus a website maintained by your AI platform, invoice follow-up and supplier email handled.",
   path: "/services/one-front-door",
 });
 

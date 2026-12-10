@@ -57,7 +57,7 @@ export default function TextingCustomersCaslPage() {
       answers={[
         "Penalties under CASL can reach C$1 million per violation for an individual and C$10 million for a business. (CRTC FAQ)",
         CASL_LINE,
-        "The Digital Arm is C$2,000, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
+        "The Digital Arm is C$1,999, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See everything in The Digital Arm"

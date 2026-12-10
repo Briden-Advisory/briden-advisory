@@ -10,7 +10,7 @@ import { AssessmentBanner, AssessmentBlock } from "@/components/AssessmentCta";
 export const metadata: Metadata = pageMetadata({
   title: "AI Assistant Setup and Prices for GTA Small Businesses",
   description:
-    "Your own AI assistant, set up and trained for your business, in your accounts. Fixed published prices: Fix a Leak C$1,000, The Digital Arm C$2,000, One Front Door C$3,300.",
+    "Your own AI assistant, set up and trained for your business, in your accounts. Fixed published prices: Fix a Leak C$999, The Digital Arm C$1,999, One Front Door C$2,999.",
   path: "/services",
 });
 

@@ -45,7 +45,7 @@ export default function QuoteFollowUpChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "The Digital Arm includes automatic follow-up on quotes that have gone quiet, inside guardrails you set: it drafts, you approve anything above your limits. The Digital Arm is C$2,000, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
+        "The Digital Arm includes automatic follow-up on quotes that have gone quiet, inside guardrails you set: it drafts, you approve anything above your limits. The Digital Arm is C$1,999, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See everything in The Digital Arm"

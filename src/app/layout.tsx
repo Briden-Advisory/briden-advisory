@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Briden Advisory",
   },
   description:
-    "Your own AI assistant, set up and trained for your business: built in your accounts, on tools you own, by Chris Briden in Vaughan. Fixed published prices from C$1,000.",
+    "Your own AI assistant, set up and trained for your business: built in your accounts, on tools you own, by Chris Briden in Vaughan. Fixed published prices from C$999.",
   keywords: [
     "AI for small business GTA",
     "AI assistant setup for small business",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Briden Advisory | AI Consulting for Small Businesses",
     description:
-      "Your own AI assistant, set up and trained for your business, built in your accounts on the platform that fits. No lock-in. Fixed published prices from C$1,000.",
+      "Your own AI assistant, set up and trained for your business, built in your accounts on the platform that fits. No lock-in. Fixed published prices from C$999.",
     url: "https://bridenadvisory.com",
     siteName: "Briden Advisory",
     type: "website",
