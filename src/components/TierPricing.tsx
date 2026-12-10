@@ -94,13 +94,12 @@ export default function TierPricing({
 }) {
   return (
     <div className="grid lg:grid-cols-3 gap-6">
-      {TIERS.map((tier, index) => {
-        const featured = index === TIERS.length - 1;
+      {TIERS.map((tier) => {
         return (
           <div
             key={tier.key}
             id={anchors ? tier.key : undefined}
-            className={`relative ${featured ? "bg-navy-ink" : "bg-navy-deep"} text-white rounded-lg p-6 sm:p-8 flex flex-col h-full scroll-mt-24`}
+            className="relative bg-navy-deep text-white rounded-lg p-6 sm:p-8 flex flex-col h-full scroll-mt-24"
           >
             {anchors && tier.key === "one-front-door" && (
               <span id="procurement" className="absolute top-0 scroll-mt-24" aria-hidden="true" />

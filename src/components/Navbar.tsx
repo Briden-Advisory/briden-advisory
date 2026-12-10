@@ -20,13 +20,17 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 sm:h-[4.5rem] gap-4">
-          {/* Wordmark */}
-          <Link href="/" className="shrink-0">
-            <span className="block font-display text-xl sm:text-2xl font-bold leading-none text-navy-ink">
-              Briden Advisory
-            </span>
-            <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-navy mt-1">
-              AI Consulting for Small Businesses
+          {/* Badge logo plus the existing text wordmark */}
+          <Link href="/" aria-label="Briden Advisory" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/ba-badge-dark.svg" alt="" aria-hidden="true" className="block h-10 sm:h-11 w-auto shrink-0" />
+            <span className="block">
+              <span className="block font-display text-xl sm:text-2xl font-bold leading-none text-navy-ink">
+                Briden Advisory
+              </span>
+              <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-navy mt-1">
+                AI Consulting for Small Businesses
+              </span>
             </span>
           </Link>
 

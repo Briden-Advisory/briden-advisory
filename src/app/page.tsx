@@ -229,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* Track record */}
-      <section className="bg-navy-ink text-white">
+      <section className="bg-navy-deep text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
             Credibility
