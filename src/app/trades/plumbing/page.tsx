@@ -6,7 +6,7 @@ import { TIERS } from "@/lib/tiers";
 export const metadata: Metadata = pageMetadata({
   title: "AI Front Office for GTA Plumbers",
   description:
-    "For plumbers across the GTA: your own AI assistant for the inbox, quotes, bookings and follow-ups, set up in your accounts. Fixed prices from C$1,000.",
+    "For plumbers across the GTA: your own AI assistant for the inbox, quotes, bookings and follow-ups, set up in your accounts. Fixed prices from C$999.",
   path: "/trades/plumbing",
 });
 

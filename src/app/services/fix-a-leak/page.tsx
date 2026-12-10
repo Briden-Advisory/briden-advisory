@@ -6,7 +6,7 @@ import { FIX_A_LEAK } from "@/lib/tiers";
 export const metadata: Metadata = pageMetadata({
   title: "Fix a Leak: your inbox and calendar, handled",
   description:
-    "Fix a Leak, C$1,000 fixed: your own AI assistant, set up on your platform of choice, trained on your business and connected to your email and calendar.",
+    "Fix a Leak, C$999 fixed: your own AI assistant, set up on your platform of choice, trained on your business and connected to your email and calendar.",
   path: "/services/fix-a-leak",
 });
 

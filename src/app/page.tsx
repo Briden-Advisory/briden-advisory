@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: "What will it cost?",
-    a: "Prices are published and fixed: Fix a Leak is C$1,000, The Digital Arm is C$2,000 and One Front Door is C$3,300, in writing before work starts. The assessment is free. After your first month, the optional care plan is C$195 a month. You pay the AI provider directly for the platform itself, in your own account.",
+    a: "Prices are published and fixed: Fix a Leak is C$999, The Digital Arm is C$1,999 and One Front Door is C$2,999, in writing before work starts. The assessment is free. After your first month, the optional care plan is C$149 a month. You pay the AI provider directly for the platform itself, in your own account.",
   },
   {
     q: "Am I locked into a contract?",
@@ -77,7 +77,7 @@ const FAQS = [
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "AI Consulting for GTA Small Businesses | Briden Advisory",
   description:
-    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: your own AI assistant, set up and trained for your business, in your accounts. Fixed prices from C$1,000.",
+    "AI consulting for GTA small businesses, from Chris Briden in Vaughan: your own AI assistant, set up and trained for your business, in your accounts. Fixed prices from C$999.",
   path: "/",
 });
 

@@ -25,8 +25,8 @@ export type Tier = {
 export const FIX_A_LEAK: Tier = {
   key: "fix-a-leak",
   name: "Fix a Leak",
-  price: "C$1,000",
-  priceValue: 1000,
+  price: "C$999",
+  priceValue: 999,
   descriptor: "Your inbox and calendar, handled.",
   intro:
     "Your AI assistant, set up on your platform of choice and trained on your business: what you do, who you serve, how you write, what its job is and is not. Connected to your email and calendar and the systems you already use.",
@@ -45,8 +45,8 @@ export const FIX_A_LEAK: Tier = {
 export const DIGITAL_ARM: Tier = {
   key: "digital-arm",
   name: "The Digital Arm",
-  price: "C$2,000",
-  priceValue: 2000,
+  price: "C$1,999",
+  priceValue: 1999,
   descriptor: "Quotes, bookings and follow-ups, done.",
   includesLabel: "Everything in Fix a Leak, plus:",
   bullets: [
@@ -64,8 +64,8 @@ export const DIGITAL_ARM: Tier = {
 export const ONE_FRONT_DOOR: Tier = {
   key: "one-front-door",
   name: "One Front Door",
-  price: "C$3,300",
-  priceValue: 3300,
+  price: "C$2,999",
+  priceValue: 2999,
   descriptor: "Your whole front office, run to your spec.",
   includesLabel: "Everything in The Digital Arm, plus:",
   bullets: [
@@ -114,14 +114,14 @@ export const PRICING_NOTE =
 // Upgrade path (services page and all tier pages).
 export const UPGRADE_PATH = {
   lead: "Start where you are. Upgrade when you are ready.",
-  rest: "Every dollar you have paid applies to the next tier if you upgrade within six months. Fix a Leak to The Digital Arm costs C$1,000 more. The Digital Arm to One Front Door costs C$1,300 more. Starting small is never money wasted.",
+  rest: "Every dollar you have paid applies to the next tier if you upgrade within six months. Fix a Leak to The Digital Arm costs C$1,000 more. The Digital Arm to One Front Door costs C$1,000 more. Starting small is never money wasted.",
 };
 
 // Optional care plan (services page and all tier pages).
 export const CARE_PLAN = {
-  lead: "Optional care plan: C$195 a month.",
+  lead: "Optional care plan: C$149 a month.",
   rest: "After your first month, run your assistant yourself or let us keep a hand in: a monthly tune-up, small workflow changes, and fixes when the AI platforms shift underneath your assistant, which they do. Cancel any time. Your assistant, your accounts and your data stay yours either way.",
-  priceValue: 195,
+  priceValue: 149,
 };
 
 // CASL line for The Digital Arm and One Front Door pages, approved

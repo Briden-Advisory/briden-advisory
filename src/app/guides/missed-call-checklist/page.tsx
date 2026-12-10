@@ -66,7 +66,7 @@ export default function MissedCallChecklistPage() {
       sections={SECTIONS}
       answersHeading="What to do with your answers"
       answers={[
-        "Pick the one box that hurts most. If it is the inbox, the calendar or everyday enquiries, Fix a Leak is C$1,000, fixed: your inbox and calendar, handled.",
+        "Pick the one box that hurts most. If it is the inbox, the calendar or everyday enquiries, Fix a Leak is C$999, fixed: your inbox and calendar, handled.",
         "The core builds cover your written front office: email, messages, quotes, bookings and follow-ups. If you want calls answered too, an AI voice assistant is available as an add-on. It is scoped to your call volume and how you want calls handled, and priced in writing before any work starts.",
       ]}
       offerHref="/services/fix-a-leak"

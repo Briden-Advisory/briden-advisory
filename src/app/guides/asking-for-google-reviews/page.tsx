@@ -64,7 +64,7 @@ export default function AskingForGoogleReviewsPage() {
       answers={[
         "If Google finds that a business has broken its fake engagement policy, it removes the reviews and may restrict the Business Profile: for a set period the profile may not be able to receive new reviews, its existing reviews may be unpublished, and it may show a warning that fake reviews were removed. (Google Business Profile Help)",
         "The Digital Arm includes review requests sent after completed jobs. It can send every customer the same polite ask with your review link after a finished job, in wording you approve first, with no rewards and no filtering.",
-        "The Digital Arm is C$2,000, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
+        "The Digital Arm is C$1,999, fixed: everything in Fix a Leak, plus quotes, bookings and follow-ups, done.",
       ]}
       offerHref="/services/digital-arm"
       offerLabel="See everything in The Digital Arm"
