@@ -6,7 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TierPricing, { HowItWorksSteps } from "@/components/TierPricing";
-import { AssessmentBanner, AssessmentBlock } from "@/components/AssessmentCta";
+import { AssessmentBlock, AssessmentHeroCard } from "@/components/AssessmentCta";
 import { OFFER, OFFER_FAQS } from "@/lib/tiers";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -87,26 +87,21 @@ export default function HomePage() {
       <Navbar />
       <main>
 
-      {/* Hero */}
+      {/* Hero: headline and intro on the left, the free assessment card on
+          the right (desktop). On mobile the order is headline, intro,
+          assessment card, "See the prices", then Chris's photo, so the card
+          is as close to the top as possible. DOM order follows mobile; the
+          md: placement puts "See the prices" back under the intro on desktop. */}
       <section className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid md:grid-cols-[1fr_auto] gap-10 items-center">
-          <div className="max-w-2xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:py-16 lg:py-20 grid md:grid-cols-[1fr_minmax(0,24rem)] lg:grid-cols-[1fr_minmax(0,26rem)] gap-x-10 lg:gap-x-14 gap-y-5 md:gap-y-8 items-start">
+          <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
               AI Consulting for Small Businesses · Greater Toronto Area
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-5">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-3 sm:mt-5">
               I help small businesses scale with AI.
             </h1>
-            <div className="md:hidden text-center mt-6">
-              <Image
-                src="/chris-briden.jpg"
-                alt="Chris Briden"
-                width={150}
-                height={150}
-                className="rounded-full border border-line shadow-sm mx-auto object-cover"
-              />
-            </div>
-            <p className="text-lg text-ink-soft leading-relaxed mt-6">
+            <p className="text-base sm:text-lg text-ink-soft leading-relaxed mt-4 sm:mt-6">
               Most small businesses do not lose work on the tools. They lose it
               in the inbox: the enquiry answered two days late, the quote that
               never went out, the follow-up nobody sent. Briden Advisory builds
@@ -114,26 +109,39 @@ export default function HomePage() {
               handles that work in your accounts, in your voice, inside rules
               you set.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 mt-8">
-              <Link
-                href="#pricing"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
-              >
-                See the prices
-              </Link>
-            </div>
-            <p className="text-sm text-ink-soft mt-4">
-              The assessment is free, and every enquiry gets a personal reply.
-            </p>
           </div>
-          <div className="hidden md:block text-center">
+          <div className="md:col-start-2 md:row-start-1 md:row-span-2 md:self-center">
+            <AssessmentHeroCard />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-start-1 md:row-start-2 md:self-start">
+            <Link
+              href="#pricing"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-line text-navy-deep font-semibold hover:bg-mist transition"
+            >
+              See the prices
+            </Link>
+            <div className="hidden md:flex items-center gap-3">
+              <Image
+                src="/chris-briden.jpg"
+                alt="Chris Briden"
+                width={56}
+                height={56}
+                className="rounded-full border border-line shadow-sm object-cover w-14 h-14"
+                priority
+              />
+              <div>
+                <p className="text-sm font-semibold text-navy-ink">Chris Briden</p>
+                <p className="text-xs text-ink-soft mt-0.5">Serving the GTA · Vaughan, Ontario</p>
+              </div>
+            </div>
+          </div>
+          <div className="md:hidden text-center mt-2">
             <Image
               src="/chris-briden.jpg"
               alt="Chris Briden"
               width={150}
               height={150}
               className="rounded-full border border-line shadow-sm mx-auto object-cover"
-              priority
             />
             <p className="text-sm font-semibold text-navy-ink mt-4">Chris Briden</p>
             <p className="text-xs text-ink-soft mt-0.5">Serving the GTA · Vaughan, Ontario</p>
@@ -286,10 +294,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Closing free assessment banner, with the closing
-          "Book a conversation" button */}
-      <AssessmentBanner conversation={false} padding="pt-16 sm:pt-20" />
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-ink">
