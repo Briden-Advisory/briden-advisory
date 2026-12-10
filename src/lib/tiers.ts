@@ -157,7 +157,7 @@ export const OFFER_FAQS = [
   },
   {
     q: "What if it does not work out?",
-    a: "If, 30 days after your build is complete, it is not doing the jobs named in your written recommendation, I will refund 50% of your build fee. You keep everything that was built, because it lives in your accounts and stays yours.",
+    a: GUARANTEE.lead + " " + GUARANTEE.rest,
   },
   {
     q: "How long does it take?",
