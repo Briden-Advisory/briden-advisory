@@ -7,7 +7,7 @@ import { normaliseEmail, verifyUnsubscribeToken } from "@/lib/emailCompliance";
 // Confirm page for the unsubscribe link in quiz emails. Not in the sitemap
 // and not indexed.
 export const metadata: Metadata = {
-  title: "Unsubscribe | Briden Advisory",
+  title: "Unsubscribe",
   robots: { index: false, follow: false },
 };
 
