@@ -18,16 +18,16 @@ const OFFER_BY_PATH: Record<string, string> = {
 
 export default function MobileBookBar() {
   const pathname = usePathname();
-  // On the home page the hero card has its own "Book a free assessment"
+  // On the home page the hero has its own "Book a free assessment"
   // button, so the bar steps aside while that card is on screen.
-  const [heroCardInView, setHeroCardInView] = useState(false);
+  const [heroButtonInView, setHeroButtonInView] = useState(false);
   useEffect(() => {
-    setHeroCardInView(false);
+    setHeroButtonInView(false);
     if (pathname !== "/") return;
-    const card = document.getElementById("hero-assessment-card");
+    const card = document.getElementById("hero-assessment-button");
     if (!card || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setHeroCardInView(entry.isIntersecting),
+      ([entry]) => setHeroButtonInView(entry.isIntersecting),
       { threshold: 0.15 },
     );
     observer.observe(card);
@@ -42,9 +42,9 @@ export default function MobileBookBar() {
       {/* Spacer so the fixed bar never covers the end of the footer */}
       <div className="h-[4.5rem] md:hidden" aria-hidden="true" />
       <div
-        aria-hidden={heroCardInView || undefined}
-        inert={heroCardInView || undefined}
-        className={`md:hidden fixed inset-x-0 bottom-0 z-40 transition-transform duration-200 ${heroCardInView ? "translate-y-full" : "translate-y-0"} border-t border-line bg-paper/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]`}>
+        aria-hidden={heroButtonInView || undefined}
+        inert={heroButtonInView || undefined}
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 transition-transform duration-200 ${heroButtonInView ? "translate-y-full" : "translate-y-0"} border-t border-line bg-paper/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]`}>
         <Link
           href={href}
           data-cta="book-a-conversation"

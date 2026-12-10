@@ -2,7 +2,6 @@
 // button is the site's one call-to-action button, "Book a conversation"
 // (Chris, Dec 9 2026). Every "Book a conversation" button uses the shared
 // style in @/lib/ctaButton: navy fill, white text, rust accent.
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Tier } from "@/lib/tiers";
@@ -99,53 +98,6 @@ export function AssessmentBlock({
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-/**
- * Free assessment card for the home page hero (Chris, Dec 9 2026). Same
- * navy card and content as the closing banner, stacked vertically for a
- * narrow column, with a rust base like the buttons. The duration is left
- * out while the 30 vs 30 to 45 minute question is unresolved.
- */
-export function AssessmentHeroCard({ className = "" }: { className?: string }) {
-  return (
-    <div
-      id="hero-assessment-card"
-      className={`overflow-hidden bg-navy-deep text-white rounded-lg border-b-4 border-rust shadow-lg ${className}`}
-    >
-      {/* Feature photo: Chris's headshot runs edge to edge across the top of
-          the card, cropped on face and shoulders, and fades into the navy. */}
-      <div className="relative aspect-[10/9] sm:aspect-square">
-        <Image
-          src="/chris-briden-card.jpg"
-          alt="Chris Briden"
-          fill
-          priority
-          sizes="(min-width: 1024px) 416px, (min-width: 768px) 384px, 100vw"
-          className="object-cover object-[50%_35%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-navy-deep via-navy-deep/60 to-transparent"
-        />
-        <p className="absolute left-5 sm:left-7 bottom-2 font-display text-lg sm:text-xl font-bold drop-shadow">
-          Chris Briden
-        </p>
-      </div>
-      <div className="px-5 sm:px-7 pb-5 sm:pb-7 pt-1">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight">Not sure where to start?</h2>
-        {/* Chris's one approved exception to the "Book a conversation" label. */}
-        <Link
-          href="/contact"
-          data-cta="book-free-assessment"
-          className={`${CTA_BUTTON_CLASS} px-6 py-3.5 mt-4 sm:mt-5 w-full text-base ring-offset-navy-deep ring-1 ring-white/50`}
-        >
-          Book a free assessment
-          <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-        </Link>
-      </div>
     </div>
   );
 }
