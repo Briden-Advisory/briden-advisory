@@ -112,29 +112,40 @@ export function AssessmentBlock({
 export function AssessmentHeroCard({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`bg-navy-deep text-white rounded-lg border-b-4 border-rust shadow-md p-4 sm:p-7 ${className}`}
+      id="hero-assessment-card"
+      className={`overflow-hidden bg-navy-deep text-white rounded-lg border-b-4 border-rust shadow-lg ${className}`}
     >
-      <div className="flex items-center gap-4 sm:gap-5">
+      {/* Feature photo: Chris's headshot runs edge to edge across the top of
+          the card, cropped on face and shoulders, and fades into the navy. */}
+      <div className="relative aspect-[10/9] sm:aspect-square">
         <Image
-          src="/chris-briden.jpg"
+          src="/chris-briden-card.jpg"
           alt="Chris Briden"
-          width={320}
-          height={400}
+          fill
           priority
-          className="w-28 sm:w-32 lg:w-36 h-auto aspect-[4/5] shrink-0 rounded-[50%] object-cover object-top border-2 border-white/80 shadow-sm"
+          sizes="(min-width: 1024px) 416px, (min-width: 768px) 384px, 100vw"
+          className="object-cover object-[50%_35%]"
         />
-        <div className="min-w-0">
-          <p className="font-display text-xl sm:text-2xl font-bold leading-tight">Chris Briden</p>
-          <p className="text-xs sm:text-sm text-white/70 mt-1">Serving the GTA<br />Vaughan, Ontario</p>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 mt-2 sm:mt-4">Free assessment</p>
-        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-navy-deep via-navy-deep/60 to-transparent"
+        />
+        <p className="absolute left-5 sm:left-7 bottom-2 font-display text-lg sm:text-xl font-bold drop-shadow">
+          Chris Briden
+        </p>
       </div>
-      <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3 sm:mt-5">Not sure where to start?</h2>
-      <p className="text-white/80 leading-snug sm:leading-relaxed mt-2 sm:mt-3">
-        Book a free assessment. You get a written recommendation naming the
-        right starting tier, or an honest &ldquo;not yet.&rdquo; No obligation.
-      </p>
-      <AssessmentLink className="mt-4 sm:mt-6 w-full sm:w-auto ring-offset-navy-deep ring-1 ring-white/50" />
+      <div className="px-5 sm:px-7 pb-5 sm:pb-7 pt-1">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight">Not sure where to start?</h2>
+        {/* Chris's one approved exception to the "Book a conversation" label. */}
+        <Link
+          href="/contact"
+          data-cta="book-free-assessment"
+          className={`${CTA_BUTTON_CLASS} px-6 py-3.5 mt-4 sm:mt-5 w-full text-base ring-offset-navy-deep ring-1 ring-white/50`}
+        >
+          Book a free assessment
+          <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
+        </Link>
+      </div>
     </div>
   );
 }
