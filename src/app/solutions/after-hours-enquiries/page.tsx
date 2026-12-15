@@ -4,7 +4,7 @@ import SolutionPage from "@/components/SolutionPage";
 import { FIX_A_LEAK, DIGITAL_ARM } from "@/lib/tiers";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Receptionist and After-Hours Replies for GTA Small Businesses",
+  title: "After-Hours AI Receptionist for GTA Small Businesses",
   description: "An AI assistant that answers evening and weekend enquiries for GTA small businesses, books appointments and flags what needs you. Fixed prices from C$999.",
   path: "/solutions/after-hours-enquiries"
 });

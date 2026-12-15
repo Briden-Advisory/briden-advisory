@@ -4,7 +4,7 @@ import SolutionPage from "@/components/SolutionPage";
 import { FIX_A_LEAK, DIGITAL_ARM } from "@/lib/tiers";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Booking and Appointment Reminders for GTA Clinics and Studios",
+  title: "Appointment Booking and Reminders for GTA Clinics",
   description: "For clinics, studios and other appointment-based businesses in the GTA: an AI assistant that books into your calendar, confirms, reminds and follows up. From C$999.",
   path: "/solutions/online-booking-reminders"
 });

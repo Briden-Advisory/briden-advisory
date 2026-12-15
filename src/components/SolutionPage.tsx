@@ -35,6 +35,8 @@ type SolutionPageProps = {
   related: SolutionLink[];
   contactHref: string;
   bannerTitle: string;
+  // Tier noted on the contact form from the closing banner, through ?offer=.
+  bannerTier?: Tier;
 };
 
 function faqJsonLd(path: string, faqs: SolutionFaq[]) {
@@ -67,6 +69,7 @@ export default function SolutionPage({
   related,
   contactHref,
   bannerTitle,
+  bannerTier,
 }: SolutionPageProps) {
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -190,7 +193,7 @@ export default function SolutionPage({
         </div>
       </section>
 
-      <AssessmentBanner title={bannerTitle} conversation={false} bothButtons />
+      <AssessmentBanner tier={bannerTier} title={bannerTitle} conversation={false} bothButtons />
 
       </main>
       <Footer />
