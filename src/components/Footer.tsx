@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MobileBookBar from "@/components/MobileBookBar";
+import { SOLUTIONS } from "@/lib/solutions";
 
 const NAV = [
   { label: "Home", href: "/" },
@@ -66,6 +67,18 @@ export default function Footer() {
             </h2>
             <ul className="space-y-2 text-sm">
               {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-white transition">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h2 className="font-semibold text-white mb-3 mt-6 text-sm uppercase tracking-wider">
+              Solutions
+            </h2>
+            <ul className="space-y-2 text-sm">
+              {SOLUTIONS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-white transition">
                     {item.label}
