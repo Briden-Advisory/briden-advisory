@@ -28,7 +28,7 @@ export default function Navbar() {
               <span className="block font-display text-xl sm:text-2xl font-bold leading-none text-navy-ink">
                 Briden Advisory
               </span>
-              <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-navy mt-1">
+              <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] max-[429px]:tracking-normal text-navy mt-1">
                 AI Consulting for Small Businesses
               </span>
             </span>
@@ -57,7 +57,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden p-2 rounded-md text-ink-soft hover:bg-mist"
+            className="md:hidden shrink-0 p-2 rounded-md text-ink-soft hover:bg-mist"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
