@@ -14,7 +14,24 @@ import { AssessmentBanner } from "@/components/AssessmentCta";
 import { TierBookLink, TierBullets, ThirtyDayPromise, UpgradeAndCare } from "@/components/TierPricing";
 import DemoSection from "@/components/DemoSection";
 import { DEMOS } from "@/lib/demos";
-import { CASL_LINE, TIERS, type Tier } from "@/lib/tiers";
+import { CASL_LINE, TIERS, type Tier, type TierKey } from "@/lib/tiers";
+
+// Free tools linked from each tier page: a cost calculator and a guide
+// that fit the jobs this tier does.
+const TIER_TOOLS: Record<TierKey, { label: string; href: string }[]> = {
+  "fix-a-leak": [
+    { label: "Calculator: what missed calls cost you", href: "/calculators/missed-calls" },
+    { label: "Guide: stop losing jobs to missed calls", href: "/guides/stop-losing-jobs-to-missed-calls" },
+  ],
+  "digital-arm": [
+    { label: "Calculator: what slow quote and booking replies cost you", href: "/calculators/slow-replies" },
+    { label: "Guide: what to automate first", href: "/guides/what-to-automate-first" },
+  ],
+  "one-front-door": [
+    { label: "Calculator: what manual admin and follow-up cost you", href: "/calculators/admin-time" },
+    { label: "Guide: what to automate first", href: "/guides/what-to-automate-first" },
+  ],
+};
 
 export default function TierPage({
   tier,
@@ -88,6 +105,22 @@ export default function TierPage({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
         <ThirtyDayPromise className="mb-6" />
         <UpgradeAndCare />
+        <div className="mt-8">
+          <h2 className="font-display text-xl font-bold text-navy-ink">Run your own numbers</h2>
+          <ul className="mt-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2 leading-relaxed">
+            {TIER_TOOLS[tier.key].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 font-semibold text-navy-deep border-b border-navy/40 pb-0.5 hover:border-navy transition"
+                >
+                  {item.label}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Closing free assessment banner, with both the assessment button
