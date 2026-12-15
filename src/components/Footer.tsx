@@ -24,6 +24,10 @@ const GUIDES = [
   { label: "Texting customers: CASL basics", href: "/guides/texting-customers-casl" },
   { label: "Asking for Google reviews", href: "/guides/asking-for-google-reviews" },
   { label: "Enquiries that arrive after hours", href: "/guides/after-hours-call-coverage" },
+  { label: "Stop losing jobs to missed calls", href: "/guides/stop-losing-jobs-to-missed-calls" },
+  { label: "What to automate first", href: "/guides/what-to-automate-first" },
+  { label: "Using AI safely", href: "/guides/using-ai-safely" },
+  { label: "Cost calculators", href: "/calculators" },
 ];
 
 const TRADES = [

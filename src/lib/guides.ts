@@ -16,6 +16,9 @@ export type Guide = {
   // ISO 8601 with offset.
   published: string;
   updated: string;
+  // "article" guides are written pieces with an FAQ; the rest are
+  // tick-box checklists.
+  kind?: "article";
 };
 
 export const MISSED_CALL_GUIDE: Guide = {
@@ -80,6 +83,39 @@ export const AFTER_HOURS_GUIDE: Guide = {
   updated: "2026-12-09",
 };
 
+export const MISSED_CALLS_GUIDE: Guide = {
+  href: "/guides/stop-losing-jobs-to-missed-calls",
+  title: "Missed calls: how to stop losing jobs when you cannot pick up",
+  description:
+    "Practical steps for GTA trades and service businesses to stop losing jobs to missed calls: count what you miss, fix the voicemail, reply fast and give callers a way to book.",
+  kind: "article",
+  // Written Dec 15, 2026.
+  published: "2026-12-15",
+  updated: "2026-12-15",
+};
+
+export const AUTOMATE_FIRST_GUIDE: Guide = {
+  href: "/guides/what-to-automate-first",
+  title: "What to automate first in a small service business",
+  description:
+    "A simple way for owners of small service businesses to pick their first automation: list the repeat work, score it, start with one job and keep a person in charge.",
+  kind: "article",
+  // Written Dec 15, 2026.
+  published: "2026-12-15",
+  updated: "2026-12-15",
+};
+
+export const AI_SAFELY_GUIDE: Guide = {
+  href: "/guides/using-ai-safely",
+  title: "How a small business can start using AI safely",
+  description:
+    "Plain-language steps for Canadian small businesses starting with AI: pick a low-risk first job, protect customer information, keep a person approving what goes out.",
+  kind: "article",
+  // Written Dec 15, 2026.
+  published: "2026-12-15",
+  updated: "2026-12-15",
+};
+
 export const GUIDES: Guide[] = [
   MISSED_CALL_GUIDE,
   FRONT_OFFICE_GUIDE,
@@ -87,6 +123,9 @@ export const GUIDES: Guide[] = [
   CASL_GUIDE,
   GOOGLE_REVIEWS_GUIDE,
   AFTER_HOURS_GUIDE,
+  MISSED_CALLS_GUIDE,
+  AUTOMATE_FIRST_GUIDE,
+  AI_SAFELY_GUIDE,
 ];
 
 // Shared structured-data identifiers, so the organization, Chris Briden
