@@ -9,6 +9,8 @@ const DEMO = ["src/lib/demos.ts", "src/components/DemoPlayer.tsx", "src/componen
 const CTA = "src/components/AssessmentCta.tsx";
 const GUIDES = "src/lib/guides.ts";
 const GUIDE_PAGE = "src/components/GuideChecklist.tsx";
+const SOLUTION_PAGE = ["src/components/SolutionPage.tsx", "src/lib/solutions.ts", TIERS, CTA];
+const solution = (slug) => [`src/app/solutions/${slug}/page.tsx`, ...SOLUTION_PAGE];
 const guide = (slug) => [`src/app/guides/${slug}/page.tsx`, GUIDES, GUIDE_PAGE, CTA];
 
 export const ROUTES = {
@@ -27,6 +29,11 @@ export const ROUTES = {
   "/guides/after-hours-call-coverage": guide("after-hours-call-coverage"),
   "/trades/hvac": ["src/app/trades/hvac/page.tsx", "src/components/TradePage.tsx", CTA],
   "/trades/plumbing": ["src/app/trades/plumbing/page.tsx", "src/components/TradePage.tsx", CTA],
+  "/solutions/ai-consultant-vaughan": solution("ai-consultant-vaughan"),
+  "/solutions/after-hours-enquiries": solution("after-hours-enquiries"),
+  "/solutions/quote-follow-up": solution("quote-follow-up"),
+  "/solutions/automated-review-requests": solution("automated-review-requests"),
+  "/solutions/online-booking-reminders": solution("online-booking-reminders"),
   "/quiz": ["src/app/quiz/page.tsx", "src/components/Quiz.tsx", "src/lib/quiz.ts", CTA],
   "/contact": ["src/app/contact/page.tsx", "src/components/ContactForm.tsx", "src/lib/offers.ts", TIERS],
   "/privacy": ["src/app/privacy/page.tsx"],
