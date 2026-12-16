@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/services#pricing" },
+  { label: "Guides", href: "/guides" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -35,12 +36,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 rounded-md text-sm font-medium text-ink-soft hover:text-navy-ink hover:bg-mist transition"
+                className="px-1.5 xl:px-3 py-2 rounded-md text-sm font-medium text-ink-soft hover:text-navy-ink hover:bg-mist transition"
               >
                 {link.label}
               </Link>
@@ -48,7 +49,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               data-cta="book-a-conversation"
-              className={`${CTA_BUTTON_CLASS} ml-3 px-4 py-2 text-sm`}
+              className={`${CTA_BUTTON_CLASS} ml-3 px-4 py-2 text-sm whitespace-nowrap shrink-0`}
             >
               Book a conversation
               <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
@@ -57,7 +58,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden shrink-0 p-2 rounded-md text-ink-soft hover:bg-mist"
+            className="lg:hidden shrink-0 p-2 rounded-md text-ink-soft hover:bg-mist"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -68,7 +69,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <nav className="md:hidden border-t border-line bg-paper px-4 py-3" aria-label="Mobile">
+        <nav className="lg:hidden border-t border-line bg-paper px-4 py-3" aria-label="Mobile">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
