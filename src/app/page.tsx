@@ -79,12 +79,9 @@ export default function HomePage() {
           button. DOM order follows mobile; md: placement rebuilds the
           desktop columns. */}
       <section className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-2 max-[374px]:pt-1 pb-10 sm:py-16 lg:py-20 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto] gap-x-3 md:gap-x-10 lg:gap-x-16 md:gap-y-0 items-start md:items-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 max-[374px]:pt-3 pb-10 sm:py-16 sm:pt-8 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto] gap-x-3 md:gap-x-10 lg:gap-x-16 md:gap-y-0 items-start md:items-center">
           <div className="max-w-2xl self-center md:self-start col-start-1 row-start-1 md:col-start-1 md:row-start-1">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
-              AI Consulting for Small Businesses · Greater Toronto Area
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-1.5 sm:mt-5 max-[374px]:text-[2.125rem]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink max-[374px]:text-[2.125rem]">
               I help small businesses scale with AI.
             </h1>
           </div>
@@ -96,7 +93,7 @@ export default function HomePage() {
               alt="Chris Briden"
               width={150}
               height={150}
-              className="rounded-full border border-line shadow-sm mx-auto object-cover w-[84px] max-[374px]:w-[72px] md:w-[190px] h-auto"
+              className="rounded-full border border-line shadow-sm mx-auto object-cover w-[100px] max-[374px]:w-[88px] md:w-[190px] h-auto"
               priority
             />
           </div>
