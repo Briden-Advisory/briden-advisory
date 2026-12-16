@@ -104,42 +104,53 @@ export default function HomePage() {
             Most small businesses do not lose work on the tools. They lose it
             in the inbox: the enquiry answered two days late, the quote that
             never went out, the follow-up nobody sent. Briden Advisory builds
-            you an AI assistant, on the platform that fits your business, that
-            handles that work in your accounts, in your voice, inside rules
-            you set.
+            you an AI assistant, on the platform that fits your business.
           </p>
           <div className="mt-4 md:mt-8 md:col-start-1 md:row-start-3">
             <h2 className="font-display text-2xl sm:text-[1.75rem] font-bold leading-tight text-navy-ink">
               Not sure where to start?
             </h2>
-            {/* The hero call to action: "Book a free assessment" (Chris, Dec 10 2026). */}
-            <Link
-              id="hero-assessment-button"
-              href="/contact"
-              data-cta="book-free-assessment"
-              className={`${CTA_BUTTON_CLASS} px-6 py-3.5 mt-3 md:mt-4 w-full sm:w-auto text-base`}
-            >
-              Book a free assessment
-              <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-            </Link>
-            {/* Second door: the Leak Score, moved up into the hero and
-                kept compact (Chris, Dec 10 2026). */}
-            <div className="mt-5 border border-line rounded-lg bg-mist px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 max-w-2xl">
-              <div className="min-w-0">
-                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-navy">The Leak Score</p>
-                <p className="text-sm sm:text-[0.9375rem] text-ink-soft leading-snug mt-1">
-                  Where is your front office leaking? Six taps, about two minutes: a score out of 15, no email needed.
-                </p>
+            {/* Two doors in one shaded box (Chris, Dec 16 2026): the Leak
+                Score first, then the free assessment. Both buttons share
+                the quiz button's size and style. The assessment button
+                keeps id="hero-assessment-button" because MobileBookBar
+                watches it. */}
+            <div className="mt-3 md:mt-4 border border-line rounded-lg bg-mist px-4 py-4 sm:px-5 sm:py-5 max-w-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                <div className="min-w-0 sm:flex-1">
+                  <h3 className="font-display text-lg sm:text-xl font-bold leading-tight text-navy-ink">Calculate your Leak Score</h3>
+                  <p className="text-sm sm:text-[0.9375rem] text-ink-soft leading-snug mt-1">
+                    Where is your front office leaking? Six taps, about two minutes: a score out of 15, no email needed.
+                  </p>
+                </div>
+                <Link
+                  href="/quiz"
+                  id="hero-quiz-button"
+                  data-cta="take-quiz"
+                  className={`${CTA_BUTTON_CLASS} px-5 py-2.5 text-sm shrink-0 w-full sm:w-60`}
+                >
+                  Take the two minute quiz
+                  <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
+                </Link>
               </div>
-              <Link
-                href="/quiz"
-                id="hero-quiz-button"
-                data-cta="take-quiz"
-                className={`${CTA_BUTTON_CLASS} px-5 py-2.5 text-sm shrink-0 w-full sm:w-auto`}
-              >
-                Take the two minute quiz
-                <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
-              </Link>
+              <div className="border-t border-line my-4 sm:my-5" aria-hidden="true" />
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                <div className="min-w-0 sm:flex-1">
+                  <h3 className="font-display text-lg sm:text-xl font-bold leading-tight text-navy-ink">Schedule an Assessment</h3>
+                  <p className="text-sm sm:text-[0.9375rem] text-ink-soft leading-snug mt-1">
+                    A 30-minute discovery session where we map out where AI can have the largest impact on your business.
+                  </p>
+                </div>
+                <Link
+                  id="hero-assessment-button"
+                  href="/contact"
+                  data-cta="book-free-assessment"
+                  className={`${CTA_BUTTON_CLASS} px-5 py-2.5 text-sm shrink-0 w-full sm:w-60`}
+                >
+                  Book a free assessment
+                  <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
