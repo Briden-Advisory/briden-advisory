@@ -79,16 +79,16 @@ export default function HomePage() {
           button. DOM order follows mobile; md: placement rebuilds the
           desktop columns. */}
       <section className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:py-16 lg:py-20 grid md:grid-cols-[1fr_auto] gap-x-10 lg:gap-x-16 md:gap-y-0 items-start md:items-center">
-          <div className="max-w-2xl md:col-start-1 md:row-start-1">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-2 max-[374px]:pt-1 pb-10 sm:py-16 lg:py-20 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto] gap-x-3 md:gap-x-10 lg:gap-x-16 md:gap-y-0 items-start md:items-center">
+          <div className="max-w-2xl self-center md:self-start col-start-1 row-start-1 md:col-start-1 md:row-start-1">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy">
               AI Consulting for Small Businesses · Greater Toronto Area
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-2 sm:mt-5">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-ink mt-1.5 sm:mt-5 max-[374px]:text-[2.125rem]">
               I help small businesses scale with AI.
             </h1>
           </div>
-          <div className="mt-3 md:mt-0 text-center md:col-start-2 md:row-start-1 md:row-span-3 md:self-center">
+          <div className="mt-0 md:mt-0 self-center text-center col-start-2 row-start-1 md:col-start-2 md:row-start-1 md:row-span-3 md:self-center">
             {/* Original pill photo, same file and shape as before PR 38,
                 a little larger on desktop to balance the column. */}
             <Image
@@ -96,17 +96,17 @@ export default function HomePage() {
               alt="Chris Briden"
               width={150}
               height={150}
-              className="rounded-full border border-line shadow-sm mx-auto object-cover w-[120px] md:w-[190px] h-auto"
+              className="rounded-full border border-line shadow-sm mx-auto object-cover w-[84px] max-[374px]:w-[72px] md:w-[190px] h-auto"
               priority
             />
           </div>
-          <p className="max-w-2xl text-[0.9375rem] leading-snug sm:text-lg sm:leading-relaxed mt-3 md:mt-6 md:col-start-1 md:row-start-2">
+          <p className="max-w-2xl text-[0.9375rem] leading-snug sm:text-lg sm:leading-relaxed mt-2 max-[374px]:mt-1.5 md:mt-6 col-span-2 md:col-span-1 md:col-start-1 md:row-start-2">
             Most small businesses do not lose work on the tools. They lose it
             in the inbox: the enquiry answered two days late, the quote that
             never went out, the follow-up nobody sent. Briden Advisory builds
             you an AI assistant, on the platform that fits your business.
           </p>
-          <div className="mt-4 md:mt-8 md:col-start-1 md:row-start-3">
+          <div className="mt-2 max-[374px]:mt-1.5 md:mt-8 col-span-2 md:col-span-1 md:col-start-1 md:row-start-3">
             <h2 className="font-display text-2xl sm:text-[1.75rem] font-bold leading-tight text-navy-ink">
               Not sure where to start?
             </h2>
@@ -115,8 +115,8 @@ export default function HomePage() {
                 the quiz button's size and style. The assessment button
                 keeps id="hero-assessment-button" because MobileBookBar
                 watches it. */}
-            <div className="mt-3 md:mt-4 border border-line rounded-lg bg-mist px-4 py-4 sm:px-5 sm:py-5 max-w-2xl">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <div className="mt-1.5 max-[374px]:mt-1 md:mt-4 border border-line rounded-lg bg-mist px-4 py-2.5 max-[374px]:py-2 sm:px-5 sm:py-5 max-w-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                 <div className="min-w-0 sm:flex-1">
                   <h3 className="font-display text-lg sm:text-xl font-bold leading-tight text-navy-ink">Calculate your Leak Score</h3>
                   <p className="text-sm sm:text-[0.9375rem] text-ink-soft leading-snug mt-1">
@@ -133,8 +133,8 @@ export default function HomePage() {
                   <ArrowRight className="w-4 h-4 shrink-0 text-rust transition group-hover:translate-x-0.5" />
                 </Link>
               </div>
-              <div className="border-t border-line my-4 sm:my-5" aria-hidden="true" />
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <div className="border-t border-line my-2 max-[374px]:my-1.5 sm:my-5" aria-hidden="true" />
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                 <div className="min-w-0 sm:flex-1">
                   <h3 className="font-display text-lg sm:text-xl font-bold leading-tight text-navy-ink">Schedule an Assessment</h3>
                   <p className="text-sm sm:text-[0.9375rem] text-ink-soft leading-snug mt-1">
